@@ -1,0 +1,657 @@
+
+===========================================================================
+report_checks -unconstrained
+===========================================================================
+======================= max_ff_n40C_1v95 Corner ===================================
+
+Startpoint: wbs_adr_i[5] (input port clocked by clk)
+Endpoint: wbs_dat_o[30] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                      0.000000    0.000000    0.000000   clock clk (rise edge)
+                                  0.000000    0.000000   clock network delay (ideal)
+                                  5.000000    5.000000 v input external delay
+     2    0.005711    0.009339    0.005379    5.005379 v wbs_adr_i[5] (in)
+                                                         wbs_adr_i[5] (net)
+                      0.009347    0.000000    5.005379 v input19/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     2    0.006600    0.044317    0.173033    5.178412 v input19/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net19 (net)
+                      0.044320    0.000408    5.178820 v _0837_/A (sky130_fd_sc_hd__or4_2)
+     2    0.004100    0.068651    0.396952    5.575772 v _0837_/X (sky130_fd_sc_hd__or4_2)
+                                                         _0261_ (net)
+                      0.068651    0.000239    5.576011 v _0849_/B (sky130_fd_sc_hd__or4b_2)
+     3    0.010764    0.086037    0.415303    5.991315 v _0849_/X (sky130_fd_sc_hd__or4b_2)
+                                                         _0272_ (net)
+                      0.086041    0.000664    5.991979 v _0851_/B (sky130_fd_sc_hd__or2_2)
+     2    0.012760    0.056807    0.212478    6.204457 v _0851_/X (sky130_fd_sc_hd__or2_2)
+                                                         _0274_ (net)
+                      0.056821    0.000914    6.205371 v fanout200/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+    21    0.062054    0.312067    0.400135    6.605506 v fanout200/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net200 (net)
+                      0.312076    0.001571    6.607078 v fanout199/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     5    0.026604    0.138570    0.344696    6.951774 v fanout199/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net199 (net)
+                      0.138659    0.003368    6.955142 v fanout198/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+    10    0.035456    0.181249    0.332888    7.288030 v fanout198/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net198 (net)
+                      0.181259    0.001590    7.289620 v _1584_/A2 (sky130_fd_sc_hd__o21a_2)
+     3    0.021422    0.055466    0.222035    7.511655 v _1584_/X (sky130_fd_sc_hd__o21a_2)
+                                                         net159 (net)
+                      0.055652    0.002889    7.514545 v output159/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     1    0.034751    0.177186    0.301688    7.816232 v output159/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         wbs_dat_o[30] (net)
+                      0.177202    0.001766    7.817998 v wbs_dat_o[30] (out)
+                                              7.817998   data arrival time
+
+                      0.000000   25.000000   25.000000   clock clk (rise edge)
+                                  0.000000   25.000000   clock network delay (ideal)
+                                 -0.250000   24.750000   clock uncertainty
+                                  0.000000   24.750000   clock reconvergence pessimism
+                                 -5.000000   19.750000   output external delay
+                                             19.750000   data required time
+---------------------------------------------------------------------------------------------
+                                             19.750000   data required time
+                                             -7.817998   data arrival time
+---------------------------------------------------------------------------------------------
+                                             11.932001   slack (MET)
+
+
+
+
+===========================================================================
+report_checks --slack_max -0.01
+============================================================================
+======================= max_ff_n40C_1v95 Corner ===================================
+
+No paths found.
+
+
+===========================================================================
+ report_check_types -max_slew -max_cap -max_fanout -violators
+============================================================================
+======================= max_ff_n40C_1v95 Corner ===================================
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+_0911_/X                                 10     21    -11 (VIOLATED)
+fanout168/X                              10     21    -11 (VIOLATED)
+fanout169/X                              10     21    -11 (VIOLATED)
+fanout173/X                              10     21    -11 (VIOLATED)
+fanout178/X                              10     21    -11 (VIOLATED)
+fanout180/X                              10     21    -11 (VIOLATED)
+fanout186/X                              10     21    -11 (VIOLATED)
+fanout187/X                              10     21    -11 (VIOLATED)
+fanout188/X                              10     21    -11 (VIOLATED)
+fanout194/X                              10     21    -11 (VIOLATED)
+fanout200/X                              10     21    -11 (VIOLATED)
+fanout216/X                              10     21    -11 (VIOLATED)
+fanout217/X                              10     21    -11 (VIOLATED)
+fanout222/X                              10     21    -11 (VIOLATED)
+fanout225/X                              10     21    -11 (VIOLATED)
+fanout238/X                              10     21    -11 (VIOLATED)
+fanout244/X                              10     21    -11 (VIOLATED)
+fanout245/X                              10     21    -11 (VIOLATED)
+fanout248/X                              10     21    -11 (VIOLATED)
+_0803_/Y                                 10     19     -9 (VIOLATED)
+_0850_/Y                                 10     19     -9 (VIOLATED)
+_1709_/Q                                 10     19     -9 (VIOLATED)
+_1710_/Q                                 10     19     -9 (VIOLATED)
+_1711_/Q                                 10     19     -9 (VIOLATED)
+_1712_/Q                                 10     19     -9 (VIOLATED)
+_1751_/Q                                 10     19     -9 (VIOLATED)
+fanout174/X                              10     19     -9 (VIOLATED)
+fanout179/X                              10     19     -9 (VIOLATED)
+fanout247/X                              10     19     -9 (VIOLATED)
+fanout249/X                              10     19     -9 (VIOLATED)
+max_cap183/X                             10     19     -9 (VIOLATED)
+fanout193/X                              10     17     -7 (VIOLATED)
+fanout237/X                              10     17     -7 (VIOLATED)
+fanout232/X                              10     15     -5 (VIOLATED)
+fanout243/X                              10     15     -5 (VIOLATED)
+max_cap197/X                             10     15     -5 (VIOLATED)
+max_cap219/X                             10     15     -5 (VIOLATED)
+max_cap224/X                             10     15     -5 (VIOLATED)
+fanout203/X                              10     13     -3 (VIOLATED)
+fanout205/X                              10     13     -3 (VIOLATED)
+fanout221/X                              10     13     -3 (VIOLATED)
+_0800_/Y                                 10     11        (VIOLATED)
+_0804_/Y                                 10     11        (VIOLATED)
+_1261_/Y                                 10     11        (VIOLATED)
+_1325_/X                                 10     11        (VIOLATED)
+fanout184/X                              10     11        (VIOLATED)
+fanout239/X                              10     11        (VIOLATED)
+input25/X                                10     11        (VIOLATED)
+max_cap204/X                             10     11        (VIOLATED)
+
+
+
+===========================================================================
+report_parasitic_annotation -report_unannotated
+============================================================================
+Found 257 unannotated drivers.
+ ACK_I
+ DAT_I[0]
+ DAT_I[10]
+ DAT_I[11]
+ DAT_I[12]
+ DAT_I[13]
+ DAT_I[14]
+ DAT_I[15]
+ DAT_I[16]
+ DAT_I[17]
+ DAT_I[18]
+ DAT_I[19]
+ DAT_I[1]
+ DAT_I[20]
+ DAT_I[21]
+ DAT_I[22]
+ DAT_I[23]
+ DAT_I[24]
+ DAT_I[25]
+ DAT_I[26]
+ DAT_I[27]
+ DAT_I[28]
+ DAT_I[29]
+ DAT_I[2]
+ DAT_I[30]
+ DAT_I[31]
+ DAT_I[3]
+ DAT_I[4]
+ DAT_I[5]
+ DAT_I[6]
+ DAT_I[7]
+ DAT_I[8]
+ DAT_I[9]
+ gpio_in[0]
+ gpio_in[10]
+ gpio_in[11]
+ gpio_in[12]
+ gpio_in[13]
+ gpio_in[14]
+ gpio_in[15]
+ gpio_in[16]
+ gpio_in[17]
+ gpio_in[18]
+ gpio_in[19]
+ gpio_in[1]
+ gpio_in[20]
+ gpio_in[21]
+ gpio_in[22]
+ gpio_in[23]
+ gpio_in[24]
+ gpio_in[25]
+ gpio_in[26]
+ gpio_in[27]
+ gpio_in[28]
+ gpio_in[29]
+ gpio_in[2]
+ gpio_in[30]
+ gpio_in[31]
+ gpio_in[32]
+ gpio_in[33]
+ gpio_in[34]
+ gpio_in[35]
+ gpio_in[36]
+ gpio_in[37]
+ gpio_in[3]
+ gpio_in[4]
+ gpio_in[5]
+ gpio_in[6]
+ gpio_in[7]
+ gpio_in[8]
+ gpio_in[9]
+ la_data_in[10]
+ la_data_in[11]
+ la_data_in[12]
+ la_data_in[13]
+ la_data_in[14]
+ la_data_in[15]
+ la_data_in[16]
+ la_data_in[17]
+ la_data_in[18]
+ la_data_in[19]
+ la_data_in[20]
+ la_data_in[21]
+ la_data_in[22]
+ la_data_in[23]
+ la_data_in[24]
+ la_data_in[25]
+ la_data_in[26]
+ la_data_in[27]
+ la_data_in[28]
+ la_data_in[29]
+ la_data_in[2]
+ la_data_in[30]
+ la_data_in[31]
+ la_data_in[3]
+ la_data_in[4]
+ la_data_in[5]
+ la_data_in[6]
+ la_data_in[7]
+ la_data_in[8]
+ la_data_in[9]
+ la_oenb[10]
+ la_oenb[11]
+ la_oenb[12]
+ la_oenb[13]
+ la_oenb[14]
+ la_oenb[15]
+ la_oenb[16]
+ la_oenb[17]
+ la_oenb[18]
+ la_oenb[19]
+ la_oenb[20]
+ la_oenb[21]
+ la_oenb[22]
+ la_oenb[23]
+ la_oenb[24]
+ la_oenb[25]
+ la_oenb[26]
+ la_oenb[27]
+ la_oenb[28]
+ la_oenb[29]
+ la_oenb[2]
+ la_oenb[30]
+ la_oenb[31]
+ la_oenb[3]
+ la_oenb[4]
+ la_oenb[5]
+ la_oenb[6]
+ la_oenb[7]
+ la_oenb[8]
+ la_oenb[9]
+ wbs_adr_i[16]
+ wbs_adr_i[17]
+ wbs_adr_i[18]
+ wbs_adr_i[19]
+ wbs_adr_i[20]
+ wbs_adr_i[21]
+ wbs_adr_i[22]
+ wbs_adr_i[23]
+ wbs_adr_i[24]
+ wbs_adr_i[25]
+ wbs_adr_i[26]
+ wbs_adr_i[27]
+ wbs_adr_i[28]
+ wbs_adr_i[29]
+ wbs_adr_i[30]
+ wbs_adr_i[31]
+ wbs_sel_i[0]
+ wbs_sel_i[1]
+ wbs_sel_i[2]
+ wbs_sel_i[3]
+ team_00_Wrapper/HI
+ team_00_Wrapper_250/HI
+ team_00_Wrapper_251/HI
+ team_00_Wrapper_252/HI
+ team_00_Wrapper_253/HI
+ team_00_Wrapper_254/HI
+ team_00_Wrapper_255/HI
+ team_00_Wrapper_256/HI
+ team_00_Wrapper_257/HI
+ team_00_Wrapper_258/HI
+ team_00_Wrapper_259/HI
+ team_00_Wrapper_260/HI
+ team_00_Wrapper_261/HI
+ team_00_Wrapper_262/HI
+ team_00_Wrapper_263/HI
+ team_00_Wrapper_264/HI
+ team_00_Wrapper_265/HI
+ team_00_Wrapper_266/HI
+ team_00_Wrapper_267/HI
+ team_00_Wrapper_268/HI
+ team_00_Wrapper_269/HI
+ team_00_Wrapper_270/HI
+ team_00_Wrapper_271/HI
+ team_00_Wrapper_272/HI
+ team_00_Wrapper_273/HI
+ team_00_Wrapper_274/HI
+ team_00_Wrapper_275/HI
+ team_00_Wrapper_276/HI
+ team_00_Wrapper_277/HI
+ team_00_Wrapper_278/HI
+ team_00_Wrapper_279/HI
+ team_00_Wrapper_280/HI
+ team_00_Wrapper_281/HI
+ team_00_Wrapper_282/HI
+ team_00_Wrapper_283/HI
+ team_00_Wrapper_284/HI
+ team_00_Wrapper_285/HI
+ team_00_Wrapper_286/HI
+ team_00_Wrapper_287/HI
+ team_00_Wrapper_288/HI
+ team_00_Wrapper_289/HI
+ team_00_Wrapper_290/HI
+ team_00_Wrapper_291/HI
+ team_00_Wrapper_292/HI
+ team_00_Wrapper_293/HI
+ team_00_Wrapper_294/HI
+ team_00_Wrapper_295/HI
+ team_00_Wrapper_296/HI
+ team_00_Wrapper_297/HI
+ team_00_Wrapper_298/HI
+ team_00_Wrapper_299/HI
+ team_00_Wrapper_300/HI
+ team_00_Wrapper_301/HI
+ team_00_Wrapper_302/HI
+ team_00_Wrapper_303/HI
+ team_00_Wrapper_304/HI
+ team_00_Wrapper_305/HI
+ team_00_Wrapper_306/HI
+ team_00_Wrapper_307/HI
+ team_00_Wrapper_308/HI
+ team_00_Wrapper_309/HI
+ team_00_Wrapper_310/HI
+ team_00_Wrapper_311/HI
+ team_00_Wrapper_312/HI
+ team_00_Wrapper_313/HI
+ team_00_Wrapper_314/HI
+ team_00_Wrapper_315/HI
+ team_00_Wrapper_316/HI
+ team_00_Wrapper_317/HI
+ team_00_Wrapper_318/HI
+ team_00_Wrapper_319/HI
+ team_00_Wrapper_320/HI
+ team_00_Wrapper_321/HI
+ team_00_Wrapper_322/HI
+ team_00_Wrapper_323/HI
+ team_00_Wrapper_324/HI
+ team_00_Wrapper_325/HI
+ team_00_Wrapper_326/HI
+ team_00_Wrapper_327/HI
+ team_00_Wrapper_328/HI
+ team_00_Wrapper_329/HI
+ team_00_Wrapper_330/HI
+ team_00_Wrapper_331/HI
+ team_00_Wrapper_332/HI
+ team_00_Wrapper_333/HI
+ team_00_Wrapper_334/HI
+ team_00_Wrapper_335/HI
+ team_00_Wrapper_336/HI
+ team_00_Wrapper_337/HI
+ team_00_Wrapper_338/HI
+ team_00_Wrapper_339/HI
+ team_00_Wrapper_340/HI
+ team_00_Wrapper_341/HI
+ team_00_Wrapper_342/HI
+ team_00_Wrapper_343/HI
+ team_00_Wrapper_344/HI
+ team_00_Wrapper_345/HI
+ team_00_Wrapper_346/HI
+ team_00_Wrapper_347/HI
+ team_00_Wrapper_348/HI
+ team_00_Wrapper_349/HI
+ team_00_Wrapper_350/HI
+ team_00_Wrapper_351/HI
+ team_00_Wrapper_352/HI
+ team_00_Wrapper_353/HI
+ team_00_Wrapper_354/HI
+Found 0 partially unannotated drivers.
+
+===========================================================================
+max slew violation count 0
+max fanout violation count 49
+max cap violation count 0
+============================================================================
+
+===========================================================================
+check_setup -verbose -unconstrained_endpoints -multiple_clock -no_clock -no_input_delay -loops -generated_clocks
+===========================================================================
+Warning: There are 87 unclocked register/latch pins.
+  _1701_/CLK
+  _1702_/CLK
+  _1703_/CLK
+  _1704_/CLK
+  _1705_/CLK
+  _1706_/CLK
+  _1707_/CLK
+  _1708_/CLK
+  _1709_/CLK
+  _1710_/CLK
+  _1711_/CLK
+  _1712_/CLK
+  _1713_/CLK
+  _1714_/CLK
+  _1715_/CLK
+  _1716_/CLK
+  _1717_/CLK
+  _1718_/CLK
+  _1719_/CLK
+  _1720_/CLK
+  _1721_/CLK
+  _1722_/CLK
+  _1723_/CLK
+  _1724_/CLK
+  _1725_/CLK
+  _1726_/CLK
+  _1727_/CLK
+  _1728_/CLK
+  _1729_/CLK
+  _1730_/CLK
+  _1731_/CLK
+  _1732_/CLK
+  _1733_/CLK
+  _1734_/CLK
+  _1735_/CLK
+  _1736_/CLK
+  _1737_/CLK
+  _1738_/CLK
+  _1739_/CLK
+  _1740_/CLK
+  _1741_/CLK
+  _1742_/CLK
+  _1743_/CLK
+  _1744_/CLK
+  _1745_/CLK
+  _1746_/CLK
+  _1747_/CLK
+  _1748_/CLK
+  _1749_/CLK
+  _1750_/CLK
+  _1751_/CLK
+  _1752_/CLK
+  _1753_/CLK
+  _1754_/CLK
+  _1755_/CLK
+  _1756_/CLK
+  _1757_/CLK
+  _1758_/CLK
+  _1759_/CLK
+  _1760_/CLK
+  _1761_/CLK
+  _1762_/CLK
+  _1763_/CLK
+  _1764_/CLK
+  _1765_/CLK
+  _1766_/CLK
+  _1767_/CLK
+  _1768_/CLK
+  _1769_/CLK
+  _1770_/CLK
+  _1771_/CLK
+  _1772_/CLK
+  _1773_/CLK
+  _1774_/CLK
+  _1775_/CLK
+  _1776_/CLK
+  _1777_/CLK
+  _1778_/CLK
+  _1779_/CLK
+  _1780_/CLK
+  _1781_/CLK
+  _1782_/CLK
+  _1783_/CLK
+  _1784_/CLK
+  _1785_/CLK
+  _1786_/CLK
+  _1787_/CLK
+Warning: There are 164 unconstrained endpoints.
+  gpio_oeb[0]
+  gpio_oeb[10]
+  gpio_oeb[11]
+  gpio_oeb[12]
+  gpio_oeb[13]
+  gpio_oeb[14]
+  gpio_oeb[15]
+  gpio_oeb[16]
+  gpio_oeb[17]
+  gpio_oeb[18]
+  gpio_oeb[19]
+  gpio_oeb[1]
+  gpio_oeb[20]
+  gpio_oeb[21]
+  gpio_oeb[22]
+  gpio_oeb[23]
+  gpio_oeb[24]
+  gpio_oeb[25]
+  gpio_oeb[26]
+  gpio_oeb[27]
+  gpio_oeb[28]
+  gpio_oeb[29]
+  gpio_oeb[2]
+  gpio_oeb[30]
+  gpio_oeb[31]
+  gpio_oeb[32]
+  gpio_oeb[33]
+  gpio_oeb[34]
+  gpio_oeb[35]
+  gpio_oeb[36]
+  gpio_oeb[37]
+  gpio_oeb[3]
+  gpio_oeb[4]
+  gpio_oeb[5]
+  gpio_oeb[6]
+  gpio_oeb[7]
+  gpio_oeb[8]
+  gpio_oeb[9]
+  gpio_out[0]
+  gpio_out[10]
+  gpio_out[11]
+  gpio_out[12]
+  gpio_out[13]
+  gpio_out[14]
+  gpio_out[15]
+  gpio_out[16]
+  gpio_out[17]
+  gpio_out[18]
+  gpio_out[19]
+  gpio_out[1]
+  gpio_out[20]
+  gpio_out[21]
+  gpio_out[22]
+  gpio_out[23]
+  gpio_out[24]
+  gpio_out[25]
+  gpio_out[26]
+  gpio_out[27]
+  gpio_out[28]
+  gpio_out[29]
+  gpio_out[2]
+  gpio_out[30]
+  gpio_out[31]
+  gpio_out[32]
+  gpio_out[33]
+  gpio_out[34]
+  gpio_out[35]
+  gpio_out[36]
+  gpio_out[37]
+  gpio_out[3]
+  gpio_out[4]
+  gpio_out[5]
+  gpio_out[6]
+  gpio_out[7]
+  gpio_out[8]
+  gpio_out[9]
+  wbs_ack_o
+  _1701_/D
+  _1702_/D
+  _1703_/D
+  _1704_/D
+  _1705_/D
+  _1706_/D
+  _1707_/D
+  _1708_/D
+  _1709_/D
+  _1710_/D
+  _1711_/D
+  _1712_/D
+  _1713_/D
+  _1714_/D
+  _1715_/D
+  _1716_/D
+  _1717_/D
+  _1718_/D
+  _1719_/D
+  _1720_/D
+  _1721_/D
+  _1722_/D
+  _1723_/D
+  _1724_/D
+  _1725_/D
+  _1726_/D
+  _1727_/D
+  _1728_/D
+  _1729_/D
+  _1730_/D
+  _1731_/D
+  _1732_/D
+  _1733_/D
+  _1734_/D
+  _1735_/D
+  _1736_/D
+  _1737_/D
+  _1738_/D
+  _1739_/D
+  _1740_/D
+  _1741_/D
+  _1742_/D
+  _1743_/D
+  _1744_/D
+  _1745_/D
+  _1746_/D
+  _1747_/D
+  _1748_/D
+  _1749_/D
+  _1750_/D
+  _1751_/D
+  _1752_/D
+  _1753_/D
+  _1754_/D
+  _1755_/D
+  _1756_/D
+  _1757_/D
+  _1758_/D
+  _1759_/D
+  _1760_/D
+  _1761_/D
+  _1762_/D
+  _1763_/D
+  _1764_/D
+  _1765_/D
+  _1766_/D
+  _1767_/D
+  _1768_/D
+  _1769_/D
+  _1770_/D
+  _1771_/D
+  _1772_/D
+  _1773_/D
+  _1774_/D
+  _1775_/D
+  _1776_/D
+  _1777_/D
+  _1778_/D
+  _1779_/D
+  _1780_/D
+  _1781_/D
+  _1782_/D
+  _1783_/D
+  _1784_/D
+  _1785_/D
+  _1786_/D
+  _1787_/D

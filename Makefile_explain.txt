@@ -1,0 +1,228 @@
+Author: Alex Weyer 8/16/2026
+
+=============================
+            TAs:
+=============================
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| Target                            | Description                                        | Example Usage                            |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| venv                              | Prepares a local Python virtual environment and    | make venv                                |
+|                                   | installs dependencies like PyYAML and matplotlib.  | source venv/bin/activate                 |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| check-venv                        | Checks if the current shell is a python 3 virtual  | make check-venv                          |
+|                                   | environment. If not, gives instructions.           |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| purdue-setup                      | Installs dependencies, Caravel, MCW, PDK, and      | make purdue-setup                        |
+|                                   | configures BusWrap for the Purdue environment.     |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| init_team_##                      | Initializes folder structure and template files    | make init_team_04                        |
+|                                   | for a given team number (00-99).                   | make init_team_04 pristine=1             |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| delete_team_##                    | Removes all files and directories relating to a    | make delete_team_04 ALLOW_DELETE=1       |
+|                                   | team. Do not use without TA permission!            |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| nebula-team                       | Auto-populates includes and config.json with source| make nebula-team                         |
+|                                   | files in your team's src directory.                |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| nebula                            | Generates BusWrap RTL, top-level NEBULA wrapper,   | make nebula                              |
+|                                   | and update include file lists via Python scripts.  | make nebula clk_per_ns=100               |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| bus-wrap-setup                    | Installs svmodule and clones the BusWrap repo.     | make bus-wrap-setup                      |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| bus-wrap-generate                 | Runs the Makefile inside verilog/rtl to generate   | make bus-wrap-generate                   |
+|                                   | BusWrap Verilog structures for all active teams.   |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| pll-calc-setup                    | Clones the caravel PLL calculator repo.            | make pll-calc-setup                      |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| caravel-pll-calc                  | Calculates PLL register values for a desired clock | make caravel-pll-calc freq_MHz=40        |
+|                                   | clock frequency or lists all possible configs.     | make caravel-pll-calc                    |
+|                                   | These parameters should be used with your C file   |                                          |
+|                                   | to set the PLL output clock frequency.             |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| fpga-pll-calc                     | Outputs a PLL module with parameters set to get    | make fpga-pll-calc freq_MHz=40           |
+|                                   | a desired clock frequency on the FPGA.             |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| openlane2                         | Clones librelane and runs smoke test.              | make openlane2                           |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| list                              | Lists all designs avalible to harden.              | make list                                |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| team_##                           | Runs LibreLane flow on a specific team's design.   | make team_00                             |
+|                                   | Use this to harden your team's macro.              |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| harden                            | Hardens all team's designs then hardens the        | make harden                              |
+|                                   | user_project_wrapper (NEBULA).                     |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| sim-src-<team>-<module>           | Compiles and runs a source iVerilog simulation for | make sim-src-team_00-t00_flex_counter    |
+|                                   | a module testbench located in the dv folder.       |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| sim-syn-<team>-<module>           | Compiles and runs a gate-level iVerilog simulation | make sim-syn-team_00-t00_flex_counter    |
+|                                   | for amodule testbench located in the dv folder.    |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| tbsim-source-<team>-<module>      | Compiles and launches a VCS waveform simulation    | make tbsim-source-team_00-t00_flex_ctr   |
+|                                   | environment for a specific module testbench.       |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| purdue-verify-team_##-rtl         | Runs full system RTL simulation via native GCC     | make purdue-verify-team_00-rtl           |
+|                                   | toolchain instead of using Docker containers.      |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| purdue-verify-team_##-gl[-sdf]    | Executes gate-level (GL) or SDF timing simulations | make purdue-verify-team_00-gl            |
+|                                   | locally without running Docker.                    | make purdue-verify-team_00-gl-sdf        |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| cram_team_##                      | Synthesizes, places, routes, and flashes a team's  | make cram_team_00                        |
+|                                   | design onto an iCE40 HX8K FPGA board (volatile)    | FPGA must be in CRAM configuration       |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| flash_team_##                     | Synthesizes, places, routes, and flashes a team's  | make flash_team_00                       |
+|                                   | design onto an iCE40 HX8K FPGA board (non-volatile)| FPGA must be in flash configuration      |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| gdsview_<block>_klayout           | Opens the block's GDSII layout file inside         | make gdsview_team_00_klayout             |
+|                                   | KLayout within an OpenLane 2 Nix-shell environment.|                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| gdsedit_all_klayout               | Opens the block's GDSII layout file with editing   | make gdsedit_team_00_klayout             |
+| WARNING: USE WITH EXTREME CAUTION | permissions inside Klayout within a Nix-shell env  |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| gdsrender_<block>_klayout         | Renders the block's GDSII layout file inside       | make gdsrender_team_00_klayout           |
+|                                   | KLayout and saves to renders/ directory            |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| gdsrender_all_klayout             | Renders all GDSII layout files inside gds directory| make gdsrender_all_klayout               |
+|                                   | using KLayout and saves to renders/ directory      |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| vlint-<team>[-<module>]           | Runs Verilator linting checks against top-level    | make vlint-team_00                       |
+|                                   | team structures or individual HDL submodules.      | make vlint-team_00-t00_flex_counter      |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| syn-<team>[-<module>]             | Synthesises specified team top-level or submodule  | make syn-team_00                         |
+|                                   |                                                    | make syn-team_00-t00_flex_counter        |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| sv2v_<team>                       | Converts SystemVerilog HDL files into standard     | make sv2v_team_00                        |
+|                                   | Verilog files under the converted_modules path.    |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| assemble_<name>                   | Assembles RISC-V assembly (.asm) files into C      | make assemble_my_program                 |
+|                                   | memory header arrays for initial loading into RAM. |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| congestion_gui                    | Launches OpenROAD GUI inside Nix shell to visualize| make congestion_gui                      |
+|                                   | placement and routing layout congestion metrics.   |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| zicsr-fix                         | Patches architecture flags in MCW variable files   | make zicsr-fix                           |
+|                                   | to match 'rv32i_zicsr' ISA string requirements.    |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| clean-team_##                     | Deletes generated gate-level outputs (GDS, LEF,    | make clean-team_00                       |
+|                                   | MAG, SDF, SPEF) for a specific team directory.     |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| clean                             | Deletes all temporary files for all teams.         | make clean                               |
+|                                   |                                                    |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| uncompress                        | Uncompresses all files in the repo. Make sure to   | make uncompress                          |
+|                                   | always run this after cloning or pulling from repo.|                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| compress                          | Compresses all files over 100MB in this repo.      | make compress                            |
+|                                   | you MUST run this before pushing any large files.  |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| purdue-check                      | Runs GitHub Actions scripts locally to enforce     | make purdue-check                        |
+|                                   | several NEBULA requirements. Run before PRs.       |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| update-naming                     | Attempts to auto-rename all files/instantiations   | make update-naming                       |
+|                                   | in all team's src directories. TAs ONLY!           | make update-naming write_enable=1        |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| purdue-flash-<team>               | Executes PCB flashing script. This programs the    | make purdue-flash-team_00                |
+|                                   | management core and allows your project enable     |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+
+
+
+
+
+
+=============================
+          STUDENTS:
+=============================
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| Target                            | Description                                        | Example Usage                            |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| venv                              | Prepares a local Python virtual environment and    | make venv                                |
+|                                   | installs dependencies like PyYAML and matplotlib.  | source venv/bin/activate                 |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| purdue-setup                      | Installs dependencies, Caravel, MCW, PDK, and      | make purdue-setup                        |
+|                                   | configures BusWrap for the Purdue environment.     |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| init_team_##                      | Initializes folder structure and template files    | make init_team_04                        |
+|                                   | for a given team number (00-99).                   | make init_team_04 pristine=1             |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| nebula-team                       | Auto-populates includes and config.json with source| make nebula-team                         |
+|                                   | files in your team's src directory.                |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| nebula                            | Generates BusWrap RTL, top-level NEBULA wrapper,   | make nebula                              |
+|                                   | and update include file lists via Python scripts.  |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| bus-wrap-setup                    | Installs svmodule and clones the BusWrap repo.     | make bus-wrap-setup                      |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| bus-wrap-generate                 | Runs the Makefile inside verilog/rtl to generate   | make bus-wrap-generate                   |
+|                                   | BusWrap Verilog structures for all active teams.   |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| pll-calc-setup                    | Clones the caravel PLL calculator repo.            | make pll-calc-setup                      |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| caravel-pll-calc                  | Calculates PLL register values for a desired clock | make caravel-pll-calc freq_MHz=40        |
+|                                   | clock frequency or lists all possible configs.     | make caravel-pll-calc                    |
+|                                   | These parameters should be used with your C file   |                                          |
+|                                   | to set the PLL output clock frequency.             |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| fpga-pll-calc                     | Outputs a PLL module with parameters set to get    | make fpga-pll-calc freq_MHz=40           |
+|                                   | a desired clock frequency on the FPGA.             |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| openlane2                         | Clones librelane and runs smoke test.              | make openlane2                           |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| team_##                           | Runs LibreLane flow on a specific team's design.   | make team_00                             |
+|                                   | Use this to harden your team's macro.              |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| sim-src-<team>-<module>           | Compiles and runs a source iVerilog simulation for | make sim-src-team_00-t00_flex_counter    |
+|                                   | a module testbench located in the dv folder.       |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| sim-syn-<team>-<module>           | Compiles and runs a gate-level iVerilog simulation | make sim-syn-team_00-t00_flex_counter    |
+|                                   | for amodule testbench located in the dv folder.    |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| tbsim-source-<team>-<module>      | Compiles and launches a VCS waveform simulation    | make tbsim-source-team_00-t00_flex_ctr   |
+|                                   | environment for a specific module testbench.       |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| purdue-verify-team_##-rtl         | Runs full system RTL simulation via native GCC     | make purdue-verify-team_00-rtl           |
+|                                   | toolchain instead of using Docker containers.      |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| purdue-verify-team_##-gl[-sdf]    | Executes gate-level (GL) or SDF timing simulations | make purdue-verify-team_00-gl            |
+|                                   | locally without running Docker.                    | make purdue-verify-team_00-gl-sdf        |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| cram_team_##                      | Synthesizes, places, routes, and flashes a team's  | make cram_team_00                        |
+|                                   | design onto an iCE40 HX8K FPGA board (volatile)    | FPGA must be in CRAM configuration       |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| flash_team_##                     | Synthesizes, places, routes, and flashes a team's  | make flash_team_00                       |
+|                                   | design onto an iCE40 HX8K FPGA board (non-volatile)| FPGA must be in flash configuration      |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| gdsview_team_##_klayout           | Opens the block's GDSII layout file inside         | make gdsview_team_00_klayout             |
+|                                   | KLayout within a librelane Nix-shell environment.  |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| gdsrender_team_##_klayout         | Renders the block's GDSII layout file inside       | make gdsrender_team_00_klayout           |
+|                                   | KLayout and saves to renders/ directory            |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| vlint-<team>[-<module>]           | Runs Verilator linting checks against top-level    | make vlint-team_00                       |
+|                                   | team structures or individual HDL submodules.      | make vlint-team_00-t00_flex_counter      |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| syn-<team>[-<module>]             | Synthesises specified team top-level or submodule  | make syn-team_00                         |
+|                                   |                                                    | make syn-team_00-t00_flex_counter        |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| assemble_<name>                   | Assembles RISC-V assembly (.asm) files into C      | make assemble_my_program                 |
+|                                   | memory header arrays for initial loading into RAM. |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| clean-team_##                     | Deletes generated gate-level outputs (GDS, LEF,    | make clean-team_00                       |
+|                                   | MAG, SDF, SPEF) for a specific team directory.     |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| clean                             | Deletes all temporary files for all teams.         | make clean                               |
+|                                   |                                                    |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| uncompress                        | Uncompresses all files in the repo. Make sure to   | make uncompress                          |
+|                                   | always run this after cloning or pulling from repo.|                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| compress                          | Compresses all files over 100MB in this repo.      | make compress                            |
+|                                   | you MUST run this before pushing any large files.  |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| purdue-check                      | Runs GitHub Actions scripts locally to enforce     | make purdue-check                        |
+|                                   | several NEBULA requirements. Run before PRs.       |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+| purdue-flash-<team>               | Executes PCB flashing script. This programs the    | make purdue-flash-team_00                |
+|                                   | management core and allows your project enable.    |                                          |
++-----------------------------------+----------------------------------------------------+------------------------------------------+
+Expand your terminal if the formatting is messed up

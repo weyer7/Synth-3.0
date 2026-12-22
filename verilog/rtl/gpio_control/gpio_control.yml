@@ -1,0 +1,185 @@
+---
+info:
+  name: gpio_control
+  description: GPIO Control to select which design has control
+  repo: STARS-Design-Track-2024/Project_Template.git
+  owner: Purdue University
+  license: APACHE 2.0
+  author: Alex Weyer, Aidan Jacobsen
+  email: weyer7@purdue.edu jacobse7@purdue.edu
+  version: v1.1.0
+  date: 17-08-2026
+  category: digital
+  tags:
+    - counter
+    - sample project
+  bus:
+    - wb
+  type: soft
+  status: verified
+  qualification: N/A
+  cell_count: N/A
+  width: 0.0
+  height: 0.0
+  technology: N/A
+  clock_freq_mhz: 40
+  digital_supply_voltage: n/a
+  analog_supply_voltage: n/a
+
+parameters:
+  - name: NUM_TEAMS
+    default: 0
+    description: Number of teams in NEBULA (excluding team_00)
+
+ports:
+  - name: pin_0to3_sel
+    width: 32
+    direction: input
+    description: pin_0to3_sel
+  - name: pin_4to7_sel
+    width: 32
+    direction: input
+    description: pin_4to7_sel
+  - name: pin_8to11_sel
+    width: 32
+    direction: input
+    description: pin_8to11_sel
+  - name: pin_12to15_sel
+    width: 32
+    direction: input
+    description: pin_12to15_sel
+  - name: pin_16to19_sel
+    width: 32
+    direction: input
+    description: pin_16to19_sel
+  - name: pin_20to23_sel
+    width: 32
+    direction: input
+    description: pin_20to23_sel
+  - name: pin_24to27_sel
+    width: 32
+    direction: input
+    description: pin_24to27_sel
+  - name: pin_28to31_sel
+    width: 32
+    direction: input
+    description: pin_28to31_sel
+  - name: pin_32to35_sel
+    width: 32
+    direction: input
+    description: pin_32to35_sel
+  - name: pin_36to37_sel
+    width: 32
+    direction: input
+    description: pin_36to37_sel
+
+external_interface:
+  - name: designs_gpio_oeb_flat
+    port: designs_gpio_oeb_flat
+    width: (NUM_TEAMS + 1) * 38
+    direction: input
+    description: OEB signals from team designs
+  - name: designs_gpio_out_flat
+    port: designs_gpio_out_flat
+    width: (NUM_TEAMS + 1) * 38
+    direction: input
+    description: Output signals from team designs
+  - name: muxxed_io_oeb
+    port: muxxed_io_oeb
+    width: 38
+    direction: output
+    description: Output OEB to GPIO
+  - name: muxxed_io_out
+    port: muxxed_io_out
+    width: 38
+    direction: output
+    description: Output to GPIO
+
+clock:
+  name: clk
+
+reset:
+  name: nrst
+  level: 0
+
+registers:
+  - name: PIN_0TO3_SEL_VAL
+    size: 32
+    mode: w
+    fifo: false
+    offset: 0
+    bit_access: false
+    write_port: pin_0to3_sel
+    description: Register for pin_0to3_sel
+  - name: PIN_4TO7_SEL_VAL
+    size: 32
+    mode: w
+    fifo: false
+    offset: 4
+    bit_access: false
+    write_port: pin_4to7_sel
+    description: Register for pin_4to7_sel
+  - name: PIN_8TO11_SEL_VAL
+    size: 32
+    mode: w
+    fifo: false
+    offset: 8
+    bit_access: false
+    write_port: pin_8to11_sel
+    description: Register for pin_8to11_sel
+  - name: PIN_12TO15_SEL_VAL
+    size: 32
+    mode: w
+    fifo: false
+    offset: 12
+    bit_access: false
+    write_port: pin_12to15_sel
+    description: Register for pin_12to15_sel
+  - name: PIN_16TO19_SEL_VAL
+    size: 32
+    mode: w
+    fifo: false
+    offset: 16
+    bit_access: false
+    write_port: pin_16to19_sel
+    description: Register for pin_16to19_sel
+  - name: PIN_20TO23_SEL_VAL
+    size: 32
+    mode: w
+    fifo: false
+    offset: 20
+    bit_access: false
+    write_port: pin_20to23_sel
+    description: Register for pin_20to23_sel
+  - name: PIN_24TO27_SEL_VAL
+    size: 32
+    mode: w
+    fifo: false
+    offset: 24
+    bit_access: false
+    write_port: pin_24to27_sel
+    description: Register for pin_24to27_sel
+  - name: PIN_28TO31_SEL_VAL
+    size: 32
+    mode: w
+    fifo: false
+    offset: 28
+    bit_access: false
+    write_port: pin_28to31_sel
+    description: Register for pin_28to31_sel
+  - name: PIN_32TO35_SEL_VAL
+    size: 32
+    mode: w
+    fifo: false
+    offset: 32
+    bit_access: false
+    write_port: pin_32to35_sel
+    description: Register for pin_32to35_sel
+  - name: PIN_36TO37_SEL_VAL
+    size: 32
+    mode: w
+    fifo: false
+    offset: 36
+    bit_access: false
+    write_port: pin_36to37_sel
+    description: Register for pin_36to37_sel

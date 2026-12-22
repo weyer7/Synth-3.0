@@ -1,0 +1,7 @@
+# Team 00
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_00/team_00_WB.v
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_00/team_00_Wrapper.sv
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_00/team_00.sv
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_00/src/t00_decoder_for_GPIO.sv
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_00/src/t00_flex_counter.sv
+# -v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_00/src/t00_ssdec.sv

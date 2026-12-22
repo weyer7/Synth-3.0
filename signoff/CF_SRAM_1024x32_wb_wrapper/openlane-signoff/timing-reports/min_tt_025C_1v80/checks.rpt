@@ -1,0 +1,163 @@
+
+===========================================================================
+report_checks -unconstrained
+===========================================================================
+======================= min_tt_025C_1v80 Corner ===================================
+
+Startpoint: wb_rst_i (input port clocked by clk)
+Endpoint: _45_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock clk (rise edge)
+                                  5.570000    5.570000   clock network delay (propagated)
+                                 12.500000   18.070000 v input external delay
+     1    0.002353    0.000000    0.000000   18.070000 v wb_rst_i (in)
+                                                         wb_rst_i (net)
+                      0.000019    0.000011   18.070009 v input1/A (sky130_fd_sc_hd__buf_1)
+     1    0.008749    0.057575    0.101039   18.171049 v input1/X (sky130_fd_sc_hd__buf_1)
+                                                         net1 (net)
+                      0.057575    0.000220   18.171270 v _11_/A (sky130_fd_sc_hd__inv_2)
+     1    0.009989    0.052430    0.072156   18.243425 ^ _11_/Y (sky130_fd_sc_hd__inv_2)
+                                                         _00_ (net)
+                      0.052451    0.000300   18.243725 ^ _45_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                                             18.243725   data arrival time
+
+                                 25.000000   25.000000   clock clk (rise edge)
+                                  4.650000   29.650000   clock source latency
+     1    0.050391    0.610000    0.000000   29.650000 ^ wb_clk_i (in)
+                                                         wb_clk_i (net)
+                      0.623815    0.006562   29.656561 ^ clkbuf_0_wb_clk_i/A (sky130_fd_sc_hd__clkbuf_16)
+     2    0.058800    0.086767    0.279163   29.935724 ^ clkbuf_0_wb_clk_i/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_0_wb_clk_i (net)
+                      0.087520    0.005336   29.941061 ^ clkbuf_1_0__f_wb_clk_i/A (sky130_fd_sc_hd__clkbuf_16)
+     2    0.052474    0.071147    0.158455   30.099514 ^ clkbuf_1_0__f_wb_clk_i/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_1_0__leaf_wb_clk_i (net)
+                      0.071151    0.000551   30.100065 ^ _45_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                                 -0.100000   30.000067   clock uncertainty
+                                  0.000000   30.000067   clock reconvergence pessimism
+                                  0.236428   30.236496   library recovery time
+                                             30.236496   data required time
+---------------------------------------------------------------------------------------------
+                                             30.236496   data required time
+                                            -18.243725   data arrival time
+---------------------------------------------------------------------------------------------
+                                             11.992771   slack (MET)
+
+
+Startpoint: wbs_we_i (input port clocked by clk)
+Endpoint: wbs_dat_o[9] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock clk (rise edge)
+                                  5.570000    5.570000   clock network delay (propagated)
+                                  3.740000    9.310000 v input external delay
+     1    0.003637    0.140000    0.000000    9.310000 v wbs_we_i (in)
+                                                         wbs_we_i (net)
+                      0.140063    0.000033    9.310033 v input50/A (sky130_fd_sc_hd__buf_2)
+     5    0.051209    0.123811    0.260822    9.570854 v input50/X (sky130_fd_sc_hd__buf_2)
+                                                         net50 (net)
+                      0.123842    0.002141    9.572995 v fanout85/A (sky130_fd_sc_hd__buf_4)
+    15    0.066134    0.091818    0.244775    9.817770 v fanout85/X (sky130_fd_sc_hd__buf_4)
+                                                         net85 (net)
+                      0.091908    0.000440    9.818210 v fanout84/A (sky130_fd_sc_hd__clkbuf_2)
+    15    0.035304    0.135373    0.222588   10.040798 v fanout84/X (sky130_fd_sc_hd__clkbuf_2)
+                                                         net84 (net)
+                      0.135374    0.000494   10.041291 v _16_/A_N (sky130_fd_sc_hd__and4b_1)
+     1    0.023108    0.235141    0.442149   10.483440 ^ _16_/X (sky130_fd_sc_hd__and4b_1)
+                                                         net83 (net)
+                      0.235142    0.001105   10.484545 ^ output83/A (sky130_fd_sc_hd__buf_12)
+     1    0.192310    0.221306    0.295173   10.779717 ^ output83/X (sky130_fd_sc_hd__buf_12)
+                                                         wbs_dat_o[9] (net)
+                      0.221420    0.002877   10.782595 ^ wbs_dat_o[9] (out)
+                                             10.782595   data arrival time
+
+                                 25.000000   25.000000   clock clk (rise edge)
+                                  4.650000   29.650000   clock network delay (propagated)
+                                 -0.100000   29.549999   clock uncertainty
+                                  0.000000   29.549999   clock reconvergence pessimism
+                                 -3.620000   25.929998   output external delay
+                                             25.929998   data required time
+---------------------------------------------------------------------------------------------
+                                             25.929998   data required time
+                                            -10.782595   data arrival time
+---------------------------------------------------------------------------------------------
+                                             15.147404   slack (MET)
+
+
+
+
+===========================================================================
+report_checks --slack_max -0.01
+============================================================================
+======================= min_tt_025C_1v80 Corner ===================================
+
+No paths found.
+
+
+===========================================================================
+ report_check_types -max_slew -max_cap -max_fanout -violators
+============================================================================
+======================= min_tt_025C_1v80 Corner ===================================
+
+
+
+===========================================================================
+report_parasitic_annotation -report_unannotated
+============================================================================
+Found 33 unannotated drivers.
+ wbs_adr_i[0]
+ wbs_adr_i[12]
+ wbs_adr_i[13]
+ wbs_adr_i[14]
+ wbs_adr_i[15]
+ wbs_adr_i[16]
+ wbs_adr_i[17]
+ wbs_adr_i[18]
+ wbs_adr_i[19]
+ wbs_adr_i[1]
+ wbs_adr_i[20]
+ wbs_adr_i[21]
+ wbs_adr_i[22]
+ wbs_adr_i[23]
+ wbs_adr_i[24]
+ wbs_adr_i[25]
+ wbs_adr_i[26]
+ wbs_adr_i[27]
+ wbs_adr_i[28]
+ wbs_adr_i[29]
+ wbs_adr_i[30]
+ wbs_adr_i[31]
+ clkload0/Y
+ i_sram/ScanOutCC
+ i_sram_90/HI
+ i_sram_91/HI
+ i_sram_92/HI
+ i_sram_93/HI
+ i_sram_94/HI
+ i_sram_95/HI
+ i_sram_96/HI
+ i_sram_97/LO
+ i_sram_98/LO
+Found 0 partially unannotated drivers.
+
+===========================================================================
+max slew violation count 0
+max fanout violation count 0
+max cap violation count 0
+============================================================================
+
+===========================================================================
+check_setup -verbose -unconstrained_endpoints -multiple_clock -no_clock -no_input_delay -loops -generated_clocks
+===========================================================================
+Warning: There are 5 unconstrained endpoints.
+  i_sram/SM
+  i_sram/ScanInCC
+  i_sram/ScanInDL
+  i_sram/ScanInDR
+  i_sram/TM

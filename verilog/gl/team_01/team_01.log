@@ -1,0 +1,3303 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+50 (git sha1 583f380c6, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog -sv -noblackbox /home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/*.sv /home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/team_01.sv; synth -top team_01; 	dfflibmap -liberty /home/ajwey/Purdue/STARS/nebula-vi/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_100C_1v80.lib; abc -liberty /home/ajwey/Purdue/STARS/nebula-vi/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_100C_1v80.lib; clean; write_verilog -noattr -noexpr -nohex -nodec -defparam /home/ajwey/Purdue/STARS/nebula-vi/verilog/gl/team_01//team_01.v;' --
+
+1. Executing Verilog-2005 frontend: /home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv
+Parsing SystemVerilog input from `/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv' to AST representation.
+Generating RTLIL representation for module `\t01_dft_tester'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv
+Parsing SystemVerilog input from `/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv' to AST representation.
+Generating RTLIL representation for module `\t01_wb_manager'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/team_01.sv
+Parsing SystemVerilog input from `/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/team_01.sv' to AST representation.
+Generating RTLIL representation for module `\team_01'.
+Successfully finished Verilog frontend.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \team_01
+Used module:     \t01_dft_tester
+Used module:         \t01_wb_manager
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \team_01
+Used module:     \t01_dft_tester
+Used module:         \t01_wb_manager
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:152$proc$149 in module t01_wb_manager.
+Marked 1 switch rules as full_case in process $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:139$proc$145 in module t01_wb_manager.
+Marked 4 switch rules as full_case in process $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:83$proc$140 in module t01_wb_manager.
+Marked 1 switch rules as full_case in process $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138 in module t01_wb_manager.
+Marked 1 switch rules as full_case in process $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:1036$proc$132 in module t01_dft_tester.
+Marked 46 switch rules as full_case in process $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28 in module t01_dft_tester.
+Marked 1 switch rules as full_case in process $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26 in module t01_dft_tester.
+Marked 1 switch rules as full_case in process $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:375$proc$25 in module t01_dft_tester.
+Marked 3 switch rules as full_case in process $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:231$proc$13 in module t01_dft_tester.
+Marked 1 switch rules as full_case in process $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:205$proc$4 in module t01_dft_tester.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 47 redundant assignments.
+Promoted 60 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \nRST in `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:139$proc$145'.
+Found async reset \nRST in `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138'.
+Found async reset \nRST in `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+Found async reset \nRST in `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:231$proc$13'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 2 switches.
+<suppressed ~56 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\team_01.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/team_01.sv:201$proc$154'.
+Creating decoders for process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:152$proc$149'.
+     1/2: $2\next_data_o[31:0]
+     2/2: $1\next_data_o[31:0]
+Creating decoders for process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:139$proc$145'.
+     1/1: $0\prev_busy_o[0:0]
+Creating decoders for process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:83$proc$140'.
+     1/32: $4\next_busy_o[0:0]
+     2/32: $4\next_CYC_O[0:0]
+     3/32: $4\next_STB_O[0:0]
+     4/32: $4\next_WE_O[0:0]
+     5/32: $4\next_SEL_O[3:0]
+     6/32: $4\next_DAT_O[31:0]
+     7/32: $4\next_ADR_O[31:0]
+     8/32: $4\next_state[1:0]
+     9/32: $3\next_state[1:0]
+    10/32: $3\next_busy_o[0:0]
+    11/32: $3\next_CYC_O[0:0]
+    12/32: $3\next_STB_O[0:0]
+    13/32: $3\next_WE_O[0:0]
+    14/32: $3\next_SEL_O[3:0]
+    15/32: $3\next_DAT_O[31:0]
+    16/32: $3\next_ADR_O[31:0]
+    17/32: $2\next_state[1:0]
+    18/32: $2\next_busy_o[0:0]
+    19/32: $2\next_CYC_O[0:0]
+    20/32: $2\next_STB_O[0:0]
+    21/32: $2\next_WE_O[0:0]
+    22/32: $2\next_SEL_O[3:0]
+    23/32: $2\next_DAT_O[31:0]
+    24/32: $2\next_ADR_O[31:0]
+    25/32: $1\next_busy_o[0:0]
+    26/32: $1\next_CYC_O[0:0]
+    27/32: $1\next_STB_O[0:0]
+    28/32: $1\next_WE_O[0:0]
+    29/32: $1\next_SEL_O[3:0]
+    30/32: $1\next_DAT_O[31:0]
+    31/32: $1\next_ADR_O[31:0]
+    32/32: $1\next_state[1:0]
+Creating decoders for process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138'.
+     1/9: $0\CYC_O[0:0]
+     2/9: $0\STB_O[0:0]
+     3/9: $0\WE_O[0:0]
+     4/9: $0\SEL_O[3:0]
+     5/9: $0\DAT_O[31:0]
+     6/9: $0\ADR_O[31:0]
+     7/9: $0\busy_o[0:0]
+     8/9: $0\data_o[31:0]
+     9/9: $0\curr_state[1:0]
+Creating decoders for process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:1036$proc$132'.
+     1/3: $1\test_pass_o[0:0]
+     2/3: $1\test_fail_o[0:0]
+     3/3: $1\test_done_o[0:0]
+Creating decoders for process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+     1/325: $25\next_first_fail_actual[31:0]
+     2/325: $25\next_first_fail_expected[31:0]
+     3/325: $25\next_first_fail_addr[31:0]
+     4/325: $25\next_first_error_valid[0:0]
+     5/325: $24\next_first_fail_actual[31:0]
+     6/325: $24\next_first_fail_expected[31:0]
+     7/325: $24\next_first_fail_addr[31:0]
+     8/325: $24\next_first_error_valid[0:0]
+     9/325: $23\next_first_fail_actual[31:0]
+    10/325: $23\next_first_fail_expected[31:0]
+    11/325: $23\next_first_fail_addr[31:0]
+    12/325: $23\next_first_error_valid[0:0]
+    13/325: $22\next_first_fail_actual[31:0]
+    14/325: $22\next_first_fail_expected[31:0]
+    15/325: $22\next_first_fail_addr[31:0]
+    16/325: $22\next_first_error_valid[0:0]
+    17/325: $21\next_first_fail_actual[31:0]
+    18/325: $21\next_first_fail_expected[31:0]
+    19/325: $21\next_first_fail_addr[31:0]
+    20/325: $21\next_first_error_valid[0:0]
+    21/325: $20\next_first_fail_actual[31:0]
+    22/325: $20\next_first_fail_expected[31:0]
+    23/325: $20\next_first_fail_addr[31:0]
+    24/325: $20\next_first_error_valid[0:0]
+    25/325: $19\next_first_fail_actual[31:0]
+    26/325: $19\next_first_fail_expected[31:0]
+    27/325: $19\next_first_fail_addr[31:0]
+    28/325: $7\next_first_peripheral_fail[7:0]
+    29/325: $19\next_first_error_valid[0:0]
+    30/325: $18\next_first_fail_actual[31:0]
+    31/325: $18\next_first_fail_expected[31:0]
+    32/325: $18\next_first_fail_addr[31:0]
+    33/325: $18\next_first_error_valid[0:0]
+    34/325: $17\next_first_fail_actual[31:0]
+    35/325: $17\next_first_fail_expected[31:0]
+    36/325: $17\next_first_fail_addr[31:0]
+    37/325: $17\next_first_error_valid[0:0]
+    38/325: $5\next_reg_test_fail[0:0]
+    39/325: $5\next_reg_test_pass[0:0]
+    40/325: $4\next_reg_test_done[0:0]
+    41/325: $5\next_reg_fail_flag[0:0]
+    42/325: $2$bitselwrite$pos$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:918$3[7:0]$108
+    43/325: $6\next_ram_p4_fail[0:0]
+    44/325: $7\next_ram_p4_pass[0:0]
+    45/325: $6\next_ram_p4_done[0:0]
+    46/325: $6\next_ram_p3_fail[0:0]
+    47/325: $7\next_ram_p3_pass[0:0]
+    48/325: $6\next_ram_p3_done[0:0]
+    49/325: $6\next_ram_p2_fail[0:0]
+    50/325: $7\next_ram_p2_pass[0:0]
+    51/325: $6\next_ram_p2_done[0:0]
+    52/325: $6\next_ram_p1_fail[0:0]
+    53/325: $6\next_ram_p1_pass[0:0]
+    54/325: $6\next_ram_p1_done[0:0]
+    55/325: $7\next_ram_test_fail[0:0]
+    56/325: $7\next_ram_test_pass[0:0]
+    57/325: $6\next_ram_test_done[0:0]
+    58/325: $9\next_peripheral_test_fail[0:0]
+    59/325: $9\next_peripheral_test_pass[0:0]
+    60/325: $6\next_peripheral_test_done[0:0]
+    61/325: $6\next_first_peripheral_fail[7:0]
+    62/325: $5\next_peripheral_fail_bitmap[255:0]
+    63/325: $10\next_ram_fail_flag[0:0]
+    64/325: $5\next_peripheral_fail_flag[0:0]
+    65/325: $1$bitselwrite$pos$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:918$3[7:0]$107
+    66/325: $5\next_ram_p4_fail[0:0]
+    67/325: $6\next_ram_p4_pass[0:0]
+    68/325: $5\next_ram_p4_done[0:0]
+    69/325: $5\next_ram_p3_fail[0:0]
+    70/325: $6\next_ram_p3_pass[0:0]
+    71/325: $5\next_ram_p3_done[0:0]
+    72/325: $5\next_ram_p2_fail[0:0]
+    73/325: $6\next_ram_p2_pass[0:0]
+    74/325: $5\next_ram_p2_done[0:0]
+    75/325: $5\next_ram_p1_fail[0:0]
+    76/325: $5\next_ram_p1_pass[0:0]
+    77/325: $5\next_ram_p1_done[0:0]
+    78/325: $6\next_ram_test_fail[0:0]
+    79/325: $6\next_ram_test_pass[0:0]
+    80/325: $5\next_ram_test_done[0:0]
+    81/325: $8\next_peripheral_test_fail[0:0]
+    82/325: $8\next_peripheral_test_pass[0:0]
+    83/325: $5\next_peripheral_test_done[0:0]
+    84/325: $4\next_reg_test_fail[0:0]
+    85/325: $4\next_reg_test_pass[0:0]
+    86/325: $3\next_reg_test_done[0:0]
+    87/325: $16\next_first_fail_actual[31:0]
+    88/325: $16\next_first_fail_expected[31:0]
+    89/325: $16\next_first_fail_addr[31:0]
+    90/325: $16\next_first_error_valid[0:0]
+    91/325: $5\next_first_peripheral_fail[7:0]
+    92/325: $4\next_peripheral_fail_bitmap[255:0]
+    93/325: $9\next_ram_fail_flag[0:0]
+    94/325: $4\next_peripheral_fail_flag[0:0]
+    95/325: $4\next_reg_fail_flag[0:0]
+    96/325: $21\next_state[5:0]
+    97/325: $20\next_state[5:0]
+    98/325: $5\next_ram_test_fail[0:0]
+    99/325: $5\next_ram_test_pass[0:0]
+   100/325: $5\next_ram_p4_pass[0:0]
+   101/325: $19\next_state[5:0]
+   102/325: $4\next_ram_test_fail[0:0]
+   103/325: $4\next_ram_test_pass[0:0]
+   104/325: $4\next_ram_test_done[0:0]
+   105/325: $4\next_ram_p4_pass[0:0]
+   106/325: $4\next_ram_p4_done[0:0]
+   107/325: $12\next_ram_word_cnt[31:0]
+   108/325: $15\next_first_fail_actual[31:0]
+   109/325: $15\next_first_fail_expected[31:0]
+   110/325: $15\next_first_fail_addr[31:0]
+   111/325: $15\next_first_error_valid[0:0]
+   112/325: $14\next_first_fail_actual[31:0]
+   113/325: $14\next_first_fail_expected[31:0]
+   114/325: $14\next_first_fail_addr[31:0]
+   115/325: $14\next_first_error_valid[0:0]
+   116/325: $8\next_ram_fail_flag[0:0]
+   117/325: $4\next_ram_p4_fail[0:0]
+   118/325: $3\next_ram_p4_pass[0:0]
+   119/325: $3\next_ram_p4_done[0:0]
+   120/325: $3\next_ram_test_fail[0:0]
+   121/325: $3\next_ram_test_pass[0:0]
+   122/325: $3\next_ram_test_done[0:0]
+   123/325: $11\next_ram_word_cnt[31:0]
+   124/325: $18\next_state[5:0]
+   125/325: $3\next_ram_p4_fail[0:0]
+   126/325: $13\next_first_fail_actual[31:0]
+   127/325: $13\next_first_fail_expected[31:0]
+   128/325: $13\next_first_fail_addr[31:0]
+   129/325: $13\next_first_error_valid[0:0]
+   130/325: $7\next_ram_fail_flag[0:0]
+   131/325: $5\next_ram_p3_pass[0:0]
+   132/325: $17\next_state[5:0]
+   133/325: $10\next_ram_word_cnt[31:0]
+   134/325: $4\next_ram_p3_pass[0:0]
+   135/325: $4\next_ram_p3_done[0:0]
+   136/325: $3\next_ram_p3_pass[0:0]
+   137/325: $3\next_ram_p3_done[0:0]
+   138/325: $9\next_ram_word_cnt[31:0]
+   139/325: $16\next_state[5:0]
+   140/325: $12\next_first_fail_actual[31:0]
+   141/325: $12\next_first_fail_expected[31:0]
+   142/325: $12\next_first_fail_addr[31:0]
+   143/325: $12\next_first_error_valid[0:0]
+   144/325: $11\next_first_fail_actual[31:0]
+   145/325: $11\next_first_fail_expected[31:0]
+   146/325: $11\next_first_fail_addr[31:0]
+   147/325: $11\next_first_error_valid[0:0]
+   148/325: $6\next_ram_fail_flag[0:0]
+   149/325: $4\next_ram_p3_fail[0:0]
+   150/325: $15\next_state[5:0]
+   151/325: $3\next_ram_p3_fail[0:0]
+   152/325: $10\next_first_fail_actual[31:0]
+   153/325: $10\next_first_fail_expected[31:0]
+   154/325: $10\next_first_fail_addr[31:0]
+   155/325: $10\next_first_error_valid[0:0]
+   156/325: $5\next_ram_fail_flag[0:0]
+   157/325: $5\next_ram_p2_pass[0:0]
+   158/325: $14\next_state[5:0]
+   159/325: $8\next_ram_word_cnt[31:0]
+   160/325: $4\next_ram_p2_pass[0:0]
+   161/325: $4\next_ram_p2_done[0:0]
+   162/325: $3\next_ram_p2_pass[0:0]
+   163/325: $3\next_ram_p2_done[0:0]
+   164/325: $7\next_ram_word_cnt[31:0]
+   165/325: $13\next_state[5:0]
+   166/325: $9\next_first_fail_actual[31:0]
+   167/325: $9\next_first_fail_expected[31:0]
+   168/325: $9\next_first_fail_addr[31:0]
+   169/325: $9\next_first_error_valid[0:0]
+   170/325: $8\next_first_fail_actual[31:0]
+   171/325: $8\next_first_fail_expected[31:0]
+   172/325: $8\next_first_fail_addr[31:0]
+   173/325: $8\next_first_error_valid[0:0]
+   174/325: $4\next_ram_fail_flag[0:0]
+   175/325: $4\next_ram_p2_fail[0:0]
+   176/325: $12\next_state[5:0]
+   177/325: $3\next_ram_p2_fail[0:0]
+   178/325: $7\next_first_fail_actual[31:0]
+   179/325: $7\next_first_fail_expected[31:0]
+   180/325: $7\next_first_fail_addr[31:0]
+   181/325: $7\next_first_error_valid[0:0]
+   182/325: $3\next_ram_fail_flag[0:0]
+   183/325: $11\next_state[5:0]
+   184/325: $6\next_ram_word_cnt[31:0]
+   185/325: $4\next_ram_p1_fail[0:0]
+   186/325: $4\next_ram_p1_pass[0:0]
+   187/325: $4\next_ram_p1_done[0:0]
+   188/325: $3\next_ram_p1_fail[0:0]
+   189/325: $3\next_ram_p1_pass[0:0]
+   190/325: $3\next_ram_p1_done[0:0]
+   191/325: $5\next_ram_word_cnt[31:0]
+   192/325: $10\next_state[5:0]
+   193/325: $7\next_peripheral_test_fail[0:0]
+   194/325: $7\next_peripheral_test_pass[0:0]
+   195/325: $9\next_state[5:0]
+   196/325: $4\next_ram_word_cnt[31:0]
+   197/325: $6\next_peripheral_test_fail[0:0]
+   198/325: $6\next_peripheral_test_pass[0:0]
+   199/325: $4\next_peripheral_test_done[0:0]
+   200/325: $5\next_peripheral_cnt[7:0]
+   201/325: $6\next_first_fail_actual[31:0]
+   202/325: $6\next_first_fail_expected[31:0]
+   203/325: $6\next_first_fail_addr[31:0]
+   204/325: $4\next_first_peripheral_fail[7:0]
+   205/325: $6\next_first_error_valid[0:0]
+   206/325: $5\next_first_fail_actual[31:0]
+   207/325: $5\next_first_fail_expected[31:0]
+   208/325: $5\next_first_fail_addr[31:0]
+   209/325: $5\next_first_error_valid[0:0]
+   210/325: $3\next_first_peripheral_fail[7:0]
+   211/325: $5\next_peripheral_test_pass[0:0]
+   212/325: $5\next_peripheral_test_fail[0:0]
+   213/325: $3\next_peripheral_fail_bitmap[255:0]
+   214/325: $2$bitselwrite$pos$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:683$2[7:0]$61
+   215/325: $3\next_peripheral_fail_flag[0:0]
+   216/325: $8\next_state[5:0]
+   217/325: $3\next_readback_reg[31:0]
+   218/325: $7\next_state[5:0]
+   219/325: $6\next_state[5:0]
+   220/325: $4\next_peripheral_cnt[7:0]
+   221/325: $3$bitselwrite$pos$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:649$1[7:0]$44
+   222/325: $4\next_peripheral_test_count[8:0]
+   223/325: $4\next_peripheral_tested[255:0]
+   224/325: $4\next_peripheral_test_fail[0:0]
+   225/325: $4\next_peripheral_test_pass[0:0]
+   226/325: $5\next_state[5:0]
+   227/325: $3\next_ram_word_cnt[31:0]
+   228/325: $3\next_peripheral_test_fail[0:0]
+   229/325: $3\next_peripheral_test_pass[0:0]
+   230/325: $3\next_peripheral_test_done[0:0]
+   231/325: $2$bitselwrite$pos$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:649$1[7:0]$39
+   232/325: $3\next_peripheral_test_count[8:0]
+   233/325: $3\next_peripheral_tested[255:0]
+   234/325: $3\next_peripheral_cnt[7:0]
+   235/325: $4\next_first_fail_actual[31:0]
+   236/325: $4\next_first_fail_expected[31:0]
+   237/325: $4\next_first_fail_addr[31:0]
+   238/325: $4\next_first_error_valid[0:0]
+   239/325: $3\next_reg_test_fail[0:0]
+   240/325: $3\next_reg_test_pass[0:0]
+   241/325: $3\next_first_fail_actual[31:0]
+   242/325: $3\next_first_fail_expected[31:0]
+   243/325: $3\next_first_fail_addr[31:0]
+   244/325: $3\next_first_error_valid[0:0]
+   245/325: $3\next_reg_fail_flag[0:0]
+   246/325: $4\next_state[5:0]
+   247/325: $2\next_readback_reg[31:0]
+   248/325: $3\next_state[5:0]
+   249/325: $2\next_state[5:0]
+   250/325: $2\next_ram_word_cnt[31:0]
+   251/325: $2\next_ram_p4_fail[0:0]
+   252/325: $2\next_ram_p4_pass[0:0]
+   253/325: $2\next_ram_p4_done[0:0]
+   254/325: $2\next_ram_p3_fail[0:0]
+   255/325: $2\next_ram_p3_pass[0:0]
+   256/325: $2\next_ram_p3_done[0:0]
+   257/325: $2\next_ram_p2_fail[0:0]
+   258/325: $2\next_ram_p2_pass[0:0]
+   259/325: $2\next_ram_p2_done[0:0]
+   260/325: $2\next_ram_p1_fail[0:0]
+   261/325: $2\next_ram_p1_pass[0:0]
+   262/325: $2\next_ram_p1_done[0:0]
+   263/325: $2\next_ram_test_fail[0:0]
+   264/325: $2\next_ram_test_pass[0:0]
+   265/325: $2\next_ram_test_done[0:0]
+   266/325: $2\next_peripheral_test_fail[0:0]
+   267/325: $2\next_peripheral_test_pass[0:0]
+   268/325: $2\next_peripheral_test_done[0:0]
+   269/325: $2\next_reg_test_fail[0:0]
+   270/325: $2\next_reg_test_pass[0:0]
+   271/325: $2\next_reg_test_done[0:0]
+   272/325: $2\next_first_fail_actual[31:0]
+   273/325: $2\next_first_fail_expected[31:0]
+   274/325: $2\next_first_fail_addr[31:0]
+   275/325: $2\next_first_error_valid[0:0]
+   276/325: $2\next_first_peripheral_fail[7:0]
+   277/325: $2\next_peripheral_fail_bitmap[255:0]
+   278/325: $2\next_peripheral_tested[255:0]
+   279/325: $2\next_peripheral_test_count[8:0]
+   280/325: $2\next_peripheral_cnt[7:0]
+   281/325: $2\next_ram_fail_flag[0:0]
+   282/325: $2\next_peripheral_fail_flag[0:0]
+   283/325: $2\next_reg_fail_flag[0:0]
+   284/325: $1\next_ram_p4_fail[0:0]
+   285/325: $1\next_ram_p4_pass[0:0]
+   286/325: $1\next_ram_p4_done[0:0]
+   287/325: $1\next_ram_p3_fail[0:0]
+   288/325: $1\next_ram_p3_pass[0:0]
+   289/325: $1\next_ram_p3_done[0:0]
+   290/325: $1\next_ram_p2_fail[0:0]
+   291/325: $1\next_ram_p2_pass[0:0]
+   292/325: $1\next_ram_p2_done[0:0]
+   293/325: $1\next_ram_p1_fail[0:0]
+   294/325: $1\next_ram_p1_pass[0:0]
+   295/325: $1\next_ram_p1_done[0:0]
+   296/325: $1\next_ram_test_fail[0:0]
+   297/325: $1\next_ram_test_pass[0:0]
+   298/325: $1\next_ram_test_done[0:0]
+   299/325: $1\next_peripheral_test_fail[0:0]
+   300/325: $1\next_peripheral_test_pass[0:0]
+   301/325: $1\next_peripheral_test_done[0:0]
+   302/325: $1\next_reg_test_fail[0:0]
+   303/325: $1\next_reg_test_pass[0:0]
+   304/325: $1\next_reg_test_done[0:0]
+   305/325: $1\next_first_fail_actual[31:0]
+   306/325: $1\next_first_fail_expected[31:0]
+   307/325: $1\next_first_fail_addr[31:0]
+   308/325: $1\next_first_error_valid[0:0]
+   309/325: $1\next_first_peripheral_fail[7:0]
+   310/325: $1\next_peripheral_test_count[8:0]
+   311/325: $1\next_peripheral_fail_bitmap[255:0]
+   312/325: $1\next_peripheral_tested[255:0]
+   313/325: $1\next_ram_fail_flag[0:0]
+   314/325: $1\next_peripheral_fail_flag[0:0]
+   315/325: $1\next_reg_fail_flag[0:0]
+   316/325: $1\next_peripheral_cnt[7:0]
+   317/325: $1\next_ram_word_cnt[31:0]
+   318/325: $1\next_state[5:0]
+   319/325: $1$bitselwrite$pos$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:683$2[7:0]$33
+   320/325: $1$bitselwrite$pos$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:649$1[7:0]$32
+   321/325: $1\next_readback_reg[31:0]
+   322/325: $1\mgr_ren_i[0:0]
+   323/325: $1\mgr_wren_i[0:0]
+   324/325: $1\mgr_addr_i[31:0]
+   325/325: $1\mgr_data_i[31:0]
+Creating decoders for process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+     1/36: $0\ram_p4_fail[0:0]
+     2/36: $0\ram_p4_pass[0:0]
+     3/36: $0\ram_p4_done[0:0]
+     4/36: $0\ram_p3_fail[0:0]
+     5/36: $0\ram_p3_pass[0:0]
+     6/36: $0\ram_p3_done[0:0]
+     7/36: $0\ram_p2_fail[0:0]
+     8/36: $0\ram_p2_pass[0:0]
+     9/36: $0\ram_p2_done[0:0]
+    10/36: $0\ram_p1_fail[0:0]
+    11/36: $0\ram_p1_pass[0:0]
+    12/36: $0\ram_p1_done[0:0]
+    13/36: $0\ram_test_fail[0:0]
+    14/36: $0\ram_test_pass[0:0]
+    15/36: $0\ram_test_done[0:0]
+    16/36: $0\peripheral_test_fail[0:0]
+    17/36: $0\peripheral_test_pass[0:0]
+    18/36: $0\peripheral_test_done[0:0]
+    19/36: $0\reg_test_fail[0:0]
+    20/36: $0\reg_test_pass[0:0]
+    21/36: $0\reg_test_done[0:0]
+    22/36: $0\first_fail_actual[31:0]
+    23/36: $0\first_fail_expected[31:0]
+    24/36: $0\first_fail_addr[31:0]
+    25/36: $0\first_error_valid[0:0]
+    26/36: $0\first_peripheral_fail[7:0]
+    27/36: $0\peripheral_test_count[8:0]
+    28/36: $0\peripheral_fail_bitmap[255:0]
+    29/36: $0\peripheral_tested[255:0]
+    30/36: $0\ram_fail_flag[0:0]
+    31/36: $0\peripheral_fail_flag[0:0]
+    32/36: $0\reg_fail_flag[0:0]
+    33/36: $0\peripheral_cnt[7:0]
+    34/36: $0\ram_word_cnt[31:0]
+    35/36: $0\readback_reg[31:0]
+    36/36: $0\curr_state[5:0]
+Creating decoders for process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:375$proc$25'.
+     1/1: $1\current_test_o[2:0]
+Creating decoders for process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:231$proc$13'.
+     1/2: $0\timeout_counter[31:0]
+     2/2: $0\wb_timeout_latched[0:0]
+Creating decoders for process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:205$proc$4'.
+     1/1: $1\wb_wait_state[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\team_01.\gpio_oeb' from process `\team_01.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/team_01.sv:201$proc$154'.
+No latch inferred for signal `\t01_wb_manager.\next_data_o' from process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:152$proc$149'.
+No latch inferred for signal `\t01_wb_manager.\next_state' from process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:83$proc$140'.
+No latch inferred for signal `\t01_wb_manager.\next_ADR_O' from process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:83$proc$140'.
+No latch inferred for signal `\t01_wb_manager.\next_DAT_O' from process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:83$proc$140'.
+No latch inferred for signal `\t01_wb_manager.\next_SEL_O' from process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:83$proc$140'.
+No latch inferred for signal `\t01_wb_manager.\next_WE_O' from process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:83$proc$140'.
+No latch inferred for signal `\t01_wb_manager.\next_STB_O' from process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:83$proc$140'.
+No latch inferred for signal `\t01_wb_manager.\next_CYC_O' from process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:83$proc$140'.
+No latch inferred for signal `\t01_wb_manager.\next_busy_o' from process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:83$proc$140'.
+No latch inferred for signal `\t01_dft_tester.\test_done_o' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:1036$proc$132'.
+No latch inferred for signal `\t01_dft_tester.\test_pass_o' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:1036$proc$132'.
+No latch inferred for signal `\t01_dft_tester.\test_fail_o' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:1036$proc$132'.
+No latch inferred for signal `\t01_dft_tester.\mgr_data_i' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\mgr_addr_i' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\mgr_mask_i' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\mgr_wren_i' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\mgr_ren_i' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_state' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_readback_reg' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_word_cnt' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_peripheral_cnt' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_reg_fail_flag' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_peripheral_fail_flag' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_fail_flag' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_peripheral_tested' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_peripheral_fail_bitmap' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_peripheral_test_count' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_first_peripheral_fail' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_first_error_valid' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_first_fail_addr' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_first_fail_expected' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_first_fail_actual' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_reg_test_done' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_reg_test_pass' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_reg_test_fail' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_peripheral_test_done' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_peripheral_test_pass' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_peripheral_test_fail' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_test_done' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_test_pass' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_test_fail' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_p1_done' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_p1_pass' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_p1_fail' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_p2_done' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_p2_pass' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_p2_fail' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_p3_done' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_p3_pass' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_p3_fail' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_p4_done' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_p4_pass' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\next_ram_p4_fail' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+No latch inferred for signal `\t01_dft_tester.\current_test_o' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:375$proc$25'.
+No latch inferred for signal `\t01_dft_tester.\wb_wait_state' from process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:205$proc$4'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\t01_wb_manager.\prev_busy_o' using process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:139$proc$145'.
+  created $adff cell `$procdff$5519' with positive edge clock and positive level reset.
+Creating register for signal `\t01_wb_manager.\ADR_O' using process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138'.
+  created $adff cell `$procdff$5524' with positive edge clock and positive level reset.
+Creating register for signal `\t01_wb_manager.\DAT_O' using process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138'.
+  created $adff cell `$procdff$5529' with positive edge clock and positive level reset.
+Creating register for signal `\t01_wb_manager.\SEL_O' using process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138'.
+  created $adff cell `$procdff$5534' with positive edge clock and positive level reset.
+Creating register for signal `\t01_wb_manager.\WE_O' using process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138'.
+  created $adff cell `$procdff$5539' with positive edge clock and positive level reset.
+Creating register for signal `\t01_wb_manager.\STB_O' using process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138'.
+  created $adff cell `$procdff$5544' with positive edge clock and positive level reset.
+Creating register for signal `\t01_wb_manager.\CYC_O' using process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138'.
+  created $adff cell `$procdff$5549' with positive edge clock and positive level reset.
+Creating register for signal `\t01_wb_manager.\curr_state' using process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138'.
+  created $adff cell `$procdff$5554' with positive edge clock and positive level reset.
+Creating register for signal `\t01_wb_manager.\data_o' using process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138'.
+  created $adff cell `$procdff$5559' with positive edge clock and positive level reset.
+Creating register for signal `\t01_wb_manager.\busy_o' using process `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138'.
+  created $adff cell `$procdff$5564' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\curr_state' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5569' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\readback_reg' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5574' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_word_cnt' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5579' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\peripheral_cnt' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5584' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\reg_fail_flag' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5589' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\peripheral_fail_flag' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5594' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_fail_flag' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5599' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\peripheral_tested' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5604' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\peripheral_fail_bitmap' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5609' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\peripheral_test_count' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5614' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\first_peripheral_fail' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5619' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\first_error_valid' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5624' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\first_fail_addr' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5629' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\first_fail_expected' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5634' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\first_fail_actual' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5639' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\reg_test_done' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5644' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\reg_test_pass' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5649' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\reg_test_fail' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5654' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\peripheral_test_done' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5659' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\peripheral_test_pass' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5664' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\peripheral_test_fail' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5669' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_test_done' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5674' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_test_pass' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5679' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_test_fail' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5684' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_p1_done' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5689' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_p1_pass' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5694' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_p1_fail' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5699' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_p2_done' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5704' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_p2_pass' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5709' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_p2_fail' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5714' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_p3_done' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5719' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_p3_pass' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5724' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_p3_fail' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5729' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_p4_done' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5734' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_p4_pass' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5739' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\ram_p4_fail' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+  created $adff cell `$procdff$5744' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\timeout_counter' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:231$proc$13'.
+  created $adff cell `$procdff$5749' with positive edge clock and positive level reset.
+Creating register for signal `\t01_dft_tester.\wb_timeout_latched' using process `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:231$proc$13'.
+  created $adff cell `$procdff$5754' with positive edge clock and positive level reset.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `team_01.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/team_01.sv:201$proc$154'.
+Found and cleaned up 2 empty switches in `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:152$proc$149'.
+Removing empty process `t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:152$proc$149'.
+Removing empty process `t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:139$proc$145'.
+Found and cleaned up 4 empty switches in `\t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:83$proc$140'.
+Removing empty process `t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:83$proc$140'.
+Removing empty process `t01_wb_manager.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:50$proc$138'.
+Found and cleaned up 1 empty switch in `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:1036$proc$132'.
+Removing empty process `t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:1036$proc$132'.
+Found and cleaned up 46 empty switches in `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+Removing empty process `t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:496$proc$28'.
+Removing empty process `t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:414$proc$26'.
+Found and cleaned up 1 empty switch in `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:375$proc$25'.
+Removing empty process `t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:375$proc$25'.
+Found and cleaned up 3 empty switches in `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:231$proc$13'.
+Removing empty process `t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:231$proc$13'.
+Found and cleaned up 1 empty switch in `\t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:205$proc$4'.
+Removing empty process `t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:205$proc$4'.
+Cleaned up 58 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+<suppressed ~44 debug messages>
+Optimizing module t01_dft_tester.
+<suppressed ~333 debug messages>
+
+4.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+
+4.4. Executing CHECK pass (checking for obvious problems).
+Checking module team_01...
+Checking module t01_wb_manager...
+Checking module t01_dft_tester...
+Found and reported 0 problems.
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 114 unused cells and 1159 unused wires.
+<suppressed ~119 debug messages>
+
+4.6. Executing OPT pass (performing simple optimizations).
+
+4.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+
+4.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 149 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Computing hashes of 95 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Computing hashes of 80 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+<suppressed ~207 debug messages>
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 1318 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 839 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 808 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 806 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+<suppressed ~1536 debug messages>
+Removed a total of 581 cells.
+
+4.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \team_01..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \t01_wb_manager..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$282.
+    dead port 2/2 on $mux $procmux$275.
+    dead port 2/2 on $mux $procmux$268.
+    dead port 2/2 on $mux $procmux$317.
+    dead port 2/2 on $mux $procmux$261.
+    dead port 2/2 on $mux $procmux$254.
+    dead port 2/2 on $mux $procmux$247.
+    dead port 2/2 on $mux $procmux$240.
+    dead port 2/2 on $mux $procmux$233.
+    dead port 2/2 on $mux $procmux$226.
+    dead port 2/2 on $mux $procmux$219.
+    dead port 2/2 on $mux $procmux$310.
+    dead port 2/2 on $mux $procmux$213.
+    dead port 2/2 on $mux $procmux$303.
+    dead port 2/2 on $mux $procmux$207.
+    dead port 2/2 on $mux $procmux$201.
+    dead port 2/2 on $mux $procmux$195.
+    dead port 2/2 on $mux $procmux$296.
+    dead port 2/2 on $mux $procmux$189.
+    dead port 2/2 on $mux $procmux$289.
+    dead port 2/2 on $mux $procmux$331.
+    dead port 2/2 on $mux $procmux$183.
+    dead port 2/2 on $mux $procmux$177.
+    dead port 2/2 on $mux $procmux$324.
+    dead port 1/2 on $mux $procmux$168.
+Running muxtree optimizer on module \t01_dft_tester..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$1381: \first_error_valid -> 1'1
+      Replacing known input bits on port B of cell $procmux$1699: \first_error_valid -> 1'1
+      Replacing known input bits on port B of cell $procmux$2079: \first_error_valid -> 1'1
+      Replacing known input bits on port B of cell $procmux$2752: \first_error_valid -> 1'1
+      Replacing known input bits on port B of cell $procmux$3553: \first_error_valid -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$2238.
+    dead port 2/2 on $mux $procmux$2223.
+    dead port 2/2 on $mux $procmux$4536.
+    dead port 2/2 on $mux $procmux$2208.
+    dead port 2/2 on $mux $procmux$2193.
+    dead port 1/2 on $mux $procmux$2191.
+    dead port 2/2 on $mux $procmux$2175.
+    dead port 2/2 on $mux $procmux$4505.
+    dead port 1/2 on $mux $procmux$2173.
+    dead port 2/2 on $mux $procmux$2157.
+    dead port 1/2 on $mux $procmux$2155.
+    dead port 2/2 on $mux $procmux$2139.
+    dead port 1/2 on $mux $procmux$2137.
+    dead port 2/2 on $mux $procmux$2121.
+    dead port 2/2 on $mux $procmux$4474.
+    dead port 1/2 on $mux $procmux$2119.
+    dead port 2/2 on $mux $procmux$2103.
+    dead port 1/2 on $mux $procmux$2101.
+    dead port 2/2 on $mux $procmux$2085.
+    dead port 1/2 on $mux $procmux$2083.
+    dead port 2/2 on $mux $procmux$2081.
+    dead port 2/2 on $mux $procmux$2064.
+    dead port 2/2 on $mux $procmux$4443.
+    dead port 1/2 on $mux $procmux$2062.
+    dead port 2/2 on $mux $procmux$2060.
+    dead port 2/2 on $mux $procmux$2043.
+    dead port 1/2 on $mux $procmux$2041.
+    dead port 2/2 on $mux $procmux$2039.
+    dead port 2/2 on $mux $procmux$2022.
+    dead port 1/2 on $mux $procmux$2020.
+    dead port 2/2 on $mux $procmux$2018.
+    dead port 2/2 on $mux $procmux$2001.
+    dead port 2/2 on $mux $procmux$4412.
+    dead port 2/2 on $mux $procmux$1988.
+    dead port 2/2 on $mux $procmux$1975.
+    dead port 2/2 on $mux $procmux$1962.
+    dead port 2/2 on $mux $procmux$4381.
+    dead port 2/2 on $mux $procmux$1949.
+    dead port 1/2 on $mux $procmux$1947.
+    dead port 2/2 on $mux $procmux$1933.
+    dead port 1/2 on $mux $procmux$1931.
+    dead port 2/2 on $mux $procmux$1917.
+    dead port 2/2 on $mux $procmux$4350.
+    dead port 1/2 on $mux $procmux$1915.
+    dead port 2/2 on $mux $procmux$1901.
+    dead port 1/2 on $mux $procmux$1899.
+    dead port 2/2 on $mux $procmux$1885.
+    dead port 1/2 on $mux $procmux$1883.
+    dead port 2/2 on $mux $procmux$1881.
+    dead port 2/2 on $mux $procmux$1866.
+    dead port 2/2 on $mux $procmux$4319.
+    dead port 2/2 on $mux $procmux$1855.
+    dead port 2/2 on $mux $procmux$1844.
+    dead port 2/2 on $mux $procmux$1833.
+    dead port 2/2 on $mux $procmux$4288.
+    dead port 2/2 on $mux $procmux$1822.
+    dead port 2/2 on $mux $procmux$1811.
+    dead port 2/2 on $mux $procmux$1800.
+    dead port 2/2 on $mux $procmux$4257.
+    dead port 2/2 on $mux $procmux$1789.
+    dead port 1/2 on $mux $procmux$1787.
+    dead port 2/2 on $mux $procmux$1775.
+    dead port 1/2 on $mux $procmux$1773.
+    dead port 2/2 on $mux $procmux$1761.
+    dead port 2/2 on $mux $procmux$4226.
+    dead port 1/2 on $mux $procmux$1759.
+    dead port 2/2 on $mux $procmux$1747.
+    dead port 1/2 on $mux $procmux$1745.
+    dead port 2/2 on $mux $procmux$1733.
+    dead port 1/2 on $mux $procmux$1731.
+    dead port 2/2 on $mux $procmux$1719.
+    dead port 2/2 on $mux $procmux$4195.
+    dead port 1/2 on $mux $procmux$1717.
+    dead port 2/2 on $mux $procmux$1705.
+    dead port 1/2 on $mux $procmux$1703.
+    dead port 2/2 on $mux $procmux$1701.
+    dead port 2/2 on $mux $procmux$1688.
+    dead port 1/2 on $mux $procmux$1686.
+    dead port 2/2 on $mux $procmux$1684.
+    dead port 2/2 on $mux $procmux$1671.
+    dead port 2/2 on $mux $procmux$4164.
+    dead port 1/2 on $mux $procmux$1669.
+    dead port 2/2 on $mux $procmux$1667.
+    dead port 2/2 on $mux $procmux$1654.
+    dead port 1/2 on $mux $procmux$1652.
+    dead port 2/2 on $mux $procmux$1650.
+    dead port 2/2 on $mux $procmux$1637.
+    dead port 2/2 on $mux $procmux$1628.
+    dead port 2/2 on $mux $procmux$4133.
+    dead port 2/2 on $mux $procmux$1619.
+    dead port 2/2 on $mux $procmux$1610.
+    dead port 2/2 on $mux $procmux$1601.
+    dead port 2/2 on $mux $procmux$4102.
+    dead port 1/2 on $mux $procmux$1599.
+    dead port 2/2 on $mux $procmux$1589.
+    dead port 1/2 on $mux $procmux$1587.
+    dead port 2/2 on $mux $procmux$1577.
+    dead port 1/2 on $mux $procmux$1575.
+    dead port 2/2 on $mux $procmux$1565.
+    dead port 2/2 on $mux $procmux$4071.
+    dead port 1/2 on $mux $procmux$1563.
+    dead port 2/2 on $mux $procmux$1553.
+    dead port 1/2 on $mux $procmux$1551.
+    dead port 2/2 on $mux $procmux$1549.
+    dead port 2/2 on $mux $procmux$1538.
+    dead port 2/2 on $mux $procmux$1531.
+    dead port 2/2 on $mux $procmux$4040.
+    dead port 2/2 on $mux $procmux$1524.
+    dead port 2/2 on $mux $procmux$1517.
+    dead port 2/2 on $mux $procmux$1510.
+    dead port 2/2 on $mux $procmux$4009.
+    dead port 2/2 on $mux $procmux$1503.
+    dead port 2/2 on $mux $procmux$1496.
+    dead port 2/2 on $mux $procmux$1489.
+    dead port 2/2 on $mux $procmux$3978.
+    dead port 2/2 on $mux $procmux$1482.
+    dead port 2/2 on $mux $procmux$1475.
+    dead port 2/2 on $mux $procmux$1468.
+    dead port 2/2 on $mux $procmux$3947.
+    dead port 2/2 on $mux $procmux$1461.
+    dead port 2/2 on $mux $procmux$1454.
+    dead port 2/2 on $mux $procmux$3916.
+    dead port 2/2 on $mux $procmux$1427.
+    dead port 1/2 on $mux $procmux$1425.
+    dead port 2/2 on $mux $procmux$1417.
+    dead port 2/2 on $mux $procmux$3885.
+    dead port 1/2 on $mux $procmux$1415.
+    dead port 2/2 on $mux $procmux$1407.
+    dead port 1/2 on $mux $procmux$1405.
+    dead port 2/2 on $mux $procmux$1397.
+    dead port 1/2 on $mux $procmux$1395.
+    dead port 2/2 on $mux $procmux$1387.
+    dead port 2/2 on $mux $procmux$3854.
+    dead port 1/2 on $mux $procmux$1385.
+    dead port 2/2 on $mux $procmux$1383.
+    dead port 2/2 on $mux $procmux$1374.
+    dead port 1/2 on $mux $procmux$1372.
+    dead port 2/2 on $mux $procmux$1370.
+    dead port 2/2 on $mux $procmux$1361.
+    dead port 1/2 on $mux $procmux$1359.
+    dead port 2/2 on $mux $procmux$1357.
+    dead port 2/2 on $mux $procmux$1348.
+    dead port 2/2 on $mux $procmux$3823.
+    dead port 1/2 on $mux $procmux$1346.
+    dead port 2/2 on $mux $procmux$1344.
+    dead port 2/2 on $mux $procmux$1335.
+    dead port 1/2 on $mux $procmux$1333.
+    dead port 2/2 on $mux $procmux$1325.
+    dead port 1/2 on $mux $procmux$1323.
+    dead port 2/2 on $mux $procmux$1315.
+    dead port 2/2 on $mux $procmux$3794.
+    dead port 1/2 on $mux $procmux$1313.
+    dead port 2/2 on $mux $procmux$1305.
+    dead port 1/2 on $mux $procmux$1303.
+    dead port 2/2 on $mux $procmux$1295.
+    dead port 1/2 on $mux $procmux$1293.
+    dead port 2/2 on $mux $procmux$1285.
+    dead port 2/2 on $mux $procmux$3767.
+    dead port 1/2 on $mux $procmux$1283.
+    dead port 2/2 on $mux $procmux$1275.
+    dead port 1/2 on $mux $procmux$1273.
+    dead port 2/2 on $mux $procmux$1265.
+    dead port 1/2 on $mux $procmux$1263.
+    dead port 2/2 on $mux $procmux$1261.
+    dead port 2/2 on $mux $procmux$1252.
+    dead port 1/2 on $mux $procmux$1250.
+    dead port 2/2 on $mux $procmux$1248.
+    dead port 2/2 on $mux $procmux$1239.
+    dead port 1/2 on $mux $procmux$1237.
+    dead port 2/2 on $mux $procmux$1235.
+    dead port 2/2 on $mux $procmux$1226.
+    dead port 2/2 on $mux $procmux$1124.
+    dead port 2/2 on $mux $procmux$3714.
+    dead port 2/2 on $mux $procmux$1112.
+    dead port 2/2 on $mux $procmux$3688.
+    dead port 2/2 on $mux $procmux$3662.
+    dead port 2/2 on $mux $procmux$1101.
+    dead port 2/2 on $mux $procmux$3636.
+    dead port 2/2 on $mux $procmux$1089.
+    dead port 2/2 on $mux $procmux$2398.
+    dead port 2/2 on $mux $procmux$1077.
+    dead port 2/2 on $mux $procmux$3610.
+    dead port 2/2 on $mux $procmux$1065.
+    dead port 1/2 on $mux $procmux$2396.
+    dead port 2/2 on $mux $procmux$3584.
+    dead port 2/2 on $mux $procmux$1053.
+    dead port 2/2 on $mux $procmux$1041.
+    dead port 2/2 on $mux $procmux$3558.
+    dead port 1/2 on $mux $procmux$3556.
+    dead port 2/2 on $mux $procmux$3529.
+    dead port 2/2 on $mux $procmux$1030.
+    dead port 1/2 on $mux $procmux$3527.
+    dead port 2/2 on $mux $procmux$3500.
+    dead port 1/2 on $mux $procmux$3498.
+    dead port 2/2 on $mux $procmux$1019.
+    dead port 2/2 on $mux $procmux$3471.
+    dead port 1/2 on $mux $procmux$3469.
+    dead port 2/2 on $mux $procmux$3442.
+    dead port 2/2 on $mux $procmux$1008.
+    dead port 2/2 on $mux $procmux$997.
+    dead port 2/2 on $mux $procmux$3417.
+    dead port 2/2 on $mux $procmux$986.
+    dead port 2/2 on $mux $procmux$975.
+    dead port 2/2 on $mux $procmux$3392.
+    dead port 2/2 on $mux $procmux$965.
+    dead port 2/2 on $mux $procmux$955.
+    dead port 2/2 on $mux $procmux$945.
+    dead port 2/2 on $mux $procmux$3342.
+    dead port 2/2 on $mux $procmux$937.
+    dead port 2/2 on $mux $procmux$929.
+    dead port 2/2 on $mux $procmux$3317.
+    dead port 2/2 on $mux $procmux$921.
+    dead port 2/2 on $mux $procmux$915.
+    dead port 2/2 on $mux $procmux$3292.
+    dead port 2/2 on $mux $procmux$909.
+    dead port 2/2 on $mux $procmux$878.
+    dead port 2/2 on $mux $procmux$3267.
+    dead port 2/2 on $mux $procmux$865.
+    dead port 2/2 on $mux $procmux$2378.
+    dead port 2/2 on $mux $procmux$3242.
+    dead port 2/2 on $mux $procmux$852.
+    dead port 2/2 on $mux $procmux$4629.
+    dead port 2/2 on $mux $procmux$839.
+    dead port 1/2 on $mux $procmux$2376.
+    dead port 2/2 on $mux $procmux$3217.
+    dead port 2/2 on $mux $procmux$3215.
+    dead port 2/2 on $mux $procmux$3189.
+    dead port 2/2 on $mux $procmux$3187.
+    dead port 2/2 on $mux $procmux$3161.
+    dead port 2/2 on $mux $procmux$826.
+    dead port 2/2 on $mux $procmux$2358.
+    dead port 1/2 on $mux $procmux$3159.
+    dead port 2/2 on $mux $procmux$3133.
+    dead port 1/2 on $mux $procmux$3131.
+    dead port 2/2 on $mux $procmux$813.
+    dead port 1/2 on $mux $procmux$2356.
+    dead port 2/2 on $mux $procmux$3077.
+    dead port 1/2 on $mux $procmux$3075.
+    dead port 2/2 on $mux $procmux$3049.
+    dead port 1/2 on $mux $procmux$3047.
+    dead port 2/2 on $mux $procmux$3021.
+    dead port 2/2 on $mux $procmux$800.
+    dead port 2/2 on $mux $procmux$2338.
+    dead port 2/2 on $mux $procmux$2998.
+    dead port 2/2 on $mux $procmux$2977.
+    dead port 2/2 on $mux $procmux$2956.
+    dead port 2/2 on $mux $procmux$787.
+    dead port 2/2 on $mux $procmux$785.
+    dead port 1/2 on $mux $procmux$2336.
+    dead port 2/2 on $mux $procmux$771.
+    dead port 2/2 on $mux $procmux$769.
+    dead port 2/2 on $mux $procmux$2916.
+    dead port 2/2 on $mux $procmux$755.
+    dead port 2/2 on $mux $procmux$753.
+    dead port 2/2 on $mux $procmux$2318.
+    dead port 2/2 on $mux $procmux$739.
+    dead port 2/2 on $mux $procmux$737.
+    dead port 2/2 on $mux $procmux$4598.
+    dead port 2/2 on $mux $procmux$2896.
+    dead port 2/2 on $mux $procmux$723.
+    dead port 2/2 on $mux $procmux$721.
+    dead port 1/2 on $mux $procmux$2316.
+    dead port 2/2 on $mux $procmux$2876.
+    dead port 2/2 on $mux $procmux$708.
+    dead port 2/2 on $mux $procmux$706.
+    dead port 2/2 on $mux $procmux$693.
+    dead port 2/2 on $mux $procmux$691.
+    dead port 2/2 on $mux $procmux$2298.
+    dead port 2/2 on $mux $procmux$2856.
+    dead port 2/2 on $mux $procmux$4877.
+    dead port 2/2 on $mux $procmux$678.
+    dead port 2/2 on $mux $procmux$676.
+    dead port 2/2 on $mux $procmux$2836.
+    dead port 2/2 on $mux $procmux$663.
+    dead port 2/2 on $mux $procmux$661.
+    dead port 2/2 on $mux $procmux$648.
+    dead port 2/2 on $mux $procmux$646.
+    dead port 2/2 on $mux $procmux$2816.
+    dead port 2/2 on $mux $procmux$634.
+    dead port 2/2 on $mux $procmux$632.
+    dead port 2/2 on $mux $procmux$620.
+    dead port 2/2 on $mux $procmux$618.
+    dead port 2/2 on $mux $procmux$606.
+    dead port 2/2 on $mux $procmux$604.
+    dead port 2/2 on $mux $procmux$2796.
+    dead port 2/2 on $mux $procmux$592.
+    dead port 2/2 on $mux $procmux$590.
+    dead port 2/2 on $mux $procmux$4846.
+    dead port 2/2 on $mux $procmux$579.
+    dead port 2/2 on $mux $procmux$577.
+    dead port 2/2 on $mux $procmux$566.
+    dead port 2/2 on $mux $procmux$564.
+    dead port 2/2 on $mux $procmux$2776.
+    dead port 2/2 on $mux $procmux$553.
+    dead port 2/2 on $mux $procmux$551.
+    dead port 2/2 on $mux $procmux$540.
+    dead port 2/2 on $mux $procmux$538.
+    dead port 2/2 on $mux $procmux$528.
+    dead port 2/2 on $mux $procmux$526.
+    dead port 2/2 on $mux $procmux$2756.
+    dead port 2/2 on $mux $procmux$516.
+    dead port 2/2 on $mux $procmux$514.
+    dead port 2/2 on $mux $procmux$504.
+    dead port 2/2 on $mux $procmux$502.
+    dead port 2/2 on $mux $procmux$2754.
+    dead port 2/2 on $mux $procmux$492.
+    dead port 2/2 on $mux $procmux$490.
+    dead port 2/2 on $mux $procmux$481.
+    dead port 2/2 on $mux $procmux$479.
+    dead port 2/2 on $mux $procmux$2733.
+    dead port 2/2 on $mux $procmux$470.
+    dead port 2/2 on $mux $procmux$468.
+    dead port 2/2 on $mux $procmux$4815.
+    dead port 2/2 on $mux $procmux$459.
+    dead port 2/2 on $mux $procmux$457.
+    dead port 2/2 on $mux $procmux$2731.
+    dead port 2/2 on $mux $procmux$448.
+    dead port 2/2 on $mux $procmux$446.
+    dead port 2/2 on $mux $procmux$438.
+    dead port 2/2 on $mux $procmux$436.
+    dead port 2/2 on $mux $procmux$2710.
+    dead port 2/2 on $mux $procmux$428.
+    dead port 2/2 on $mux $procmux$426.
+    dead port 2/2 on $mux $procmux$418.
+    dead port 2/2 on $mux $procmux$416.
+    dead port 2/2 on $mux $procmux$2708.
+    dead port 2/2 on $mux $procmux$408.
+    dead port 2/2 on $mux $procmux$406.
+    dead port 2/2 on $mux $procmux$399.
+    dead port 2/2 on $mux $procmux$397.
+    dead port 2/2 on $mux $procmux$2687.
+    dead port 2/2 on $mux $procmux$390.
+    dead port 2/2 on $mux $procmux$388.
+    dead port 2/2 on $mux $procmux$381.
+    dead port 2/2 on $mux $procmux$379.
+    dead port 2/2 on $mux $procmux$2685.
+    dead port 2/2 on $mux $procmux$2664.
+    dead port 2/2 on $mux $procmux$4784.
+    dead port 2/2 on $mux $procmux$2662.
+    dead port 2/2 on $mux $procmux$2641.
+    dead port 2/2 on $mux $procmux$2283.
+    dead port 2/2 on $mux $procmux$2622.
+    dead port 2/2 on $mux $procmux$2603.
+    dead port 2/2 on $mux $procmux$4753.
+    dead port 2/2 on $mux $procmux$2584.
+    dead port 2/2 on $mux $procmux$2565.
+    dead port 2/2 on $mux $procmux$2546.
+    dead port 2/2 on $mux $procmux$4722.
+    dead port 2/2 on $mux $procmux$2527.
+    dead port 2/2 on $mux $procmux$2525.
+    dead port 2/2 on $mux $procmux$2505.
+    dead port 2/2 on $mux $procmux$2268.
+    dead port 2/2 on $mux $procmux$4567.
+    dead port 2/2 on $mux $procmux$2503.
+    dead port 2/2 on $mux $procmux$2483.
+    dead port 2/2 on $mux $procmux$4691.
+    dead port 2/2 on $mux $procmux$2466.
+    dead port 2/2 on $mux $procmux$2253.
+    dead port 2/2 on $mux $procmux$2449.
+    dead port 2/2 on $mux $procmux$2432.
+    dead port 2/2 on $mux $procmux$4660.
+    dead port 2/2 on $mux $procmux$2415.
+Removed 387 multiplexer ports.
+<suppressed ~1759 debug messages>
+
+4.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \team_01.
+  Optimizing cells in module \t01_wb_manager.
+  Optimizing cells in module \t01_dft_tester.
+    New ctrl vector for $pmux cell $procmux$1034: $auto$opt_reduce.cc:137:opt_pmux$5796
+    New ctrl vector for $pmux cell $procmux$1023: $auto$opt_reduce.cc:137:opt_pmux$5798
+    New ctrl vector for $pmux cell $procmux$1012: $auto$opt_reduce.cc:137:opt_pmux$5800
+    New ctrl vector for $pmux cell $procmux$972: $auto$opt_reduce.cc:137:opt_pmux$5802
+    New ctrl vector for $pmux cell $procmux$962: $auto$opt_reduce.cc:137:opt_pmux$5804
+    New ctrl vector for $pmux cell $procmux$952: $auto$opt_reduce.cc:137:opt_pmux$5806
+    New ctrl vector for $pmux cell $procmux$942: $auto$opt_reduce.cc:137:opt_pmux$5808
+    New ctrl vector for $pmux cell $procmux$934: $auto$opt_reduce.cc:137:opt_pmux$5810
+    New ctrl vector for $pmux cell $procmux$926: $auto$opt_reduce.cc:137:opt_pmux$5812
+    New ctrl vector for $pmux cell $procmux$5476: { $auto$opt_reduce.cc:137:opt_pmux$5818 $auto$opt_reduce.cc:137:opt_pmux$5816 $auto$opt_reduce.cc:137:opt_pmux$5814 }
+    New ctrl vector for $pmux cell $procmux$5467: $auto$opt_reduce.cc:137:opt_pmux$5820
+    New ctrl vector for $pmux cell $procmux$5456: $auto$opt_reduce.cc:137:opt_pmux$5822
+    New ctrl vector for $pmux cell $procmux$5492: { $auto$opt_reduce.cc:137:opt_pmux$5824 $procmux$5377_CMP $procmux$5484_CMP $procmux$5393_CMP }
+    New ctrl vector for $pmux cell $procmux$1105: $auto$opt_reduce.cc:137:opt_pmux$5826
+  Optimizing cells in module \t01_dft_tester.
+Performed a total of 19 changes.
+
+4.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 55 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 455 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 414 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 410 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 407 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+<suppressed ~144 debug messages>
+Removed a total of 48 cells.
+
+4.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 0 unused cells and 980 unused wires.
+<suppressed ~2 debug messages>
+
+4.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+
+4.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \team_01..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \t01_wb_manager..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \t01_dft_tester..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~972 debug messages>
+
+4.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \team_01.
+  Optimizing cells in module \t01_wb_manager.
+  Optimizing cells in module \t01_dft_tester.
+    New ctrl vector for $pmux cell $procmux$5182: { $auto$opt_reduce.cc:137:opt_pmux$5828 $procmux$1015_CMP $procmux$2665_CMP $procmux$3472_CMP $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:236$eq$15_Y }
+    New ctrl vector for $pmux cell $procmux$830: $auto$opt_reduce.cc:137:opt_pmux$5830
+    New ctrl vector for $pmux cell $procmux$817: { $auto$opt_reduce.cc:137:opt_pmux$5832 $procmux$1052_CTRL $procmux$738_CTRL }
+    New ctrl vector for $pmux cell $procmux$804: { $auto$opt_reduce.cc:137:opt_pmux$5836 $auto$opt_reduce.cc:137:opt_pmux$5834 $procmux$1052_CTRL $procmux$738_CTRL }
+    New ctrl vector for $pmux cell $procmux$5173: { $auto$opt_reduce.cc:137:opt_pmux$5838 $procmux$1015_CMP $procmux$2665_CMP $procmux$3472_CMP $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:236$eq$15_Y }
+    New ctrl vector for $pmux cell $procmux$791: $auto$opt_reduce.cc:137:opt_pmux$5840
+    New ctrl vector for $pmux cell $procmux$5200: { $auto$opt_reduce.cc:137:opt_pmux$5842 $procmux$1015_CMP $procmux$2665_CMP $procmux$3472_CMP $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:236$eq$15_Y }
+    New ctrl vector for $pmux cell $procmux$5191: { $auto$opt_reduce.cc:137:opt_pmux$5844 $procmux$1015_CMP $procmux$2665_CMP $procmux$3472_CMP $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:236$eq$15_Y }
+    New ctrl vector for $pmux cell $procmux$5450: $auto$opt_reduce.cc:137:opt_pmux$5846
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$5829: { $procmux$3824_CMP $procmux$3768_CMP $procmux$1052_CMP $procmux$1017_CMP $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$1007_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$5839: { $procmux$3824_CMP $procmux$3768_CMP $procmux$1052_CMP $procmux$1017_CMP $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$1007_CMP }
+  Optimizing cells in module \t01_dft_tester.
+Performed a total of 11 changes.
+
+4.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 55 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 417 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 412 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+4.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+4.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+
+4.6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \team_01..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \t01_wb_manager..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \t01_dft_tester..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~810 debug messages>
+
+4.6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \team_01.
+  Optimizing cells in module \t01_wb_manager.
+  Optimizing cells in module \t01_dft_tester.
+Performed a total of 0 changes.
+
+4.6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 55 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 412 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Removed a total of 0 cells.
+
+4.6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+
+4.6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+
+4.6.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.7. Executing FSM pass (extract and optimize FSM).
+
+4.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register t01_wb_manager.curr_state.
+Not marking t01_dft_tester.curr_state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+4.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\curr_state' from module `\t01_wb_manager'.
+  found $adff cell for state register: $procdff$5554
+  root of input selection tree: \next_state
+  found reset state: 2'00 (from async reset)
+  found ctrl input: $procmux$178_CTRL
+  found ctrl input: $procmux$227_CMP
+  found ctrl input: \ACK_I
+  found ctrl input: $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:106$logic_and$144_Y
+  found ctrl input: $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:96$logic_and$142_Y
+  found state code: 2'01
+  found state code: 2'10
+  found ctrl output: $procmux$178_CMP [0]
+  found ctrl output: $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:155$eq$150_Y
+  found ctrl output: $procmux$227_CMP
+  ctrl inputs: { $procmux$178_CTRL $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:106$logic_and$144_Y $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:96$logic_and$142_Y \ACK_I }
+  ctrl outputs: { $procmux$227_CMP $procmux$178_CMP [0] $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:155$eq$150_Y \next_state }
+  transition:       2'00 4'-00- ->       2'00 5'10000
+  transition:       2'00 4'-01- ->       2'01 5'10001
+  transition:       2'00 4'-1-- ->       2'10 5'10010
+  transition:       2'10 4'---0 ->       2'10 5'00110
+  transition:       2'10 4'---1 ->       2'00 5'00100
+  transition:       2'01 4'---0 ->       2'01 5'01001
+  transition:       2'01 4'---1 ->       2'00 5'01000
+
+4.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\curr_state$5847' from module `\t01_wb_manager'.
+  Removing unused input signal $procmux$178_CTRL.
+
+4.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 8 unused cells and 8 unused wires.
+<suppressed ~9 debug messages>
+
+4.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\curr_state$5847' from module `\t01_wb_manager'.
+  Removing unused output signal \next_state [0].
+  Removing unused output signal \next_state [1].
+
+4.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\curr_state$5847' from module `\t01_wb_manager' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  10 -> -1-
+  01 -> 1--
+
+4.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\curr_state$5847' from module `t01_wb_manager':
+-------------------------------------
+
+  Information on FSM $fsm$\curr_state$5847 (\curr_state):
+
+  Number of input signals:    3
+  Number of output signals:   3
+  Number of state bits:       3
+
+  Input signals:
+    0: \ACK_I
+    1: $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:96$logic_and$142_Y
+    2: $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:106$logic_and$144_Y
+
+  Output signals:
+    0: $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_wb_manager.sv:155$eq$150_Y
+    1: $procmux$178_CMP [0]
+    2: $procmux$227_CMP
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 3'00-   ->     0 3'100
+      1:     0 3'1--   ->     1 3'100
+      2:     0 3'01-   ->     2 3'100
+      3:     1 3'--1   ->     0 3'001
+      4:     1 3'--0   ->     1 3'001
+      5:     2 3'--1   ->     0 3'010
+      6:     2 3'--0   ->     2 3'010
+
+-------------------------------------
+
+4.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\curr_state$5847' from module `\t01_wb_manager'.
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+<suppressed ~5 debug messages>
+Optimizing module t01_dft_tester.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 62 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Computing hashes of 60 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 412 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Removed a total of 2 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \team_01..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \t01_wb_manager..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \t01_dft_tester..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~805 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \team_01.
+  Optimizing cells in module \t01_wb_manager.
+  Optimizing cells in module \t01_dft_tester.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 60 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 412 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$5534 ($adff) from module t01_wb_manager (D = \next_SEL_O, Q = \SEL_O).
+Adding EN signal on $procdff$5539 ($adff) from module t01_wb_manager (D = \next_WE_O, Q = \WE_O).
+Adding EN signal on $procdff$5544 ($adff) from module t01_wb_manager (D = \next_STB_O, Q = \STB_O).
+Adding EN signal on $procdff$5564 ($adff) from module t01_wb_manager (D = \next_busy_o, Q = \busy_o).
+Adding EN signal on $procdff$5549 ($adff) from module t01_wb_manager (D = \next_CYC_O, Q = \CYC_O).
+Adding EN signal on $procdff$5529 ($adff) from module t01_wb_manager (D = \next_DAT_O, Q = \DAT_O).
+Adding EN signal on $procdff$5524 ($adff) from module t01_wb_manager (D = \next_ADR_O, Q = \ADR_O).
+Adding EN signal on $procdff$5559 ($adff) from module t01_wb_manager (D = \next_data_o, Q = \data_o).
+Adding EN signal on $procdff$5754 ($adff) from module t01_dft_tester (D = $0\wb_timeout_latched[0:0], Q = \wb_timeout_latched).
+Adding EN signal on $procdff$5584 ($adff) from module t01_dft_tester (D = \next_peripheral_cnt, Q = \peripheral_cnt).
+Adding EN signal on $procdff$5604 ($adff) from module t01_dft_tester (D = \next_peripheral_tested, Q = \peripheral_tested).
+Adding EN signal on $procdff$5574 ($adff) from module t01_dft_tester (D = \mgr_data_o, Q = \readback_reg).
+Adding EN signal on $procdff$5569 ($adff) from module t01_dft_tester (D = \next_state, Q = \curr_state).
+Adding EN signal on $procdff$5614 ($adff) from module t01_dft_tester (D = \next_peripheral_test_count, Q = \peripheral_test_count).
+Adding EN signal on $procdff$5579 ($adff) from module t01_dft_tester (D = \next_ram_word_cnt, Q = \ram_word_cnt).
+
+4.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 2 unused cells and 12 unused wires.
+<suppressed ~6 debug messages>
+
+4.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+<suppressed ~7 debug messages>
+Optimizing module t01_dft_tester.
+<suppressed ~5 debug messages>
+
+4.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \team_01..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \t01_wb_manager..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \t01_dft_tester..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~802 debug messages>
+
+4.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \team_01.
+  Optimizing cells in module \t01_wb_manager.
+  Optimizing cells in module \t01_dft_tester.
+Performed a total of 0 changes.
+
+4.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 89 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Computing hashes of 64 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Computing hashes of 56 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Computing hashes of 54 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Computing hashes of 52 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+<suppressed ~111 debug messages>
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 452 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 445 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 444 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+<suppressed ~24 debug messages>
+Removed a total of 45 cells.
+
+4.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 0 unused cells and 41 unused wires.
+<suppressed ~2 debug messages>
+
+4.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+
+4.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \team_01..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \t01_wb_manager..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \t01_dft_tester..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~798 debug messages>
+
+4.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \team_01.
+  Optimizing cells in module \t01_wb_manager.
+  Optimizing cells in module \t01_dft_tester.
+Performed a total of 0 changes.
+
+4.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 52 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 444 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Removed a total of 0 cells.
+
+4.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+
+4.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+
+4.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell t01_wb_manager.$auto$fsm_map.cc:77:implement_pattern_cache$5881 ($eq).
+Removed top 2 bits (of 3) from port B of cell t01_wb_manager.$auto$simple.cc:214:make_patterns_logic$5945 ($ne).
+Removed top 1 bits (of 2) from port B of cell t01_wb_manager.$auto$simple.cc:214:make_patterns_logic$5950 ($ne).
+Removed top 27 address bits (of 32) from memory init port t01_dft_tester.$auto$mem.cc:349:emit$163 ($auto$proc_rom.cc:155:do_switch$161).
+Removed top 27 address bits (of 32) from memory init port t01_dft_tester.$auto$mem.cc:349:emit$159 ($auto$proc_rom.cc:155:do_switch$157).
+Removed top 31 bits (of 32) from port B of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:224$sub$6 ($sub).
+Removed top 2 bits (of 32) from port A of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:337$add$22 ($add).
+Removed top 8 bits (of 32) from port B of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:337$add$22 ($add).
+Removed top 1 bits (of 32) from port Y of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:337$add$22 ($add).
+Removed top 2 bits (of 32) from port A of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:339$add$24 ($add).
+Removed top 1 bits (of 32) from port B of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:609$eqx$36 ($eqx).
+Removed top 28 bits (of 32) from port B of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:629$ge$38 ($ge).
+Removed top 1 bits (of 32) from port A of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:644$eq$41 ($eq).
+Removed top 2 bits (of 32) from port B of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:644$eq$41 ($eq).
+Removed top 1 bits (of 32) from port B of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:681$nex$60 ($nex).
+Removed top 28 bits (of 32) from port B of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:698$ge$72 ($ge).
+Removed top 20 bits (of 32) from port B of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:724$eq$76 ($eq).
+Removed top 20 bits (of 32) from port B of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:769$eqx$85 ($eqx).
+Converting cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:918$neg$114 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:918$neg$114 ($neg).
+Removed top 1 bits (of 32) from port A of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:922$add$118 ($add).
+Removed top 29 bits (of 32) from port B of cell t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:922$add$118 ($add).
+Removed top 2 bits (of 6) from mux cell t01_dft_tester.$procmux$1271 ($mux).
+Removed top 3 bits (of 6) from mux cell t01_dft_tester.$procmux$1561 ($mux).
+Removed top 1 bits (of 6) from mux cell t01_dft_tester.$procmux$1897 ($mux).
+Removed top 4 bits (of 6) from mux cell t01_dft_tester.$procmux$2314 ($mux).
+Removed top 2 bits (of 6) from mux cell t01_dft_tester.$procmux$2544 ($mux).
+Removed top 5 bits (of 6) from mux cell t01_dft_tester.$procmux$3044 ($mux).
+Removed top 2 bits (of 6) from mux cell t01_dft_tester.$procmux$3240 ($mux).
+Removed top 1 bits (of 6) from port B of cell t01_dft_tester.$procmux$5369_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell t01_dft_tester.$procmux$5370_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell t01_dft_tester.$procmux$5372_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell t01_dft_tester.$procmux$5374_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell t01_dft_tester.$procmux$5376_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell t01_dft_tester.$procmux$5377_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell t01_dft_tester.$procmux$5378_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell t01_dft_tester.$procmux$5380_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell t01_dft_tester.$procmux$5381_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell t01_dft_tester.$procmux$5382_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell t01_dft_tester.$procmux$5383_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell t01_dft_tester.$procmux$5386_CMP0 ($eq).
+Removed top 3 bits (of 6) from port B of cell t01_dft_tester.$procmux$5388_CMP0 ($eq).
+Removed top 3 bits (of 6) from port B of cell t01_dft_tester.$procmux$5389_CMP0 ($eq).
+Removed top 4 bits (of 6) from port B of cell t01_dft_tester.$procmux$5392_CMP0 ($eq).
+Removed top 5 bits (of 6) from port B of cell t01_dft_tester.$procmux$5393_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell t01_dft_tester.$procmux$5451_CMP0 ($eq).
+Removed top 3 bits (of 6) from port B of cell t01_dft_tester.$procmux$5452_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell t01_dft_tester.$procmux$5457_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell t01_dft_tester.$procmux$5458_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell t01_dft_tester.$procmux$5459_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell t01_dft_tester.$procmux$5460_CMP0 ($eq).
+Removed top 4 bits (of 6) from port B of cell t01_dft_tester.$procmux$5461_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell t01_dft_tester.$procmux$5468_CMP0 ($eq).
+Removed top 3 bits (of 6) from port B of cell t01_dft_tester.$procmux$5484_CMP0 ($eq).
+Removed top 12 bits (of 16) from port A of cell t01_dft_tester.$auto$opt_expr.cc:728:replace_const_cells$5781 ($not).
+Removed top 4 bits (of 6) from wire t01_dft_tester.$11\next_state[5:0].
+Removed top 2 bits (of 6) from wire t01_dft_tester.$9\next_state[5:0].
+Removed top 1 bits (of 32) from wire t01_dft_tester.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:658$xor$55_Y.
+Removed top 5 bits (of 6) from wire t01_dft_tester.$6\next_state[5:0].
+Removed top 2 bits (of 6) from wire t01_dft_tester.$5\next_state[5:0].
+Removed top 2 bits (of 6) from wire t01_dft_tester.$19\next_state[5:0].
+Removed top 3 bits (of 6) from wire t01_dft_tester.$17\next_state[5:0].
+Removed top 1 bits (of 6) from wire t01_dft_tester.$14\next_state[5:0].
+Removed top 1 bits (of 32) from wire t01_dft_tester.current_peripheral_base.
+
+4.10. Executing PEEPOPT pass (run peephole optimizers).
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+4.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module team_01:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module t01_wb_manager:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module t01_dft_tester:
+  creating $macc model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:922$add$118 ($add).
+  creating $macc model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:918$neg$114 ($neg).
+  creating $macc model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:873$sub$105 ($sub).
+  creating $macc model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:779$add$86 ($add).
+  creating $macc model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:710$add$73 ($add).
+  creating $macc model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:650$add$53 ($add).
+  creating $macc model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:339$add$24 ($add).
+  creating $macc model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:337$add$22 ($add).
+  creating $macc model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:241$add$20 ($add).
+  creating $macc model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:224$sub$6 ($sub).
+  creating $alu model for $macc $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:224$sub$6.
+  creating $alu model for $macc $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:241$add$20.
+  creating $alu model for $macc $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:337$add$22.
+  creating $alu model for $macc $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:339$add$24.
+  creating $alu model for $macc $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:650$add$53.
+  creating $alu model for $macc $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:710$add$73.
+  creating $alu model for $macc $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:779$add$86.
+  creating $alu model for $macc $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:873$sub$105.
+  creating $alu model for $macc $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:918$neg$114.
+  creating $alu model for $macc $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:922$add$118.
+  creating $alu model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:698$ge$72 ($ge): new $alu
+  creating $alu model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:629$ge$38 ($ge): new $alu
+  creating $alu model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:224$ge$7 ($ge): new $alu
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:224$ge$7: $auto$alumacc.cc:578:replace_alu$6054
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:629$ge$38: $auto$alumacc.cc:578:replace_alu$6067
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:698$ge$72: $auto$alumacc.cc:578:replace_alu$6080
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:922$add$118: $auto$alumacc.cc:578:replace_alu$6093
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:918$neg$114: $auto$alumacc.cc:578:replace_alu$6096
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:873$sub$105: $auto$alumacc.cc:578:replace_alu$6099
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:779$add$86: $auto$alumacc.cc:578:replace_alu$6102
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:710$add$73: $auto$alumacc.cc:578:replace_alu$6105
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:650$add$53: $auto$alumacc.cc:578:replace_alu$6108
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:339$add$24: $auto$alumacc.cc:578:replace_alu$6111
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:337$add$22: $auto$alumacc.cc:578:replace_alu$6114
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:241$add$20: $auto$alumacc.cc:578:replace_alu$6117
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:224$sub$6: $auto$alumacc.cc:578:replace_alu$6120
+  created 13 $alu and 0 $macc cells.
+
+4.13. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module t01_dft_tester that may be considered for resource sharing.
+  Analyzing resource sharing options for $auto$mem.cc:303:emit$158 ($memrd_v2):
+    Found 1 activation_patterns using ctrl signal \curr_state [5].
+    No candidates found.
+  Analyzing resource sharing options for $auto$mem.cc:303:emit$162 ($memrd_v2):
+    Found 1 activation_patterns using ctrl signal \curr_state [5].
+    No candidates found.
+
+4.14. Executing OPT pass (performing simple optimizations).
+
+4.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+
+4.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 52 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 459 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Removed a total of 0 cells.
+
+4.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \team_01..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \t01_wb_manager..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \t01_dft_tester..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~798 debug messages>
+
+4.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \team_01.
+  Optimizing cells in module \t01_wb_manager.
+  Optimizing cells in module \t01_dft_tester.
+Performed a total of 0 changes.
+
+4.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 52 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 459 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Removed a total of 0 cells.
+
+4.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+4.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+
+4.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \team_01..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \t01_wb_manager..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \t01_dft_tester..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~798 debug messages>
+
+4.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \team_01.
+  Optimizing cells in module \t01_wb_manager.
+  Optimizing cells in module \t01_dft_tester.
+Performed a total of 0 changes.
+
+4.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 52 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 459 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Removed a total of 0 cells.
+
+4.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+
+4.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+
+4.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.15. Executing MEMORY pass.
+
+4.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:155:do_switch$161'[0] in module `\t01_dft_tester':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$157'[0] in module `\t01_dft_tester':
+    no output FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$161'[0] in module `\t01_dft_tester':
+    address FF has async set and/or reset, not supported.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$157'[0] in module `\t01_dft_tester':
+    address FF has async set and/or reset, not supported.
+
+4.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+
+4.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+
+4.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+
+4.17. Executing OPT pass (performing simple optimizations).
+
+4.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+<suppressed ~16 debug messages>
+Optimizing module t01_dft_tester.
+<suppressed ~175 debug messages>
+
+4.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 41 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 415 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 414 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 0 unused cells and 80 unused wires.
+<suppressed ~2 debug messages>
+
+4.17.5. Finished fast OPT passes.
+
+4.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$161 in module \t01_dft_tester:
+  created 32 $dff cells and 0 static cells of width 1.
+  read interface: 0 $dff and 31 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$157 in module \t01_dft_tester:
+  created 32 $dff cells and 0 static cells of width 3.
+  read interface: 0 $dff and 31 $mux cells.
+  write interface: 0 write mux blocks.
+
+4.19. Executing OPT pass (performing simple optimizations).
+
+4.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+<suppressed ~2 debug messages>
+Optimizing module t01_dft_tester.
+<suppressed ~26 debug messages>
+
+4.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 41 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 449 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Removed a total of 0 cells.
+
+4.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \team_01..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \t01_wb_manager..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \t01_dft_tester..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~564 debug messages>
+
+4.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \team_01.
+  Optimizing cells in module \t01_wb_manager.
+  Optimizing cells in module \t01_dft_tester.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][4][12]$6345:
+      Old ports: A=3'011, B=3'100, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][6]$a$6304
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][6]$a$6304 [2] $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][6]$a$6304 [0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][6]$a$6304 [1] = $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][6]$a$6304 [0]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][1]$6288:
+      Old ports: A=3'001, B=3'010, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][0]$b$6275
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][0]$b$6275 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][0]$b$6275 [2] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][4][0]$6309:
+      Old ports: A=3'000, B=3'001, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][0]$a$6286
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][0]$a$6286 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][0]$a$6286 [2:1] = 2'00
+    New ctrl vector for $pmux cell $procmux$5359: { $procmux$1013_CMP $procmux$1014_CMP $procmux$1016_CMP $procmux$1007_CMP }
+    Consolidated identical input bits for $pmux cell $procmux$5476:
+      Old ports: A=0, B={ \current_ram_byte_addr [31:24] \ram_word_cnt [21:0] 10'0000110000 \peripheral_cnt 48'000000000000010000110000000000010000000000000100 }, Y=\mgr_addr_i
+      New ports: A=30'000000000000000000000000000000, B={ \current_ram_byte_addr [31:24] \ram_word_cnt [21:0] 8'00110000 \peripheral_cnt 44'00000000000001001100000000000100000000000001 }, Y=\mgr_addr_i [31:2]
+      New connections: \mgr_addr_i [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $procmux$3240:
+      Old ports: A={ 3'011 $6\next_state[5:0] }, B=4'1101, Y=$5\next_state[5:0]
+      New ports: A={ 2'01 $6\next_state[5:0] }, B=3'101, Y={ $5\next_state[5:0] [3] $5\next_state[5:0] [1:0] }
+      New connections: $5\next_state[5:0] [2] = 1'1
+    New ctrl vector for $pmux cell $procmux$5352: $auto$opt_reduce.cc:137:opt_pmux$6358
+    New ctrl vector for $pmux cell $procmux$5291: { $auto$opt_reduce.cc:137:opt_pmux$6360 $procmux$1015_CMP $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:236$eq$15_Y }
+    Consolidated identical input bits for $mux cell $procmux$1897:
+      Old ports: A=5'01111, B=5'10011, Y=$13\next_state[5:0] [4:0]
+      New ports: A=2'01, B=2'10, Y={ $13\next_state[5:0] [4] $13\next_state[5:0] [2] }
+      New connections: { $13\next_state[5:0] [3] $13\next_state[5:0] [1:0] } = { $13\next_state[5:0] [2] 2'11 }
+    Consolidated identical input bits for $mux cell $procmux$2314:
+      Old ports: A=2'01, B=2'11, Y=$10\next_state[5:0] [1:0]
+      New ports: A=1'0, B=1'1, Y=$10\next_state[5:0] [1]
+      New connections: $10\next_state[5:0] [0] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$1561:
+      Old ports: A=3'011, B=3'111, Y=$16\next_state[5:0] [2:0]
+      New ports: A=1'0, B=1'1, Y=$16\next_state[5:0] [2]
+      New connections: $16\next_state[5:0] [1:0] = 2'11
+    Consolidated identical input bits for $pmux cell $procmux$5368:
+      Old ports: A=6'000000, B={ 38'00000100001000001100010000010100011000 $5\next_state[5:0] 32'00100000100100101000101100110000 $9\next_state[5:0] 10'0011100011 $10\next_state[5:0] [1:0] 19'0100000100010100100 $13\next_state[5:0] [4:0] 21'010100010101010110010 $16\next_state[5:0] [2:0] 8'01100001 $18\next_state[5:0] [3:0] 6'000000 }, Y=$1\next_state[5:0]
+      New ports: A=5'00000, B={ 31'0000100010000110010000101001100 $5\next_state[5:0] 26'01000010010101001011011000 $9\next_state[5:0] 8'01110011 $10\next_state[5:0] [1:0] 15'100001000110010 $13\next_state[5:0] [4:0] 17'10100101011011010 $16\next_state[5:0] [2:0] 6'110001 $18\next_state[5:0] [3:0] 5'00000 }, Y=$1\next_state[5:0] [4:0]
+      New connections: $1\next_state[5:0] [5] = 1'0
+    New ctrl vector for $pmux cell $procmux$5368: { $procmux$1013_CMP $procmux$5371_CMP $procmux$1014_CMP $procmux$5373_CMP $procmux$1015_CMP $procmux$5375_CMP $procmux$1016_CMP $procmux$5377_CMP $procmux$1017_CMP $procmux$5379_CMP $procmux$1007_CMP $procmux$5381_CMP $procmux$2506_CMP $procmux$2665_CMP $procmux$1052_CMP [1] $procmux$5385_CMP $procmux$1052_CMP [0] $procmux$5387_CMP $procmux$3050_CMP $procmux$3472_CMP $procmux$3768_CMP $procmux$5391_CMP $procmux$3824_CMP $procmux$5393_CMP $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:236$eq$15_Y }
+    Consolidated identical input bits for $mux cell $procmux$1271:
+      Old ports: A=4'0111, B=4'1001, Y=$18\next_state[5:0] [3:0]
+      New ports: A=2'01, B=2'10, Y={ $18\next_state[5:0] [3] $18\next_state[5:0] [1] }
+      New connections: { $18\next_state[5:0] [2] $18\next_state[5:0] [0] } = { $18\next_state[5:0] [1] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][4][6]$6327:
+      Old ports: A=3'010, B=3'011, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][3]$a$6295
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][3]$a$6295 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][3]$a$6295 [2:1] = 2'01
+    Consolidated identical input bits for $mux cell $procmux$2544:
+      Old ports: A=4'0110, B=4'1101, Y=$9\next_state[5:0]
+      New ports: A=2'10, B=2'01, Y=$9\next_state[5:0] [1:0]
+      New connections: $9\next_state[5:0] [3:2] = { $9\next_state[5:0] [0] 1'1 }
+  Optimizing cells in module \t01_dft_tester.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][3]$6294:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][3]$a$6295, B=3'011, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][1]$b$6278
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][3]$a$6295 [0], B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][1]$b$6278 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][1]$b$6278 [2:1] = 2'01
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][6]$6303:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][6]$a$6304, B=3'000, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][3]$a$6283
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][6]$a$6304 [2] $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][6]$a$6304 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][3]$a$6283 [2] $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][3]$a$6283 [0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][3]$a$6283 [1] = $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][3]$a$6283 [0]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][0]$6285:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][0]$a$6286, B=3'001, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][0]$a$6274
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][3][0]$a$6286 [0], B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][0]$a$6274 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][0]$a$6274 [2:1] = 2'00
+    Consolidated identical input bits for $mux cell $procmux$1220:
+      Old ports: A=$1\next_state[5:0], B=6'011001, Y=\next_state
+      New ports: A=$1\next_state[5:0] [4:0], B=5'11001, Y=\next_state [4:0]
+      New connections: \next_state [5] = 1'0
+  Optimizing cells in module \t01_dft_tester.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][1]$6276:
+      Old ports: A=3'010, B=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][1]$b$6278, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][0]$b$6269
+      New ports: A=1'0, B=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][1]$b$6278 [0], Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][0]$b$6269 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][0]$b$6269 [2:1] = 2'01
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][0]$6273:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][0]$a$6274, B=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][0]$b$6275, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][0]$a$6268
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][0]$a$6274 [0] }, B=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][0]$b$6275 [1:0], Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][0]$a$6268 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][0]$a$6268 [2] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][3]$6282:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][3]$a$6283, B=3'000, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][1]$b$6272
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][3]$a$6283 [2] $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][2][3]$a$6283 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][1]$b$6272 [2] $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][1]$b$6272 [0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][1]$b$6272 [1] = $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][1]$b$6272 [0]
+  Optimizing cells in module \t01_dft_tester.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][1]$6270:
+      Old ports: A=3'011, B=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][1]$b$6272, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][0][0]$b$6266
+      New ports: A=2'01, B={ $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][1]$b$6272 [2] $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][1]$b$6272 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][0][0]$b$6266 [2] $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][0][0]$b$6266 [0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][0][0]$b$6266 [1] = $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][0][0]$b$6266 [0]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][0]$6267:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][0]$a$6268, B=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][0]$b$6269, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][0][0]$a$6265
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][0]$a$6268 [1:0], B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][1][0]$b$6269 [0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][0][0]$a$6265 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$157$rdmux[0][0][0]$a$6265 [2] = 1'0
+  Optimizing cells in module \t01_dft_tester.
+Performed a total of 25 changes.
+
+4.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 41 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 451 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 440 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 435 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+<suppressed ~48 debug messages>
+Removed a total of 16 cells.
+
+4.19.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $procmux$5095 in front of them:
+        $procmux$2620
+        $procmux$3340
+
+4.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$5983 ($adffe) from module t01_dft_tester.
+
+4.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 0 unused cells and 107 unused wires.
+<suppressed ~1 debug messages>
+
+4.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+<suppressed ~13 debug messages>
+
+4.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \team_01..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \t01_wb_manager..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \t01_dft_tester..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~540 debug messages>
+
+4.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \team_01.
+  Optimizing cells in module \t01_wb_manager.
+  Optimizing cells in module \t01_dft_tester.
+    New ctrl vector for $pmux cell $procmux$5095: { $auto$opt_reduce.cc:137:opt_pmux$6366 $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_01/src/t01_dft_tester.sv:236$eq$15_Y }
+  Optimizing cells in module \t01_dft_tester.
+Performed a total of 1 changes.
+
+4.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 41 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 429 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 428 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.19.14. Executing OPT_SHARE pass.
+
+4.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+4.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+
+4.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \team_01..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \t01_wb_manager..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \t01_dft_tester..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~540 debug messages>
+
+4.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \team_01.
+  Optimizing cells in module \t01_wb_manager.
+  Optimizing cells in module \t01_dft_tester.
+Performed a total of 0 changes.
+
+4.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 4 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 41 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 428 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Removed a total of 0 cells.
+
+4.19.22. Executing OPT_SHARE pass.
+
+4.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+
+4.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+
+4.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+4.20. Executing TECHMAP pass (map to technology primitives).
+
+4.20.1. Executing Verilog-2005 frontend: /home/ajwey/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/home/ajwey/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$c04af8dbf0e5d1d69bbccb2c7bd8a93fc9ef54dc\_90_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$50421b562f8eb1318d93ca56f0d931d9bef85d75\_90_alu for cells of type $alu.
+Using template $paramod$df9553132937e7736c5a38f2f1f29abeed1637af\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eqx.
+Using template $paramod$24452e00eedb072a1c980b71027464878612883d\_90_alu for cells of type $alu.
+Using template $paramod$constmap:d3e961e4571393fdcf8ad830521cfcae6e1c9dc3$paramod$5e2189cbdbd773a299ef89e8271830edb8469a55\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $nex.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$53700bbee849b2010ad0b60a61ccd204a10e24ca\_90_alu for cells of type $alu.
+Using template $paramod$150d098cb9cca1819459bc5073194c8c53d2862d\_90_alu for cells of type $alu.
+Using template $paramod$constmap:17fb2655920a1e28f53756ac78059aab9dd295f2$paramod$ce53926382d42a2d063707cec5aca30e7cb35dec\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3106 debug messages>
+
+4.21. Executing OPT pass (performing simple optimizations).
+
+4.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+<suppressed ~9 debug messages>
+Optimizing module t01_dft_tester.
+<suppressed ~8199 debug messages>
+
+4.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 766 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 274 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Computing hashes of 273 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 11900 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 11457 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 11360 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 11325 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 11317 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 11315 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 11314 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 11293 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+<suppressed ~1821 debug messages>
+Removed a total of 608 cells.
+
+4.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 832 unused cells and 1569 unused wires.
+<suppressed ~835 debug messages>
+
+4.21.5. Finished fast OPT passes.
+
+4.22. Executing ABC pass (technology mapping using ABC).
+
+4.22.1. Summary of detected clock domains:
+  4 cells in clk=\CLK, en=$auto$simple.cc:213:make_patterns_logic$5952, arst=!\nRST, srst={ }
+  120 cells in clk=\CLK, en=$auto$simple.cc:230:make_patterns_logic$5965, arst=!\nRST, srst={ }
+  269 cells in clk=\CLK, en=$auto$simple.cc:230:make_patterns_logic$5981, arst=!\nRST, srst={ }
+  1595 cells in clk=\CLK, en=$auto$simple.cc:230:make_patterns_logic$5976, arst=!\nRST, srst={ }
+  783 cells in clk=\CLK, en=$auto$simple.cc:230:make_patterns_logic$6040, arst=!\nRST, srst={ }
+  190 cells in clk=\CLK, en=$auto$simple.cc:230:make_patterns_logic$6008, arst=!\nRST, srst={ }
+  7500 cells in clk=\CLK, en={ }, arst=!\nRST, srst={ }
+
+4.22.2. Extracting gate netlist of module `\t01_dft_tester' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \CLK, enabled by $auto$simple.cc:213:make_patterns_logic$5952, asynchronously reset by !\nRST
+
+4.22.3. Extracting gate netlist of module `\t01_dft_tester' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \CLK, enabled by $auto$simple.cc:230:make_patterns_logic$5965, asynchronously reset by !\nRST
+
+4.22.4. Extracting gate netlist of module `\t01_dft_tester' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \CLK, enabled by $auto$simple.cc:230:make_patterns_logic$5981, asynchronously reset by !\nRST
+
+4.22.5. Extracting gate netlist of module `\t01_dft_tester' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \CLK, enabled by $auto$simple.cc:230:make_patterns_logic$5976, asynchronously reset by !\nRST
+
+4.22.6. Extracting gate netlist of module `\t01_dft_tester' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \CLK, enabled by $auto$simple.cc:230:make_patterns_logic$6040, asynchronously reset by !\nRST
+
+4.22.7. Extracting gate netlist of module `\t01_dft_tester' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \CLK, enabled by $auto$simple.cc:230:make_patterns_logic$6008, asynchronously reset by !\nRST
+
+4.22.8. Extracting gate netlist of module `\t01_dft_tester' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \CLK, asynchronously reset by !\nRST
+
+4.22.9. Summary of detected clock domains:
+  766 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+4.22.10. Extracting gate netlist of module `\team_01' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+4.22.11. Summary of detected clock domains:
+  28 cells in clk=\CLK, en={ }, arst=!\nRST, srst={ }
+  179 cells in clk=\CLK, en=$auto$simple.cc:230:make_patterns_logic$5892, arst=!\nRST, srst={ }
+  66 cells in clk=\CLK, en=$auto$simple.cc:213:make_patterns_logic$5949, arst=!\nRST, srst={ }
+
+4.22.12. Extracting gate netlist of module `\t01_wb_manager' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \CLK, asynchronously reset by !\nRST
+
+4.22.13. Extracting gate netlist of module `\t01_wb_manager' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \CLK, enabled by $auto$simple.cc:230:make_patterns_logic$5892, asynchronously reset by !\nRST
+
+4.22.14. Extracting gate netlist of module `\t01_wb_manager' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \CLK, enabled by $auto$simple.cc:213:make_patterns_logic$5949, asynchronously reset by !\nRST
+
+4.22.14.1. Executed ABC.
+Extracted 3 gates and 6 wires to a netlist network with 3 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+4.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+4.22.14.1. Executed ABC.
+Extracted 112 gates and 140 wires to a netlist network with 26 inputs and 59 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+4.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       31
+ABC RESULTS:            ANDNOT cells:       11
+ABC RESULTS:               BUF cells:        1
+ABC RESULTS:               MUX cells:        5
+ABC RESULTS:              NAND cells:        7
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:       15
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:               XOR cells:        4
+ABC RESULTS:        internal signals:       55
+ABC RESULTS:           input signals:       26
+ABC RESULTS:          output signals:       59
+Removing temp directory.
+
+4.22.14.1. Executed ABC.
+Extracted 236 gates and 397 wires to a netlist network with 160 inputs and 93 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+4.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       78
+ABC RESULTS:            ANDNOT cells:       20
+ABC RESULTS:              NAND cells:       55
+ABC RESULTS:               NOR cells:       10
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:                OR cells:       20
+ABC RESULTS:             ORNOT cells:       17
+ABC RESULTS:               XOR cells:        4
+ABC RESULTS:        internal signals:      144
+ABC RESULTS:           input signals:      160
+ABC RESULTS:          output signals:       93
+Removing temp directory.
+
+4.22.14.1. Executed ABC.
+Extracted 1330 gates and 1872 wires to a netlist network with 541 inputs and 526 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+4.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      231
+ABC RESULTS:            ANDNOT cells:      318
+ABC RESULTS:              NAND cells:      320
+ABC RESULTS:               NOR cells:      387
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        8
+ABC RESULTS:               XOR cells:        3
+ABC RESULTS:        internal signals:      805
+ABC RESULTS:           input signals:      541
+ABC RESULTS:          output signals:      526
+Removing temp directory.
+
+4.22.14.1. Executed ABC.
+Extracted 751 gates and 844 wires to a netlist network with 91 inputs and 181 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+4.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      124
+ABC RESULTS:            ANDNOT cells:       12
+ABC RESULTS:              NAND cells:      100
+ABC RESULTS:               NOR cells:       11
+ABC RESULTS:               NOT cells:       36
+ABC RESULTS:                OR cells:       84
+ABC RESULTS:             ORNOT cells:        9
+ABC RESULTS:              XNOR cells:       41
+ABC RESULTS:               XOR cells:       32
+ABC RESULTS:        internal signals:      572
+ABC RESULTS:           input signals:       91
+ABC RESULTS:          output signals:      181
+Removing temp directory.
+
+4.22.14.1. Executed ABC.
+Extracted 185 gates and 237 wires to a netlist network with 50 inputs and 37 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+4.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       51
+ABC RESULTS:            ANDNOT cells:       10
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:       36
+ABC RESULTS:               NOR cells:       24
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:       15
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:      150
+ABC RESULTS:           input signals:       50
+ABC RESULTS:          output signals:       37
+Removing temp directory.
+
+4.22.14.1. Executed ABC.
+Extracted 7084 gates and 8043 wires to a netlist network with 957 inputs and 708 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+4.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      417
+ABC RESULTS:            ANDNOT cells:      101
+ABC RESULTS:               MUX cells:      204
+ABC RESULTS:              NAND cells:     1673
+ABC RESULTS:               NOR cells:       54
+ABC RESULTS:               NOT cells:      276
+ABC RESULTS:                OR cells:       89
+ABC RESULTS:             ORNOT cells:       20
+ABC RESULTS:              XNOR cells:       61
+ABC RESULTS:               XOR cells:       35
+ABC RESULTS:        internal signals:     6378
+ABC RESULTS:           input signals:      957
+ABC RESULTS:          output signals:      708
+Removing temp directory.
+
+4.22.14.1. Executed ABC.
+Extracted 765 gates and 1532 wires to a netlist network with 767 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+4.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      382
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:      382
+ABC RESULTS:        internal signals:      762
+ABC RESULTS:           input signals:      767
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+4.22.14.1. Executed ABC.
+Extracted 24 gates and 32 wires to a netlist network with 8 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+4.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:              NAND cells:        6
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        4
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:       14
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+4.22.14.1. Executed ABC.
+Extracted 109 gates and 185 wires to a netlist network with 75 inputs and 72 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+4.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       34
+ABC RESULTS:            ANDNOT cells:       36
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:       38
+ABC RESULTS:           input signals:       75
+ABC RESULTS:          output signals:       72
+Removing temp directory.
+
+4.22.14.1. Executed ABC.
+Extracted 34 gates and 70 wires to a netlist network with 34 inputs and 33 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+4.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       14
+ABC RESULTS:             ORNOT cells:       19
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       34
+ABC RESULTS:          output signals:       33
+Removing temp directory.
+Removing global temp directory.
+
+4.23. Executing OPT pass (performing simple optimizations).
+
+4.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module team_01.
+Optimizing module t01_wb_manager.
+Optimizing module t01_dft_tester.
+<suppressed ~4 debug messages>
+
+4.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\team_01'.
+Computing hashes of 766 cells of `\team_01'.
+Finding duplicate cells in `\team_01'.
+Finding identical cells in module `\t01_wb_manager'.
+Computing hashes of 232 cells of `\t01_wb_manager'.
+Finding duplicate cells in `\t01_wb_manager'.
+Finding identical cells in module `\t01_dft_tester'.
+Computing hashes of 5853 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+Computing hashes of 5849 cells of `\t01_dft_tester'.
+Finding duplicate cells in `\t01_dft_tester'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \team_01..
+Finding unused cells or wires in module \t01_wb_manager..
+Finding unused cells or wires in module \t01_dft_tester..
+Removed 0 unused cells and 7429 unused wires.
+<suppressed ~4 debug messages>
+
+4.23.5. Finished fast OPT passes.
+
+4.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `team_01'. Setting top module to team_01.
+
+4.24.1. Analyzing design hierarchy..
+Top module:  \team_01
+Used module:     \t01_dft_tester
+Used module:         \t01_wb_manager
+
+4.24.2. Analyzing design hierarchy..
+Top module:  \team_01
+Used module:     \t01_dft_tester
+Used module:         \t01_wb_manager
+Removed 0 unused modules.
+
+4.25. Printing statistics.
+
+=== team_01 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      820 wires
+     1859 wire bits
+       57 public wires
+     1096 public wire bits
+       55 ports
+     1094 port bits
+      765 cells
+      382   $_AND_
+        1   $_NAND_
+      382   $_NOR_
+        1 submodules
+        1   t01_dft_tester
+
+=== t01_wb_manager ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       51 wires
+      341 wire bits
+       28 public wires
+      318 public wire bits
+       17 ports
+      209 port bits
+      232 cells
+       38   $_ANDNOT_
+       50   $_AND_
+      102   $_DFFE_PN0P_
+        3   $_DFF_PN0_
+        1   $_DFF_PN1_
+        6   $_NAND_
+        1   $_NOR_
+        3   $_NOT_
+       22   $_ORNOT_
+        6   $_OR_
+
+=== t01_dft_tester ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3868 wires
+     6983 wire bits
+      130 public wires
+     2456 public wire bits
+       47 ports
+      832 port bits
+     5848 cells
+      472   $_ANDNOT_
+      930   $_AND_
+      343   $_DFFE_PN0P_
+      416   $_DFF_PN0_
+      211   $_MUX_
+     2191   $_NAND_
+      490   $_NOR_
+      339   $_NOT_
+       50   $_ORNOT_
+      216   $_OR_
+      112   $_XNOR_
+       78   $_XOR_
+        1 submodules
+        1   t01_wb_manager
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     6845 team_01
+     5848 t01_dft_tester
+      232   t01_wb_manager
+
+        +----------Count including submodules.
+        | 
+     4739 wires
+     9183 wire bits
+      215 public wires
+     3870 public wire bits
+      119 ports
+     2135 port bits
+        - memories
+        - memory bits
+        - processes
+     6845 cells
+      510   $_ANDNOT_
+     1362   $_AND_
+      445   $_DFFE_PN0P_
+      419   $_DFF_PN0_
+        1   $_DFF_PN1_
+      211   $_MUX_
+     2198   $_NAND_
+      873   $_NOR_
+      342   $_NOT_
+       72   $_ORNOT_
+      222   $_OR_
+      112   $_XNOR_
+       78   $_XOR_
+        1 submodules
+        1   t01_dft_tester
+
+4.26. Executing CHECK pass (checking for obvious problems).
+Checking module team_01...
+Checking module t01_wb_manager...
+Checking module t01_dft_tester...
+Found and reported 0 problems.
+
+5. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_1 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__edfxtp_1 (noninv, pins=4, area=30.03) is a direct match for cell type $_DFFE_PP_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  cell sky130_fd_sc_hd__dlxtn_1 (noninv, pins=3, area=15.01) is a direct match for cell type $_DLATCH_N_.
+  cell sky130_fd_sc_hd__lpflow_inputisolatch_1 (noninv, pins=3, area=13.76) is a direct match for cell type $_DLATCH_P_.
+  cell sky130_fd_sc_hd__dlrtn_1 (noninv, pins=4, area=17.52) is a direct match for cell type $_DLATCH_NN0_.
+  cell sky130_fd_sc_hd__dlrtp_1 (noninv, pins=4, area=16.27) is a direct match for cell type $_DLATCH_PN0_.
+  final dff/dlatch cell mappings:
+    unmapped dff/dlatch cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_1 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    \sky130_fd_sc_hd__edfxtp_1 _DFFE_PP_ (.CLK( C), .D( D), .DE( E), .Q( Q));
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    \sky130_fd_sc_hd__dlxtn_1 _DLATCH_N_ (.D( D), .GATE_N( E), .Q( Q));
+    \sky130_fd_sc_hd__lpflow_inputisolatch_1 _DLATCH_P_ (.D( D), .Q( Q), .SLEEP_B( E));
+    \sky130_fd_sc_hd__dlrtn_1 _DLATCH_NN0_ (.D( D), .GATE_N( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    \sky130_fd_sc_hd__dlrtp_1 _DLATCH_PN0_ (.D( D), .GATE( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+5.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF/DLATCH cells in module `\team_01':
+Mapping DFF/DLATCH cells in module `\t01_wb_manager':
+  mapped 105 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_1 cells.
+  mapped 1 $_DFF_PN1_ cells to \sky130_fd_sc_hd__dfstp_1 cells.
+Mapping DFF/DLATCH cells in module `\t01_dft_tester':
+  mapped 759 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_1 cells.
+
+6. Executing ABC pass (technology mapping using ABC).
+
+6.1. Summary of detected clock domains:
+  6192 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+6.2. Extracting gate netlist of module `\t01_dft_tester' to `<abc-temp-dir>/input.blif'..
+ABC: using cached merged SCL: /tmp/yosys-liberty-scl-cache-1000/yosys_merged_d36b7b5d.scl (1 files)
+No matching clock domain found. Not extracting any FF cells.
+
+6.3. Summary of detected clock domains:
+  766 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+6.4. Extracting gate netlist of module `\team_01' to `<abc-temp-dir>/input.blif'..
+ABC: using cached merged SCL: /tmp/yosys-liberty-scl-cache-1000/yosys_merged_d36b7b5d.scl (1 files)
+No matching clock domain found. Not extracting any FF cells.
+
+6.5. Summary of detected clock domains:
+  334 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+6.6. Extracting gate netlist of module `\t01_wb_manager' to `<abc-temp-dir>/input.blif'..
+ABC: using cached merged SCL: /tmp/yosys-liberty-scl-cache-1000/yosys_merged_d36b7b5d.scl (1 files)
+No matching clock domain found. Not extracting any FF cells.
+
+6.6.1. Executed ABC.
+Extracted 5432 gates and 6258 wires to a netlist network with 826 inputs and 829 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache-1000/yosys_merged_d36b7b5d.scl 
+ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+6.6.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a2111o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__a211o_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_0 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:      219
+ABC RESULTS:   sky130_fd_sc_hd__a221o_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_1 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:       32
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:       29
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:       22
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a311o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a31o_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:       66
+ABC RESULTS:   sky130_fd_sc_hd__a32o_1 cells:      208
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__a41oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:      247
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:       36
+ABC RESULTS:   sky130_fd_sc_hd__and4_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_inputiso1p_1 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:       34
+ABC RESULTS:   sky130_fd_sc_hd__maj3_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:       64
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:      299
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:       28
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:      103
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:       27
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:      257
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       81
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:       28
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor4bb_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o2111ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:      135
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o221ai_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__o22a_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:       52
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2ai_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__o311ai_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31a_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:       45
+ABC RESULTS:   sky130_fd_sc_hd__o32a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o41ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__or3b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:       59
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:       52
+ABC RESULTS:        internal signals:     4603
+ABC RESULTS:           input signals:      826
+ABC RESULTS:          output signals:      829
+Removing temp directory.
+
+6.6.1. Executed ABC.
+Extracted 765 gates and 1532 wires to a netlist network with 767 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache-1000/yosys_merged_d36b7b5d.scl 
+ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+6.6.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:       50
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:      203
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:        1
+ABC RESULTS:        internal signals:      762
+ABC RESULTS:           input signals:      767
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+6.6.1. Executed ABC.
+Extracted 228 gates and 437 wires to a netlist network with 209 inputs and 105 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache-1000/yosys_merged_d36b7b5d.scl 
+ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+6.6.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and3b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:       71
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:       34
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:       36
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o22a_1 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:       69
+ABC RESULTS:        internal signals:      123
+ABC RESULTS:           input signals:      209
+ABC RESULTS:          output signals:      105
+Removing temp directory.
+Removing global temp directory.
+Removed 0 unused cells and 7273 unused wires.
+
+7. Executing Verilog backend.
+Dumping module `\t01_dft_tester'.
+Dumping module `\t01_wb_manager'.
+Dumping module `\team_01'.
+
+End of script. Logfile hash: 6b5b2460ae, time: 3.84s, user: 1.52s, system: 0.13s, MEM: 63.47 MB peak
+Yosys 0.71+50 (git sha1 583f380c6, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent:
+   70%     2 calls    3.566 sec abc
+    5%    32 calls    0.297 sec opt_expr
+    5%     7 calls    0.271 sec proc_mux
+    4%    24 calls    0.231 sec opt_clean
+    2%     1 calls    0.103 sec techmap
+    1%    22 calls    0.072 sec opt_merge
+    1%     2 calls    0.069 sec check
+    1%    13 calls    0.053 sec opt_muxtree
+    0%     5 calls    0.047 sec read_verilog
+    0%     1 calls    0.044 sec dfflibmap
+    0%     5 calls    0.037 sec clean
+    0%    18 calls    0.035 sec opt_dff
+    0%     1 calls    0.034 sec synth
+    0%    11 calls    0.033 sec opt_reduce
+    0%     7 calls    0.025 sec proc_dlatch
+    0%     1 calls    0.016 sec share
+    0%    14 calls    0.014 sec twine_gc
+    0%    11 calls    0.011 sec opt
+    0%     2 calls    0.008 sec write_verilog
+    0%     7 calls    0.008 sec proc_dff
+    0%     1 calls    0.007 sec wreduce
+    0%     7 calls    0.006 sec proc_prune
+    0%     1 calls    0.005 sec memory_share
+    0%     1 calls    0.005 sec fsm_detect
+    0%     1 calls    0.005 sec memory_dff
+    0%     3 calls    0.005 sec opt_share
+    0%     1 calls    0.003 sec peepopt
+    0%     1 calls    0.003 sec dfflegalize
+    0%     2 calls    0.002 sec hierarchy
+    0%     1 calls    0.002 sec fsm_extract
+    0%     1 calls    0.002 sec stat
+    0%     2 calls    0.002 sec fsm_opt
+    0%     1 calls    0.002 sec alumacc
+    0%     7 calls    0.001 sec proc_arst
+    0%    14 calls    0.001 sec proc_clean
+    0%     7 calls    0.001 sec proc_rom
+    0%     1 calls    0.000 sec memory_map
+    0%     1 calls    0.000 sec memory_collect
+    0%     7 calls    0.000 sec proc_init
+    0%     1 calls    0.000 sec clean_zerowidth
+    0%     7 calls    0.000 sec proc
+    0%     1 calls    0.000 sec fsm
+    0%     1 calls    0.000 sec fsm_recode
+    0%     7 calls    0.000 sec proc_rmdead
+    0%     1 calls    0.000 sec opt_mem
+    0%     1 calls    0.000 sec fsm_map
+    0%     1 calls    0.000 sec opt_mem_widen
+    0%     1 calls    0.000 sec fsm_info
+    0%     7 calls    0.000 sec proc_memwr
+    0%     1 calls    0.000 sec memory
+    0%     1 calls    0.000 sec memory_bmux2rom
+    0%     1 calls    0.000 sec opt_mem_priority
+    0%     1 calls    0.000 sec opt_mem_feedback

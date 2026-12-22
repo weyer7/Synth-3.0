@@ -1,0 +1,572 @@
+# This file was used to generate "team_01_WB.v"
+# Some manual changes were made after generation
+
+info:
+  name: team_01
+  description: Sample Team Project for STARS students
+  repo: STARS-Design-Track-2026/nebula-vi.git
+  owner: Purdue University
+  license: APACHE 2.0
+  author: Alex Weyer
+  email: weyer7@purdue.edu
+  version: v1.0.0
+  date: 08-21-2026
+  category: digital
+  tags:
+    - team_01
+  bus:
+    - wb
+  type: soft
+  status: verified
+  qualification: N/A
+  cell_count: N/A
+  width: 0.0
+  height: 0.0
+  technology: N/A
+  clock_freq_mhz: 40
+  digital_supply_voltage: n/a
+  analog_supply_voltage: n/a
+
+# Both the Wishbone master interface and logic analyzer are used for DFT
+project_info:
+  wb_master_enabled: True
+  la_enabled: True
+
+external_interface:
+  - name: la_data_in
+    port: la_data_in
+    width: 32
+    direction: input
+    description: Inputs from the Logic Analyzer
+  - name: la_data_out
+    port: la_data_out
+    width: 32
+    direction: output
+    description: Outputs from the Logic Analyzer
+  - name: la_oenb
+    port: la_oenb
+    width: 32
+    direction: input
+    description: Output Enable from the Logic Analyzer
+  - name: gpio_in
+    port: gpio_in
+    width: 34
+    direction: input
+    description: Inputs from GPIO
+  - name: gpio_out
+    port: gpio_out
+    width: 34
+    direction: output
+    description: Outputs to GPIO
+  - name: gpio_oeb
+    port: gpio_oeb
+    width: 34
+    direction: output
+    description: Output enables to GPIO
+  - name: DAT_I
+    port: DAT_I
+    width: 32
+    direction: input
+    description: Wishbone Master Signals
+  - name: ACK_I
+    port: ACK_I
+    width: 1
+    direction: input
+    description: Wishbone Master Signals
+  - name: ADR_O
+    port: ADR_O
+    width: 32
+    direction: output
+    description: Wishbone Master Signals
+  - name: DAT_O
+    port: DAT_O
+    width: 32
+    direction: output
+    description: Wishbone Master Signals
+  - name: SEL_O
+    port: SEL_O
+    width: 4
+    direction: output
+    description: Wishbone Master Signals
+  - name: WE_O
+    port: WE_O
+    width: 1
+    direction: output
+    description: Wishbone Master Signals
+  - name: STB_O
+    port: STB_O
+    width: 1
+    direction: output
+    description: Wishbone Master Signals
+  - name: CYC_O
+    port: CYC_O
+    width: 1
+    direction: output
+    description: Wishbone Master Signals
+
+clock:
+  name: clk
+
+reset:
+  name: nrst
+  level: 0
+
+registers:
+  - name: EN_VAL
+    size: 1
+    mode: w
+    fifo: false
+    offset: 0
+    bit_access: false
+    write_port: en
+    description: Enables or disables team design
+  - name: DFT_REG
+    size: 32
+    mode: w
+    fifo: false
+    offset: 4
+    bit_access: false
+    fields:
+      - name: DATA
+        bit_offset: 0
+        bit_width: 32
+        write_port: dft_wdata
+    description: Scratchpad register for inter-team Wishbone testing
+  - name: DFT_STATUS
+    size: 13
+    mode: r
+    fifo: false
+    offset: 8
+    bit_access: false
+    fields:
+      - name: TEST_DONE
+        bit_offset: 0
+        bit_width: 1
+        read_port: test_done
+      - name: TEST_PASS
+        bit_offset: 1
+        bit_width: 1
+        read_port: test_pass
+      - name: TEST_FAIL
+        bit_offset: 2
+        bit_width: 1
+        read_port: test_fail
+      - name: REG_DONE
+        bit_offset: 3
+        bit_width: 1
+        read_port: reg_test_done
+      - name: REG_PASS
+        bit_offset: 4
+        bit_width: 1
+        read_port: reg_test_pass
+      - name: REG_FAIL
+        bit_offset: 5
+        bit_width: 1
+        read_port: reg_test_fail
+      - name: PERIPH_DONE
+        bit_offset: 6
+        bit_width: 1
+        read_port: peripheral_test_done
+      - name: PERIPH_PASS
+        bit_offset: 7
+        bit_width: 1
+        read_port: peripheral_test_pass
+      - name: PERIPH_FAIL
+        bit_offset: 8
+        bit_width: 1
+        read_port: peripheral_test_fail
+      - name: RAM_DONE
+        bit_offset: 9
+        bit_width: 1
+        read_port: ram_test_done
+      - name: RAM_PASS
+        bit_offset: 10
+        bit_width: 1
+        read_port: ram_test_pass
+      - name: RAM_FAIL
+        bit_offset: 11
+        bit_width: 1
+        read_port: ram_test_fail
+      - name: FIRST_ERROR
+        bit_offset: 12
+        bit_width: 1
+        read_port: first_error_valid
+    description: Overall DFT test status
+  - name: DFT_RAM_STATUS
+    size: 12
+    mode: r
+    fifo: false
+    offset: 12
+    bit_access: false
+    fields:
+      - name: P1_DONE
+        bit_offset: 0
+        bit_width: 1
+        read_port: ram_p1_done
+      - name: P1_PASS
+        bit_offset: 1
+        bit_width: 1
+        read_port: ram_p1_pass
+      - name: P1_FAIL
+        bit_offset: 2
+        bit_width: 1
+        read_port: ram_p1_fail
+      - name: P2_DONE
+        bit_offset: 3
+        bit_width: 1
+        read_port: ram_p2_done
+      - name: P2_PASS
+        bit_offset: 4
+        bit_width: 1
+        read_port: ram_p2_pass
+      - name: P2_FAIL
+        bit_offset: 5
+        bit_width: 1
+        read_port: ram_p2_fail
+      - name: P3_DONE
+        bit_offset: 6
+        bit_width: 1
+        read_port: ram_p3_done
+      - name: P3_PASS
+        bit_offset: 7
+        bit_width: 1
+        read_port: ram_p3_pass
+      - name: P3_FAIL
+        bit_offset: 8
+        bit_width: 1
+        read_port: ram_p3_fail
+      - name: P4_DONE
+        bit_offset: 9
+        bit_width: 1
+        read_port: ram_p4_done
+      - name: P4_PASS
+        bit_offset: 10
+        bit_width: 1
+        read_port: ram_p4_pass
+      - name: P4_FAIL
+        bit_offset: 11
+        bit_width: 1
+        read_port: ram_p4_fail
+    description: Individual RAM March-X pass status
+  - name: DFT_PERIPH_TESTED_0
+    size: 32
+    mode: r
+    fifo: false
+    offset: 16
+    bit_access: false
+    read_port: peripheral_tested[31:0]
+    description: Peripheral tested bitmap 0 through 31
+  - name: DFT_PERIPH_TESTED_1
+    size: 32
+    mode: r
+    fifo: false
+    offset: 20
+    bit_access: false
+    read_port: peripheral_tested[63:32]
+    description: Peripheral tested bitmap 32 through 63
+  - name: DFT_PERIPH_TESTED_2
+    size: 32
+    mode: r
+    fifo: false
+    offset: 24
+    bit_access: false
+    read_port: peripheral_tested[95:64]
+    description: Peripheral tested bitmap 64 through 95
+  - name: DFT_PERIPH_TESTED_3
+    size: 32
+    mode: r
+    fifo: false
+    offset: 28
+    bit_access: false
+    read_port: peripheral_tested[127:96]
+    description: Peripheral tested bitmap 96 through 127
+  - name: DFT_PERIPH_TESTED_4
+    size: 32
+    mode: r
+    fifo: false
+    offset: 32
+    bit_access: false
+    read_port: peripheral_tested[159:128]
+    description: Peripheral tested bitmap 128 through 159
+  - name: DFT_PERIPH_TESTED_5
+    size: 32
+    mode: r
+    fifo: false
+    offset: 36
+    bit_access: false
+    read_port: peripheral_tested[191:160]
+    description: Peripheral tested bitmap 160 through 191
+  - name: DFT_PERIPH_TESTED_6
+    size: 32
+    mode: r
+    fifo: false
+    offset: 40
+    bit_access: false
+    read_port: peripheral_tested[223:192]
+    description: Peripheral tested bitmap 192 through 223
+  - name: DFT_PERIPH_TESTED_7
+    size: 32
+    mode: r
+    fifo: false
+    offset: 44
+    bit_access: false
+    read_port: peripheral_tested[255:224]
+    description: Peripheral tested bitmap 224 through 255
+  - name: DFT_PERIPH_FAIL_0
+    size: 32
+    mode: r
+    fifo: false
+    offset: 48
+    bit_access: false
+    read_port: peripheral_fail_bitmap[31:0]
+    description: Peripheral failure bitmap 0 through 31
+  - name: DFT_PERIPH_FAIL_1
+    size: 32
+    mode: r
+    fifo: false
+    offset: 52
+    bit_access: false
+    read_port: peripheral_fail_bitmap[63:32]
+    description: Peripheral failure bitmap 32 through 63
+  - name: DFT_PERIPH_FAIL_2
+    size: 32
+    mode: r
+    fifo: false
+    offset: 56
+    bit_access: false
+    read_port: peripheral_fail_bitmap[95:64]
+    description: Peripheral failure bitmap 64 through 95
+  - name: DFT_PERIPH_FAIL_3
+    size: 32
+    mode: r
+    fifo: false
+    offset: 60
+    bit_access: false
+    read_port: peripheral_fail_bitmap[127:96]
+    description: Peripheral failure bitmap 96 through 127
+  - name: DFT_PERIPH_FAIL_4
+    size: 32
+    mode: r
+    fifo: false
+    offset: 64
+    bit_access: false
+    read_port: peripheral_fail_bitmap[159:128]
+    description: Peripheral failure bitmap 128 through 159
+  - name: DFT_PERIPH_FAIL_5
+    size: 32
+    mode: r
+    fifo: false
+    offset: 68
+    bit_access: false
+    read_port: peripheral_fail_bitmap[191:160]
+    description: Peripheral failure bitmap 160 through 191
+  - name: DFT_PERIPH_FAIL_6
+    size: 32
+    mode: r
+    fifo: false
+    offset: 72
+    bit_access: false
+    read_port: peripheral_fail_bitmap[223:192]
+    description: Peripheral failure bitmap 192 through 223
+  - name: DFT_PERIPH_FAIL_7
+    size: 32
+    mode: r
+    fifo: false
+    offset: 76
+    bit_access: false
+    read_port: peripheral_fail_bitmap[255:224]
+    description: Peripheral failure bitmap 224 through 255
+  - name: DFT_FIRST_ERROR_ADDR
+    size: 32
+    mode: r
+    fifo: false
+    offset: 80
+    bit_access: false
+    read_port: first_fail_addr
+    description: Wishbone address of first DFT failure
+  - name: DFT_FIRST_ERROR_EXPECTED
+    size: 32
+    mode: r
+    fifo: false
+    offset: 84
+    bit_access: false
+    read_port: first_fail_expected
+    description: Expected data at first DFT failure
+  - name: DFT_FIRST_ERROR_ACTUAL
+    size: 32
+    mode: r
+    fifo: false
+    offset: 88
+    bit_access: false
+    read_port: first_fail_actual
+    description: Actual data at first DFT failure
+  - name: DFT_CURRENT_TEST
+    size: 3
+    mode: r
+    fifo: false
+    offset: 92
+    bit_access: false
+    read_port: current_test
+    description: Current DFT tester state
+  - name: DFT_CURRENT_PERIPH
+    size: 8
+    mode: r
+    fifo: false
+    offset: 96
+    bit_access: false
+    read_port: current_peripheral
+    description: Peripheral currently being tested
+  - name: DFT_CURRENT_RAM_WORD
+    size: 32
+    mode: r
+    fifo: false
+    offset: 100
+    bit_access: false
+    read_port: current_ram_word
+    description: RAM word currently being tested
+
+# See "Registers" above.  These must be used together
+ports:
+  - name: en
+    width: 1
+    direction: input
+    description: Enables or disables team design
+  - name: dft_wdata
+    width: 32
+    direction: input
+    description: Value written to DFT_REG over Wishbone
+  - name: test_done
+    width: 1
+    direction: output
+    description: Overall DFT test complete
+  - name: test_pass
+    width: 1
+    direction: output
+    description: Overall DFT test passed
+  - name: test_fail
+    width: 1
+    direction: output
+    description: Overall DFT test failed
+  - name: reg_test_done
+    width: 1
+    direction: output
+    description: Target DFT register test complete
+  - name: reg_test_pass
+    width: 1
+    direction: output
+    description: Target DFT register test passed
+  - name: reg_test_fail
+    width: 1
+    direction: output
+    description: Target DFT register test failed
+  - name: peripheral_test_done
+    width: 1
+    direction: output
+    description: Peripheral DFT test complete
+  - name: peripheral_test_pass
+    width: 1
+    direction: output
+    description: Peripheral DFT test passed
+  - name: peripheral_test_fail
+    width: 1
+    direction: output
+    description: Peripheral DFT test failed
+  - name: peripheral_tested
+    width: 256
+    direction: output
+    description: Bitmap of tested peripherals
+  - name: peripheral_fail_bitmap
+    width: 256
+    direction: output
+    description: Bitmap of failed peripherals
+  - name: ram_test_done
+    width: 1
+    direction: output
+    description: RAM BIST complete
+  - name: ram_test_pass
+    width: 1
+    direction: output
+    description: RAM BIST passed
+  - name: ram_test_fail
+    width: 1
+    direction: output
+    description: RAM BIST failed
+  - name: ram_p1_done
+    width: 1
+    direction: output
+    description: RAM March-X pass 1 complete
+  - name: ram_p1_pass
+    width: 1
+    direction: output
+    description: RAM March-X pass 1 passed
+  - name: ram_p1_fail
+    width: 1
+    direction: output
+    description: RAM March-X pass 1 failed
+  - name: ram_p2_done
+    width: 1
+    direction: output
+    description: RAM March-X pass 2 complete
+  - name: ram_p2_pass
+    width: 1
+    direction: output
+    description: RAM March-X pass 2 passed
+  - name: ram_p2_fail
+    width: 1
+    direction: output
+    description: RAM March-X pass 2 failed
+  - name: ram_p3_done
+    width: 1
+    direction: output
+    description: RAM March-X pass 3 complete
+  - name: ram_p3_pass
+    width: 1
+    direction: output
+    description: RAM March-X pass 3 passed
+  - name: ram_p3_fail
+    width: 1
+    direction: output
+    description: RAM March-X pass 3 failed
+  - name: ram_p4_done
+    width: 1
+    direction: output
+    description: RAM March-X pass 4 complete
+  - name: ram_p4_pass
+    width: 1
+    direction: output
+    description: RAM March-X pass 4 passed
+  - name: ram_p4_fail
+    width: 1
+    direction: output
+    description: RAM March-X pass 4 failed
+  - name: first_error_valid
+    width: 1
+    direction: output
+    description: First DFT error information is valid
+  - name: first_fail_addr
+    width: 32
+    direction: output
+    description: Address of first DFT failure
+  - name: first_fail_expected
+    width: 32
+    direction: output
+    description: Expected value at first DFT failure
+  - name: first_fail_actual
+    width: 32
+    direction: output
+    description: Actual value at first DFT failure
+  - name: current_test
+    width: 3
+    direction: output
+    description: Current DFT test state
+  - name: current_peripheral
+    width: 8
+    direction: output
+    description: Current peripheral number
+  - name: current_ram_word
+    width: 32
+    direction: output
+    description: Current RAM word index
+    
+# Feel free to add flags as you see fit.
+# flags:

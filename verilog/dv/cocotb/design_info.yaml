@@ -1,0 +1,9 @@
+CARAVEL_ROOT: /home/ajwey/Purdue/STARS_tapeout/nebula6/nebula-vi/caravel
+MCW_ROOT: /home/ajwey/Purdue/STARS_tapeout/nebula6/nebula-vi/mgmt_core_wrapper
+PDK: sky130A
+PDK_ROOT: /home/ajwey/Purdue/STARS_tapeout/nebula6/nebula-vi/dependencies/pdks
+USER_PROJECT_ROOT: /home/ajwey/Purdue/STARS_tapeout/nebula6/nebula-vi
+caravan: false
+clk: 25
+emailto:
+- null

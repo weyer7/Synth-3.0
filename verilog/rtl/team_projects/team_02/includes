@@ -1,0 +1,6 @@
+# Team 02
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/team_02_WB.v
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/team_02_Wrapper.sv
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/team_02.sv
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_vol_lut.sv
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_per_lut.sv

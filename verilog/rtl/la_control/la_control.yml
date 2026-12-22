@@ -1,0 +1,67 @@
+---
+info:
+  name: la_control
+  description: LA Control to select which design has control
+  repo: STARS-Design-Track-2024/Project_Template.git
+  owner: Purdue University
+  license: APACHE 2.0
+  author: Aidan Jacobsen, Alex Weyer
+  email: jacobse7@purdue.edu, weyer7@purdue.edu
+  version: v1.0.0
+  date: 17-08-2026
+  category: digital
+  tags:
+    - counter
+    - sample project
+  bus:
+    - wb
+  type: soft
+  status: verified
+  qualification: N/A
+  cell_count: N/A
+  width: 0.0
+  height: 0.0
+  technology: N/A
+  clock_freq_mhz: 40
+  digital_supply_voltage: n/a
+  analog_supply_voltage: n/a
+
+parameters:
+  - name: NUM_TEAMS
+    default: 0
+    description: Number of teams in NEBULA (excluding team_00)
+
+ports:
+  - name: la_sel
+    width: 8
+    direction: input
+    description: la_sel
+
+external_interface:
+  - name: designs_la_data_out_flat
+    port: designs_la_data_out_flat
+    width: (NUM_TEAMS + 1) * 32
+    direction: input
+    description: Inputs to write to la_i from designs
+  - name: muxxed_la_dat
+    port: muxxed_la_dat
+    width: 32
+    direction: output
+    description: Output to Management SoCs LA
+
+clock:
+  name: clk
+
+reset:
+  name: nrst
+  level: 0
+
+registers:
+  - name: LA_SEL_VAL
+    size: 8
+    mode: w
+    fifo: false
+    offset: 0
+    bit_access: false
+    write_port: la_sel
+    description: Register for la_sel

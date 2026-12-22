@@ -1,0 +1,1 @@
+This directory contains all Librelane configuration files for all designs in NEBULA. Each team must modify their config.json to create a hardened macro. The top-level configuration for NEBULA is all located in the user_project_wrapper directory. See the [README.md there](user_project_wrapper/README.md) for more details.

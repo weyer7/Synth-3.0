@@ -1,0 +1,511 @@
+
+===========================================================================
+report_checks -unconstrained
+===========================================================================
+======================= min_ff_n40C_1v95 Corner ===================================
+
+Startpoint: wb_rst_i (input port clocked by wb_clk_i)
+Endpoint: _203_ (recovery check against rising-edge clock wb_clk_i)
+Path Group: asynchronous
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock wb_clk_i (rise edge)
+                                  0.000000    0.000000   clock network delay (propagated)
+                                  5.000000    5.000000 v input external delay
+     2    0.004759    0.007822    0.004191    5.004191 v wb_rst_i (in)
+                                                         wb_rst_i (net)
+                      0.007822    0.000000    5.004191 v input1/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     5    0.041155    0.209782    0.305825    5.310016 v input1/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net1 (net)
+                      0.209964    0.004416    5.314432 v fanout102/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+    11    0.048964    0.246502    0.403676    5.718108 v fanout102/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net102 (net)
+                      0.246502    0.000790    5.718898 v fanout101/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     5    0.031446    0.161917    0.349472    6.068370 v fanout101/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net101 (net)
+                      0.161917    0.000285    6.068655 v fanout99/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     2    0.007378    0.047788    0.232501    6.301156 v fanout99/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net99 (net)
+                      0.047788    0.000049    6.301205 v max_cap100/A (sky130_fd_sc_hd__buf_4)
+     9    0.055993    0.060604    0.140309    6.441514 v max_cap100/X (sky130_fd_sc_hd__buf_4)
+                                                         net100 (net)
+                      0.060641    0.001436    6.442950 v _169_/A (sky130_fd_sc_hd__inv_2)
+     1    0.004413    0.026531    0.044730    6.487681 ^ _169_/Y (sky130_fd_sc_hd__inv_2)
+                                                         _008_ (net)
+                      0.026531    0.000044    6.487725 ^ _203_/RESET_B (sky130_fd_sc_hd__dfrtp_2)
+                                              6.487725   data arrival time
+
+                                 25.000000   25.000000   clock wb_clk_i (rise edge)
+                                  0.000000   25.000000   clock source latency
+     2    0.029584    0.103476    0.067892   25.067892 ^ wb_clk_i (in)
+                                                         wb_clk_i (net)
+                      0.103484    0.000000   25.067892 ^ clkbuf_0_wb_clk_i/A (sky130_fd_sc_hd__clkbuf_16)
+     9    0.060807    0.060580    0.121224   25.189116 ^ clkbuf_0_wb_clk_i/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_0_wb_clk_i (net)
+                      0.060741    0.001984   25.191099 ^ clkbuf_2_1__f_wb_clk_i/A (sky130_fd_sc_hd__clkbuf_16)
+    19    0.056691    0.057153    0.107562   25.298662 ^ clkbuf_2_1__f_wb_clk_i/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_2_1__leaf_wb_clk_i (net)
+                      0.057537    0.003444   25.302107 ^ _203_/CLK (sky130_fd_sc_hd__dfrtp_2)
+                                 -0.250000   25.052107   clock uncertainty
+                                  0.000000   25.052107   clock reconvergence pessimism
+                                  0.138881   25.190989   library recovery time
+                                             25.190989   data required time
+---------------------------------------------------------------------------------------------
+                                             25.190989   data required time
+                                             -6.487725   data arrival time
+---------------------------------------------------------------------------------------------
+                                             18.703264   slack (MET)
+
+
+Startpoint: wbs_adr_i[5] (input port clocked by wb_clk_i)
+Endpoint: wbs_dat_o[9] (output port clocked by wb_clk_i)
+Path Group: wb_clk_i
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock wb_clk_i (rise edge)
+                                  0.000000    0.000000   clock network delay (propagated)
+                                  5.000000    5.000000 v input external delay
+     2    0.005390    0.008842    0.004907    5.004907 v wbs_adr_i[5] (in)
+                                                         wbs_adr_i[5] (net)
+                      0.008842    0.000000    5.004907 v input13/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     1    0.004861    0.036351    0.165546    5.170453 v input13/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net13 (net)
+                      0.036351    0.000126    5.170578 v _084_/A (sky130_fd_sc_hd__or4_2)
+     2    0.010994    0.085195    0.423080    5.593658 v _084_/X (sky130_fd_sc_hd__or4_2)
+                                                         _069_ (net)
+                      0.085195    0.000207    5.593864 v _086_/A (sky130_fd_sc_hd__nor2_2)
+     4    0.018101    0.153883    0.171791    5.765656 ^ _086_/Y (sky130_fd_sc_hd__nor2_2)
+                                                         _071_ (net)
+                      0.153883    0.000290    5.765946 ^ _095_/B (sky130_fd_sc_hd__nand3_2)
+     5    0.030887    0.127142    0.136673    5.902619 v _095_/Y (sky130_fd_sc_hd__nand3_2)
+                                                         _079_ (net)
+                      0.127144    0.000445    5.903064 v fanout93/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+    13    0.053603    0.270109    0.399540    6.302604 v fanout93/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net93 (net)
+                      0.270109    0.000469    6.303074 v max_cap94/A (sky130_fd_sc_hd__buf_6)
+    11    0.059331    0.052399    0.203151    6.506225 v max_cap94/X (sky130_fd_sc_hd__buf_6)
+                                                         net94 (net)
+                      0.053904    0.007317    6.513542 v fanout92/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     5    0.026915    0.138956    0.271787    6.785328 v fanout92/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net92 (net)
+                      0.138956    0.000162    6.785490 v fanout91/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+    10    0.038582    0.196611    0.347530    7.133020 v fanout91/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net91 (net)
+                      0.196618    0.001365    7.134385 v _140_/A2 (sky130_fd_sc_hd__o21a_2)
+     1    0.006787    0.033193    0.200494    7.334879 v _140_/X (sky130_fd_sc_hd__o21a_2)
+                                                         net85 (net)
+                      0.033193    0.000192    7.335071 v output85/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     1    0.034807    0.177599    0.293527    7.628598 v output85/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         wbs_dat_o[9] (net)
+                      0.177599    0.000375    7.628973 v wbs_dat_o[9] (out)
+                                              7.628973   data arrival time
+
+                                 25.000000   25.000000   clock wb_clk_i (rise edge)
+                                  0.000000   25.000000   clock network delay (propagated)
+                                 -0.250000   24.750000   clock uncertainty
+                                  0.000000   24.750000   clock reconvergence pessimism
+                                 -5.000000   19.750000   output external delay
+                                             19.750000   data required time
+---------------------------------------------------------------------------------------------
+                                             19.750000   data required time
+                                             -7.628973   data arrival time
+---------------------------------------------------------------------------------------------
+                                             12.121027   slack (MET)
+
+
+
+
+===========================================================================
+report_checks --slack_max -0.01
+============================================================================
+======================= min_ff_n40C_1v95 Corner ===================================
+
+No paths found.
+
+
+===========================================================================
+ report_check_types -max_slew -max_cap -max_fanout -violators
+============================================================================
+======================= min_ff_n40C_1v95 Corner ===================================
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+fanout86/X                               10     21    -11 (VIOLATED)
+fanout89/X                               10     21    -11 (VIOLATED)
+clkbuf_2_0__f_wb_clk_i/X                 10     19     -9 (VIOLATED)
+clkbuf_2_1__f_wb_clk_i/X                 10     19     -9 (VIOLATED)
+clkbuf_2_2__f_wb_clk_i/X                 10     19     -9 (VIOLATED)
+clkbuf_2_3__f_wb_clk_i/X                 10     19     -9 (VIOLATED)
+max_cap104/X                             10     19     -9 (VIOLATED)
+fanout105/X                              10     15     -5 (VIOLATED)
+fanout93/X                               10     13     -3 (VIOLATED)
+fanout97/X                               10     13     -3 (VIOLATED)
+fanout102/X                              10     11        (VIOLATED)
+fanout88/X                               10     11        (VIOLATED)
+fanout90/X                               10     11        (VIOLATED)
+max_cap94/X                              10     11        (VIOLATED)
+max_cap98/X                              10     11        (VIOLATED)
+
+
+
+===========================================================================
+report_parasitic_annotation -report_unannotated
+============================================================================
+Found 340 unannotated drivers.
+ ACK_I
+ DAT_I[0]
+ DAT_I[10]
+ DAT_I[11]
+ DAT_I[12]
+ DAT_I[13]
+ DAT_I[14]
+ DAT_I[15]
+ DAT_I[16]
+ DAT_I[17]
+ DAT_I[18]
+ DAT_I[19]
+ DAT_I[1]
+ DAT_I[20]
+ DAT_I[21]
+ DAT_I[22]
+ DAT_I[23]
+ DAT_I[24]
+ DAT_I[25]
+ DAT_I[26]
+ DAT_I[27]
+ DAT_I[28]
+ DAT_I[29]
+ DAT_I[2]
+ DAT_I[30]
+ DAT_I[31]
+ DAT_I[3]
+ DAT_I[4]
+ DAT_I[5]
+ DAT_I[6]
+ DAT_I[7]
+ DAT_I[8]
+ DAT_I[9]
+ gpio_in[0]
+ gpio_in[10]
+ gpio_in[11]
+ gpio_in[12]
+ gpio_in[13]
+ gpio_in[14]
+ gpio_in[15]
+ gpio_in[16]
+ gpio_in[17]
+ gpio_in[18]
+ gpio_in[19]
+ gpio_in[1]
+ gpio_in[20]
+ gpio_in[21]
+ gpio_in[22]
+ gpio_in[23]
+ gpio_in[24]
+ gpio_in[25]
+ gpio_in[26]
+ gpio_in[27]
+ gpio_in[28]
+ gpio_in[29]
+ gpio_in[2]
+ gpio_in[30]
+ gpio_in[31]
+ gpio_in[32]
+ gpio_in[33]
+ gpio_in[34]
+ gpio_in[35]
+ gpio_in[36]
+ gpio_in[37]
+ gpio_in[3]
+ gpio_in[4]
+ gpio_in[5]
+ gpio_in[6]
+ gpio_in[7]
+ gpio_in[8]
+ gpio_in[9]
+ la_data_in[0]
+ la_data_in[10]
+ la_data_in[11]
+ la_data_in[12]
+ la_data_in[13]
+ la_data_in[14]
+ la_data_in[15]
+ la_data_in[16]
+ la_data_in[17]
+ la_data_in[18]
+ la_data_in[19]
+ la_data_in[1]
+ la_data_in[20]
+ la_data_in[21]
+ la_data_in[22]
+ la_data_in[23]
+ la_data_in[24]
+ la_data_in[25]
+ la_data_in[26]
+ la_data_in[27]
+ la_data_in[28]
+ la_data_in[29]
+ la_data_in[2]
+ la_data_in[30]
+ la_data_in[31]
+ la_data_in[3]
+ la_data_in[4]
+ la_data_in[5]
+ la_data_in[6]
+ la_data_in[7]
+ la_data_in[8]
+ la_data_in[9]
+ la_oenb[0]
+ la_oenb[10]
+ la_oenb[11]
+ la_oenb[12]
+ la_oenb[13]
+ la_oenb[14]
+ la_oenb[15]
+ la_oenb[16]
+ la_oenb[17]
+ la_oenb[18]
+ la_oenb[19]
+ la_oenb[1]
+ la_oenb[20]
+ la_oenb[21]
+ la_oenb[22]
+ la_oenb[23]
+ la_oenb[24]
+ la_oenb[25]
+ la_oenb[26]
+ la_oenb[27]
+ la_oenb[28]
+ la_oenb[29]
+ la_oenb[2]
+ la_oenb[30]
+ la_oenb[31]
+ la_oenb[3]
+ la_oenb[4]
+ la_oenb[5]
+ la_oenb[6]
+ la_oenb[7]
+ la_oenb[8]
+ la_oenb[9]
+ nrst
+ wbs_adr_i[16]
+ wbs_adr_i[17]
+ wbs_adr_i[18]
+ wbs_adr_i[19]
+ wbs_adr_i[20]
+ wbs_adr_i[21]
+ wbs_adr_i[22]
+ wbs_adr_i[23]
+ wbs_adr_i[24]
+ wbs_adr_i[25]
+ wbs_adr_i[26]
+ wbs_adr_i[27]
+ wbs_adr_i[28]
+ wbs_adr_i[29]
+ wbs_adr_i[30]
+ wbs_adr_i[31]
+ wbs_sel_i[0]
+ wbs_sel_i[1]
+ wbs_sel_i[2]
+ wbs_sel_i[3]
+ clkload0/X
+ clkload1/X
+ team_02_Wrapper/HI
+ team_02_Wrapper_106/HI
+ team_02_Wrapper_107/HI
+ team_02_Wrapper_108/HI
+ team_02_Wrapper_109/HI
+ team_02_Wrapper_110/HI
+ team_02_Wrapper_111/HI
+ team_02_Wrapper_112/HI
+ team_02_Wrapper_113/HI
+ team_02_Wrapper_114/HI
+ team_02_Wrapper_115/HI
+ team_02_Wrapper_116/HI
+ team_02_Wrapper_117/HI
+ team_02_Wrapper_118/HI
+ team_02_Wrapper_119/HI
+ team_02_Wrapper_120/HI
+ team_02_Wrapper_121/HI
+ team_02_Wrapper_122/HI
+ team_02_Wrapper_123/HI
+ team_02_Wrapper_124/HI
+ team_02_Wrapper_125/HI
+ team_02_Wrapper_126/HI
+ team_02_Wrapper_127/HI
+ team_02_Wrapper_128/HI
+ team_02_Wrapper_129/HI
+ team_02_Wrapper_130/HI
+ team_02_Wrapper_131/HI
+ team_02_Wrapper_132/HI
+ team_02_Wrapper_133/HI
+ team_02_Wrapper_134/HI
+ team_02_Wrapper_135/HI
+ team_02_Wrapper_136/HI
+ team_02_Wrapper_137/HI
+ team_02_Wrapper_138/HI
+ team_02_Wrapper_139/HI
+ team_02_Wrapper_140/HI
+ team_02_Wrapper_141/HI
+ team_02_Wrapper_142/HI
+ team_02_Wrapper_143/HI
+ team_02_Wrapper_144/HI
+ team_02_Wrapper_145/HI
+ team_02_Wrapper_146/HI
+ team_02_Wrapper_147/HI
+ team_02_Wrapper_148/HI
+ team_02_Wrapper_149/HI
+ team_02_Wrapper_150/HI
+ team_02_Wrapper_151/HI
+ team_02_Wrapper_152/HI
+ team_02_Wrapper_153/HI
+ team_02_Wrapper_154/HI
+ team_02_Wrapper_155/HI
+ team_02_Wrapper_156/HI
+ team_02_Wrapper_157/HI
+ team_02_Wrapper_158/HI
+ team_02_Wrapper_159/HI
+ team_02_Wrapper_160/HI
+ team_02_Wrapper_161/HI
+ team_02_Wrapper_162/HI
+ team_02_Wrapper_163/HI
+ team_02_Wrapper_164/HI
+ team_02_Wrapper_165/HI
+ team_02_Wrapper_166/HI
+ team_02_Wrapper_167/HI
+ team_02_Wrapper_168/HI
+ team_02_Wrapper_169/HI
+ team_02_Wrapper_170/HI
+ team_02_Wrapper_171/HI
+ team_02_Wrapper_172/HI
+ team_02_Wrapper_173/HI
+ team_02_Wrapper_174/HI
+ team_02_Wrapper_175/HI
+ team_02_Wrapper_176/HI
+ team_02_Wrapper_177/HI
+ team_02_Wrapper_178/HI
+ team_02_Wrapper_179/HI
+ team_02_Wrapper_180/HI
+ team_02_Wrapper_181/HI
+ team_02_Wrapper_182/HI
+ team_02_Wrapper_183/HI
+ team_02_Wrapper_184/HI
+ team_02_Wrapper_185/HI
+ team_02_Wrapper_186/HI
+ team_02_Wrapper_187/HI
+ team_02_Wrapper_188/HI
+ team_02_Wrapper_189/HI
+ team_02_Wrapper_190/HI
+ team_02_Wrapper_191/HI
+ team_02_Wrapper_192/HI
+ team_02_Wrapper_193/HI
+ team_02_Wrapper_194/HI
+ team_02_Wrapper_195/HI
+ team_02_Wrapper_196/HI
+ team_02_Wrapper_197/HI
+ team_02_Wrapper_198/HI
+ team_02_Wrapper_199/HI
+ team_02_Wrapper_200/HI
+ team_02_Wrapper_201/HI
+ team_02_Wrapper_202/HI
+ team_02_Wrapper_203/HI
+ team_02_Wrapper_204/HI
+ team_02_Wrapper_205/HI
+ team_02_Wrapper_206/HI
+ team_02_Wrapper_207/HI
+ team_02_Wrapper_208/HI
+ team_02_Wrapper_209/HI
+ team_02_Wrapper_210/HI
+ team_02_Wrapper_211/HI
+ team_02_Wrapper_212/HI
+ team_02_Wrapper_213/HI
+ team_02_Wrapper_214/HI
+ team_02_Wrapper_215/HI
+ team_02_Wrapper_216/HI
+ team_02_Wrapper_217/HI
+ team_02_Wrapper_218/HI
+ team_02_Wrapper_219/HI
+ team_02_Wrapper_220/HI
+ team_02_Wrapper_221/HI
+ team_02_Wrapper_222/HI
+ team_02_Wrapper_223/HI
+ team_02_Wrapper_224/HI
+ team_02_Wrapper_225/HI
+ team_02_Wrapper_226/HI
+ team_02_Wrapper_227/HI
+ team_02_Wrapper_228/HI
+ team_02_Wrapper_229/HI
+ team_02_Wrapper_230/HI
+ team_02_Wrapper_231/HI
+ team_02_Wrapper_232/HI
+ team_02_Wrapper_233/HI
+ team_02_Wrapper_234/HI
+ team_02_Wrapper_235/HI
+ team_02_Wrapper_236/HI
+ team_02_Wrapper_237/HI
+ team_02_Wrapper_238/HI
+ team_02_Wrapper_239/HI
+ team_02_Wrapper_240/HI
+ team_02_Wrapper_241/HI
+ team_02_Wrapper_242/HI
+ team_02_Wrapper_243/HI
+ team_02_Wrapper_244/HI
+ team_02_Wrapper_245/HI
+ team_02_Wrapper_246/HI
+ team_02_Wrapper_247/HI
+ team_02_Wrapper_248/HI
+ team_02_Wrapper_249/HI
+ team_02_Wrapper_250/HI
+ team_02_Wrapper_251/HI
+ team_02_Wrapper_252/HI
+ team_02_Wrapper_253/HI
+ team_02_Wrapper_254/HI
+ team_02_Wrapper_255/HI
+ team_02_Wrapper_256/HI
+ team_02_Wrapper_257/HI
+ team_02_Wrapper_258/HI
+ team_02_Wrapper_259/HI
+ team_02_Wrapper_260/HI
+ team_02_Wrapper_261/HI
+ team_02_Wrapper_262/HI
+ team_02_Wrapper_263/HI
+ team_02_Wrapper_264/HI
+ team_02_Wrapper_265/HI
+ team_02_Wrapper_266/HI
+ team_02_Wrapper_267/HI
+ team_02_Wrapper_268/HI
+ team_02_Wrapper_269/HI
+ team_02_Wrapper_270/HI
+ team_02_Wrapper_271/LO
+ team_02_Wrapper_272/LO
+ team_02_Wrapper_273/LO
+ team_02_Wrapper_274/LO
+ team_02_Wrapper_275/LO
+ team_02_Wrapper_276/LO
+ team_02_Wrapper_277/LO
+ team_02_Wrapper_278/LO
+ team_02_Wrapper_279/LO
+ team_02_Wrapper_280/LO
+ team_02_Wrapper_281/LO
+ team_02_Wrapper_282/LO
+ team_02_Wrapper_283/LO
+ team_02_Wrapper_284/LO
+ team_02_Wrapper_285/LO
+ team_02_Wrapper_286/LO
+Found 0 partially unannotated drivers.
+
+===========================================================================
+max slew violation count 0
+max fanout violation count 15
+max cap violation count 0
+============================================================================
+
+===========================================================================
+check_setup -verbose -unconstrained_endpoints -multiple_clock -no_clock -no_input_delay -loops -generated_clocks
+===========================================================================

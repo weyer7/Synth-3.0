@@ -1,0 +1,795 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+50 (git sha1 583f380c6, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog -sv -noblackbox /home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/*; synth -top t00_flex_counter; 	dfflibmap -liberty /home/ajwey/Purdue/STARS/nebula-vi/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_100C_1v80.lib; abc -liberty /home/ajwey/Purdue/STARS/nebula-vi/dependencies/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_100C_1v80.lib; clean; write_verilog -noattr -noexpr -nohex -nodec -defparam /home/ajwey/Purdue/STARS/nebula-vi/verilog/gl/team_00//t00_flex_counter.v;' --
+
+1. Executing Verilog-2005 frontend: /home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_decoder_for_GPIO.sv
+Parsing SystemVerilog input from `/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_decoder_for_GPIO.sv' to AST representation.
+Generating RTLIL representation for module `\t00_decoder_for_GPIO'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv
+Parsing SystemVerilog input from `/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv' to AST representation.
+Generating RTLIL representation for module `\t00_flex_counter'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_ssdec.sv
+Parsing SystemVerilog input from `/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_ssdec.sv' to AST representation.
+Generating RTLIL representation for module `\t00_ssdec'.
+Successfully finished Verilog frontend.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \t00_flex_counter
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \t00_flex_counter
+Removing unused module `\t00_ssdec'.
+Removing unused module `\t00_decoder_for_GPIO'.
+Removed 2 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 6 switch rules as full_case in process $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:33$proc$18 in module t00_flex_counter.
+Marked 1 switch rules as full_case in process $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:22$proc$16 in module t00_flex_counter.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 2 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \nrst in `\t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:22$proc$16'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~6 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:33$proc$18'.
+     1/6: $1\next_flag[0:0]
+     2/6: $5\next_count[3:0]
+     3/6: $4\next_count[3:0]
+     4/6: $3\next_count[3:0]
+     5/6: $2\next_count[3:0]
+     6/6: $1\next_count[3:0]
+Creating decoders for process `\t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:22$proc$16'.
+     1/2: $0\rollover_flag[0:0]
+     2/2: $0\count_out[3:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\t00_flex_counter.\next_count' from process `\t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:33$proc$18'.
+No latch inferred for signal `\t00_flex_counter.\next_flag' from process `\t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:33$proc$18'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\t00_flex_counter.\count_out' using process `\t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:22$proc$16'.
+  created $adff cell `$procdff$79' with positive edge clock and positive level reset.
+Creating register for signal `\t00_flex_counter.\rollover_flag' using process `\t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:22$proc$16'.
+  created $adff cell `$procdff$84' with positive edge clock and positive level reset.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 6 empty switches in `\t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:33$proc$18'.
+Removing empty process `t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:33$proc$18'.
+Removing empty process `t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:22$proc$16'.
+Cleaned up 6 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+<suppressed ~6 debug messages>
+
+4.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+
+4.4. Executing CHECK pass (checking for obvious problems).
+Checking module t00_flex_counter...
+Found and reported 0 problems.
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+Removed 3 unused cells and 33 unused wires.
+<suppressed ~4 debug messages>
+
+4.6. Executing OPT pass (performing simple optimizations).
+
+4.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+
+4.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 25 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Removed a total of 0 cells.
+
+4.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t00_flex_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$70.
+    dead port 1/2 on $mux $procmux$64.
+    dead port 2/2 on $mux $procmux$61.
+    dead port 1/2 on $mux $procmux$55.
+    dead port 2/2 on $mux $procmux$52.
+    dead port 1/2 on $mux $procmux$50.
+    dead port 1/2 on $mux $procmux$43.
+    dead port 2/2 on $mux $procmux$40.
+    dead port 1/2 on $mux $procmux$38.
+    dead port 1/2 on $mux $procmux$35.
+Removed 10 multiplexer ports.
+<suppressed ~18 debug messages>
+
+4.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t00_flex_counter.
+Performed a total of 0 changes.
+
+4.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 15 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Removed a total of 0 cells.
+
+4.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+4.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+
+4.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t00_flex_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t00_flex_counter.
+Performed a total of 0 changes.
+
+4.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 15 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Removed a total of 0 cells.
+
+4.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+
+4.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+
+4.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.7. Executing FSM pass (extract and optimize FSM).
+
+4.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+4.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+
+4.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 15 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Removed a total of 0 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t00_flex_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t00_flex_counter.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 15 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+
+4.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+
+4.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:42$add$21 ($add).
+Removed top 28 bits (of 32) from port Y of cell t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:42$add$21 ($add).
+Removed top 28 bits (of 32) from wire t00_flex_counter.$/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:42$add$21_Y.
+
+4.10. Executing PEEPOPT pass (run peephole optimizers).
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+4.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module t00_flex_counter:
+  creating $macc model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:42$add$21 ($add).
+  creating $alu model for $macc $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:42$add$21.
+  creating $alu model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:41$lt$20 ($lt): new $alu
+  creating $alu model for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:43$eq$22 ($eq): merged with $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:41$lt$20.
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:41$lt$20, $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:43$eq$22: $auto$alumacc.cc:578:replace_alu$87
+  creating $alu cell for $/home/ajwey/Purdue/STARS/nebula-vi/verilog/rtl/team_projects/team_00/src/t00_flex_counter.sv:42$add$21: $auto$alumacc.cc:578:replace_alu$94
+  created 2 $alu and 0 $macc cells.
+
+4.13. Executing SHARE pass (SAT-based resource sharing).
+
+4.14. Executing OPT pass (performing simple optimizations).
+
+4.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+<suppressed ~1 debug messages>
+
+4.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 16 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Removed a total of 0 cells.
+
+4.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t00_flex_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t00_flex_counter.
+Performed a total of 0 changes.
+
+4.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 16 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Removed a total of 0 cells.
+
+4.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+Removed 1 unused cells and 3 unused wires.
+<suppressed ~2 debug messages>
+
+4.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+
+4.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t00_flex_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t00_flex_counter.
+Performed a total of 0 changes.
+
+4.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 15 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Removed a total of 0 cells.
+
+4.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+
+4.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+
+4.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.15. Executing MEMORY pass.
+
+4.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+
+4.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+
+4.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+
+4.17. Executing OPT pass (performing simple optimizations).
+
+4.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+<suppressed ~1 debug messages>
+
+4.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 14 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Removed a total of 0 cells.
+
+4.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+4.17.5. Finished fast OPT passes.
+
+4.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.19. Executing OPT pass (performing simple optimizations).
+
+4.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+
+4.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 14 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Removed a total of 0 cells.
+
+4.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t00_flex_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+4.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t00_flex_counter.
+Performed a total of 0 changes.
+
+4.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 14 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Removed a total of 0 cells.
+
+4.19.6. Executing OPT_SHARE pass.
+
+4.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+
+4.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+
+4.19.10. Finished fast OPT passes. (There is nothing left to do.)
+
+4.20. Executing TECHMAP pass (map to technology primitives).
+
+4.20.1. Executing Verilog-2005 frontend: /home/ajwey/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/home/ajwey/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.20.2. Continuing TECHMAP pass.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+No more expansions possible.
+<suppressed ~270 debug messages>
+
+4.21. Executing OPT pass (performing simple optimizations).
+
+4.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+<suppressed ~56 debug messages>
+
+4.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 82 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Computing hashes of 78 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Computing hashes of 77 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+4.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+Removed 12 unused cells and 95 unused wires.
+<suppressed ~13 debug messages>
+
+4.21.5. Finished fast OPT passes.
+
+4.22. Executing ABC pass (technology mapping using ABC).
+
+4.22.1. Summary of detected clock domains:
+  65 cells in clk=\clk, en={ }, arst=!\nrst, srst={ }
+
+4.22.2. Extracting gate netlist of module `\t00_flex_counter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, asynchronously reset by !\nrst
+
+4.22.2.1. Executed ABC.
+Extracted 60 gates and 72 wires to a netlist network with 10 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+4.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       18
+ABC RESULTS:            ANDNOT cells:        4
+ABC RESULTS:              NAND cells:       11
+ABC RESULTS:               NOR cells:        7
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:       10
+ABC RESULTS:              XNOR cells:        5
+ABC RESULTS:               XOR cells:        2
+ABC RESULTS:        internal signals:       57
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+Removing global temp directory.
+
+4.23. Executing OPT pass (performing simple optimizations).
+
+4.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t00_flex_counter.
+
+4.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t00_flex_counter'.
+Computing hashes of 63 cells of `\t00_flex_counter'.
+Finding duplicate cells in `\t00_flex_counter'.
+Removed a total of 0 cells.
+
+4.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t00_flex_counter..
+Removed 0 unused cells and 38 unused wires.
+<suppressed ~1 debug messages>
+
+4.23.5. Finished fast OPT passes.
+
+4.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `t00_flex_counter'. Setting top module to t00_flex_counter.
+
+4.24.1. Analyzing design hierarchy..
+Top module:  \t00_flex_counter
+
+4.24.2. Analyzing design hierarchy..
+Top module:  \t00_flex_counter
+Removed 0 unused modules.
+
+4.25. Printing statistics.
+
+=== t00_flex_counter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       62 wires
+       71 wire bits
+        9 public wires
+       18 public wire bits
+        7 ports
+       13 port bits
+       63 cells
+        4   $_ANDNOT_
+       18   $_AND_
+        5   $_DFF_PN0_
+       11   $_NAND_
+        7   $_NOR_
+       10   $_ORNOT_
+        1   $_OR_
+        5   $_XNOR_
+        2   $_XOR_
+
+4.26. Executing CHECK pass (checking for obvious problems).
+Checking module t00_flex_counter...
+Found and reported 0 problems.
+
+5. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_1 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__edfxtp_1 (noninv, pins=4, area=30.03) is a direct match for cell type $_DFFE_PP_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  cell sky130_fd_sc_hd__dlxtn_1 (noninv, pins=3, area=15.01) is a direct match for cell type $_DLATCH_N_.
+  cell sky130_fd_sc_hd__lpflow_inputisolatch_1 (noninv, pins=3, area=13.76) is a direct match for cell type $_DLATCH_P_.
+  cell sky130_fd_sc_hd__dlrtn_1 (noninv, pins=4, area=17.52) is a direct match for cell type $_DLATCH_NN0_.
+  cell sky130_fd_sc_hd__dlrtp_1 (noninv, pins=4, area=16.27) is a direct match for cell type $_DLATCH_PN0_.
+  final dff/dlatch cell mappings:
+    unmapped dff/dlatch cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_1 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    \sky130_fd_sc_hd__edfxtp_1 _DFFE_PP_ (.CLK( C), .D( D), .DE( E), .Q( Q));
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    \sky130_fd_sc_hd__dlxtn_1 _DLATCH_N_ (.D( D), .GATE_N( E), .Q( Q));
+    \sky130_fd_sc_hd__lpflow_inputisolatch_1 _DLATCH_P_ (.D( D), .Q( Q), .SLEEP_B( E));
+    \sky130_fd_sc_hd__dlrtn_1 _DLATCH_NN0_ (.D( D), .GATE_N( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    \sky130_fd_sc_hd__dlrtp_1 _DLATCH_PN0_ (.D( D), .GATE( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+5.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF/DLATCH cells in module `\t00_flex_counter':
+  mapped 5 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_1 cells.
+
+6. Executing ABC pass (technology mapping using ABC).
+
+6.1. Summary of detected clock domains:
+  63 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+6.2. Extracting gate netlist of module `\t00_flex_counter' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+6.2.1. Executed ABC.
+Extracted 58 gates and 68 wires to a netlist network with 10 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Nov 18 2026 07:55:34)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache-1000/yosys_merged_d36b7b5d.scl 
+ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+6.2.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o41ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or3b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__or4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:        6
+ABC RESULTS:        internal signals:       53
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+Removing global temp directory.
+Removed 0 unused cells and 68 unused wires.
+
+7. Executing Verilog backend.
+Dumping module `\t00_flex_counter'.
+
+End of script. Logfile hash: aacbbf1833, time: 0.43s, user: 0.07s, system: 0.04s, MEM: 22.69 MB peak
+Yosys 0.71+50 (git sha1 583f380c6, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent:
+   79%     2 calls    0.289 sec abc
+   11%     1 calls    0.042 sec dfflibmap
+    3%     5 calls    0.012 sec read_verilog
+    1%     1 calls    0.005 sec techmap
+    0%    16 calls    0.004 sec opt_clean
+    0%    14 calls    0.003 sec opt_merge
+    0%    17 calls    0.003 sec opt_expr
+    0%     1 calls    0.001 sec synth
+    0%     8 calls    0.001 sec opt
+    0%     2 calls    0.001 sec write_verilog
+    0%    10 calls    0.001 sec opt_dff
+    0%     2 calls    0.000 sec proc_dlatch
+    0%     2 calls    0.000 sec check
+    0%     6 calls    0.000 sec opt_muxtree
+    0%     2 calls    0.000 sec proc_dff
+    0%     1 calls    0.000 sec fsm_extract
+    0%     1 calls    0.000 sec clean
+    0%     2 calls    0.000 sec hierarchy
+    0%    14 calls    0.000 sec twine_gc
+    0%     6 calls    0.000 sec opt_reduce
+    0%     2 calls    0.000 sec proc_mux
+    0%     1 calls    0.000 sec fsm_detect
+    0%     1 calls    0.000 sec clean_zerowidth
+    0%     1 calls    0.000 sec stat
+    0%     1 calls    0.000 sec share
+    0%     1 calls    0.000 sec wreduce
+    0%     1 calls    0.000 sec alumacc
+    0%     2 calls    0.000 sec proc_prune
+    0%     1 calls    0.000 sec dfflegalize
+    0%     2 calls    0.000 sec proc
+    0%     2 calls    0.000 sec proc_arst
+    0%     4 calls    0.000 sec proc_clean
+    0%     1 calls    0.000 sec memory_share
+    0%     1 calls    0.000 sec peepopt
+    0%     1 calls    0.000 sec fsm
+    0%     1 calls    0.000 sec memory_map
+    0%     1 calls    0.000 sec opt_mem
+    0%     1 calls    0.000 sec memory_dff
+    0%     2 calls    0.000 sec proc_memwr
+    0%     2 calls    0.000 sec proc_rom
+    0%     1 calls    0.000 sec opt_share
+    0%     2 calls    0.000 sec proc_init
+    0%     2 calls    0.000 sec fsm_opt
+    0%     1 calls    0.000 sec memory
+    0%     2 calls    0.000 sec proc_rmdead
+    0%     1 calls    0.000 sec opt_mem_widen
+    0%     1 calls    0.000 sec fsm_recode
+    0%     1 calls    0.000 sec opt_mem_priority
+    0%     1 calls    0.000 sec opt_mem_feedback
+    0%     1 calls    0.000 sec memory_collect
+    0%     1 calls    0.000 sec memory_bmux2rom
+    0%     1 calls    0.000 sec fsm_map
+    0%     1 calls    0.000 sec fsm_info

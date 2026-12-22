@@ -1,0 +1,1 @@
+This directory is where all teams must include all documentation for their designs. Fill out the README for your team as well as including all RTL diagrams, schematics, and all other relevent information regarding your project. Ask your PM for the most up- to-date requirements.
