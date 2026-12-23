@@ -161,7 +161,7 @@ module t02_front_end_tb ();
         voice_read_idx_i = 0;
 
         forever begin
-            @(negedge clk);
+            repeat (7) @(negedge clk); //read every 7 cycles
 
             if (nrst && scan_enable) begin
                 voice_read_en_i = 1'b1;
