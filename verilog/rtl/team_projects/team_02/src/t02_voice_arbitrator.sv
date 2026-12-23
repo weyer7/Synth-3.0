@@ -9,42 +9,39 @@ module t02_voice_arbitrator (
     // To MIDI decoder
     output logic midi_ack_o,
 
-    // To register file
-    output logic [6:0] reg_note_o,
-    output logic reg_write_o,
-    output logic reg_read_o,
-    output logic [6:0] reg_voice_o,
+    // From shared register file read port
+    input logic [6:0] reg_note_i,
+    input logic [6:0] reg_read_addr_i,
+    input logic reg_read_valid_i,
 
-    // From register file
-    input logic [6:0] reg_note_i
+    // To register file write port
+    output logic [6:0] reg_note_o,
+    output logic [6:0] reg_voice_o,
+    output logic reg_write_o
 );
 
     typedef enum logic [2:0] {
         IDLE,
-        READ_VOICE,
-        CHECK_VOICE,
-        WRITE_NOTE,
-        WRITE_BLANK,
+        WAIT_SCAN,
+        SCAN,
         ACK,
         WAIT_RELEASE
     } state_t;
 
     state_t state_d, state_q;
 
-    logic [6:0] reg_pointer_d, reg_pointer_q;
     logic [6:0] midi_note_q;
     logic midi_start_q;
     logic request_latch;
+    logic scan_entry;
 
     always_ff @(posedge clk, negedge nrst) begin
         if (!nrst) begin
-            reg_pointer_q <= '0;
-            state_q       <= IDLE;
-            midi_note_q   <= '0;
-            midi_start_q  <= 1'b0;
+            state_q      <= IDLE;
+            midi_note_q  <= '0;
+            midi_start_q <= 1'b0;
         end else begin
-            reg_pointer_q <= reg_pointer_d;
-            state_q       <= state_d;
+            state_q <= state_d;
 
             if (request_latch) begin
                 midi_note_q  <= midi_note_i;
@@ -54,54 +51,33 @@ module t02_voice_arbitrator (
     end
 
     always_comb begin
-        reg_pointer_d = reg_pointer_q;
         state_d       = state_q;
-
         request_latch = 1'b0;
-        reg_write_o   = 1'b0;
-        reg_read_o    = 1'b0;
-        reg_voice_o   = reg_pointer_q;
-        reg_note_o    = '0;
-        midi_ack_o    = 1'b0;
+        scan_entry    = 1'b0;
+
+        reg_write_o = 1'b0;
+        reg_voice_o = reg_read_addr_i;
+        reg_note_o  = '0;
+        midi_ack_o  = 1'b0;
 
         case (state_q)
             IDLE: begin
                 if (midi_strobe_i) begin
                     request_latch = 1'b1;
-                    reg_pointer_d = '0;
-                    state_d       = READ_VOICE;
+                    state_d       = WAIT_SCAN;
                 end
             end
 
-            READ_VOICE: begin
-                reg_read_o = 1'b1;
-                state_d    = CHECK_VOICE;
-            end
-
-            CHECK_VOICE: begin
-                if (midi_start_q && reg_note_i == '0) begin
-                    state_d = WRITE_NOTE;
-                end else if (!midi_start_q &&
-                             reg_note_i == midi_note_q) begin
-                    state_d = WRITE_BLANK;
-                end else if (reg_pointer_q == 7'd127) begin
-                    state_d = ACK;
-                end else begin
-                    reg_pointer_d = reg_pointer_q + 7'd1;
-                    state_d       = READ_VOICE;
+            WAIT_SCAN: begin
+                if (reg_read_valid_i &&
+                    reg_read_addr_i == 7'd0) begin
+                    scan_entry = 1'b1;
+                    state_d    = SCAN;
                 end
             end
 
-            WRITE_NOTE: begin
-                reg_write_o = 1'b1;
-                reg_note_o  = midi_note_q;
-                state_d     = ACK;
-            end
-
-            WRITE_BLANK: begin
-                reg_write_o = 1'b1;
-                reg_note_o  = '0;
-                state_d     = CHECK_VOICE;
+            SCAN: begin
+                scan_entry = reg_read_valid_i;
             end
 
             ACK: begin
@@ -116,6 +92,24 @@ module t02_voice_arbitrator (
 
             default: state_d = IDLE;
         endcase
+
+        // Process voice 0 as well as all subsequent valid results.
+        if (scan_entry) begin
+            if (midi_start_q && reg_note_i == '0) begin
+                reg_write_o = 1'b1;
+                reg_note_o  = midi_note_q;
+                state_d     = ACK;
+            end else begin
+                if (!midi_start_q &&
+                    reg_note_i == midi_note_q) begin
+                    reg_write_o = 1'b1;
+                    reg_note_o  = '0;
+                end
+
+                if (reg_read_addr_i == 7'd127)
+                    state_d = ACK;
+            end
+        end
     end
 
 endmodule
