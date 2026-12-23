@@ -192,16 +192,20 @@ module t02_front_end_tb ();
         voice_read_en_i = 1'b0;
         voice_read_idx_i = 0;
         forever begin
+            // The scanner owns the read interface only while enabled.
+            // When disabled, it must not write voice_read_en_i: manual
+            // read_voice/free_voice tasks temporarily own that interface.
+            wait (scan_enable === 1'b1);
             repeat (SCAN_INTERVAL - 1) @(negedge clk);
             if (nrst && scan_enable) begin
                 voice_read_en_i = 1'b1;
                 voice_read_idx_i = scan_idx;
                 scan_idx = scan_idx + 1'b1;
-            end else begin
+
+                // Complete the one-cycle read pulse before waiting again.
+                @(negedge clk);
                 voice_read_en_i = 1'b0;
             end
-            @(negedge clk);
-            voice_read_en_i = 1'b0;
         end
     end
     // Test helper: check a condition
@@ -388,7 +392,12 @@ module t02_front_end_tb ();
             @(posedge clk);
             #1;
             scan_enable = 1'b0;
-            voice_read_en_i = 1'b0;
+            // Allow an in-flight scanner pulse to deassert. The scanner
+            // process is parked after this edge and no longer drives the
+            // read interface while manual access tasks are running.
+            @(negedge clk);
+            @(posedge clk);
+            #1;
         end
     endtask
 
@@ -397,7 +406,7 @@ module t02_front_end_tb ();
             @(posedge clk);
             #1;
             scan_idx = 0;
-            voice_read_en_i = 1'b0;
+            // Manual read tasks leave read-enable low before returning.
             scan_enable = 1'b1;
         end
     endtask
@@ -1107,7 +1116,9 @@ module t02_front_end_tb ();
         // 19. Voice-free control and register-file capacity stress
         // Start from a known empty register file.
         scan_enable = 1'b0;
-        voice_read_en_i = 1'b0;
+        // Do not drive voice_read_en_i here; pause the scanner and let its
+        // in-flight pulse retire before resetting the DUT.
+        @(negedge clk);
         voice_free_i = 1'b0;
         midi_i = 1'b1;
         nrst = 1'b0;
