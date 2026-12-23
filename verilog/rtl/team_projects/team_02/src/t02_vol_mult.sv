@@ -1,9 +1,9 @@
 module t02_vol_mult (
     input  wire clk,
     input  wire nrst,
-    input  wire signed [15:0] sample,
-    input  wire [15:0] q0p16_mult,
-    output reg signed [31:0] scaled_sample
+    input  wire signed [15:0] sample, //Q16.0
+    input  wire [15:0] q0p16_mult, //Q0.16
+    output reg signed [31:0] scaled_sample //Q16.16
 );
 
     // Explicit sign-extension for sample and zero-extension for q0p16_mult
