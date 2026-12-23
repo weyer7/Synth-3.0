@@ -77,7 +77,11 @@ module t02_midi_rx (
                     if (baud_count_q == 1279) begin
                         baud_count_d = 0;
                         bit_count_d  = 0;
-                        state_d = midi_sync[1] ? DONE : IDLE; //basic framing check
+                        if (midi_sync[1]) begin //basic framing check
+                            state_d = DONE;
+                        end else begin
+                            state_d = IDLE;
+                        end
                     end else begin
                         baud_count_d = baud_count_q + 1;
                     end

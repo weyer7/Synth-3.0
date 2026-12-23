@@ -1,7 +1,7 @@
 module t02_vol_lut (
     input logic clk, n_rst,
     input logic [15:0] volume_i,
-    output logic [15:0] q0p16_mult_o,
+    output logic [15:0] q0p16_mult_o
 );
 
 logic [15:0] q0p16_mult_d;

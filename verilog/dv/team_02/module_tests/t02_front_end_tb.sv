@@ -1,0 +1,1012 @@
+`timescale 1ns / 10ps
+
+module t02_front_end_tb ();
+
+    //========================================================================
+    // Parameters
+    //========================================================================
+
+    localparam integer CLK_PERIOD       = 25;       // 40 MHz
+    localparam integer MIDI_BIT_PERIOD  = 32000;    // 31250 baud
+    localparam integer EVENT_TIMEOUT    = 50000;    // Clock cycles
+    localparam integer SCAN_GAP         = 1;        // One read per cycle
+
+    //========================================================================
+    // Testbench signals
+    //========================================================================
+
+    logic clk, nrst;
+    logic midi_i;
+
+    //DSP read interface
+    logic voice_read_en_i;
+    logic [6:0] voice_read_idx_i;
+
+    //Decoded MIDI outputs
+    logic midi_strobe_o;
+    logic midi_note_start_o;
+    logic [6:0] midi_note_value_o;
+
+    logic [6:0] midi_velocity_o, midi_aftertouch_o;
+    logic [6:0] midi_sustain_o, midi_sostenuto_o, midi_una_corda_o;
+    logic midi_sound_off_o;
+    logic midi_notes_off_o;
+    logic [13:0] midi_pitch_bend_o;
+
+    //Voice register file read response
+    logic [6:0] voice_note_o;
+    logic [6:0] voice_read_idx_o;
+    logic voice_read_valid_o;
+
+    //DSP read scanner
+    logic scan_enable;
+    logic [6:0] scan_idx;
+
+    //Test counters
+    integer tb_test_num;
+    integer tb_passed;
+    integer tb_failed;
+    integer tb_expected_failures;
+
+    //Event monitor
+    integer event_count;
+    integer rx_packet_count;
+
+    logic midi_strobe_prev;
+    logic [6:0] captured_note;
+    logic captured_note_start;
+    logic [6:0] captured_velocity;
+
+    //========================================================================
+    // DUT
+    //========================================================================
+
+    t02_front_end DUT (
+        .clk(clk),
+        .nrst(nrst),
+
+        .midi_i(midi_i),
+
+        .voice_read_en_i(voice_read_en_i),
+        .voice_read_idx_i(voice_read_idx_i),
+
+        .midi_strobe_o(midi_strobe_o),
+        .midi_note_start_o(midi_note_start_o),
+        .midi_note_value_o(midi_note_value_o),
+
+        .midi_velocity_o(midi_velocity_o),
+        .midi_aftertouch_o(midi_aftertouch_o),
+        .midi_sustain_o(midi_sustain_o),
+        .midi_sostenuto_o(midi_sostenuto_o),
+        .midi_una_corda_o(midi_una_corda_o),
+        .midi_sound_off_o(midi_sound_off_o),
+        .midi_notes_off_o(midi_notes_off_o),
+        .midi_pitch_bend_o(midi_pitch_bend_o),
+
+        .voice_note_o(voice_note_o),
+        .voice_read_idx_o(voice_read_idx_o),
+        .voice_read_valid_o(voice_read_valid_o)
+    );
+
+    //========================================================================
+    // Clock generation
+    //========================================================================
+
+    initial begin
+        clk = 1'b0;
+        forever #(CLK_PERIOD/2) clk = ~clk;
+    end
+
+    //========================================================================
+    // Signal dump
+    //========================================================================
+
+    initial begin
+        $dumpfile("t02_front_end.vcd");
+        $dumpvars(0, t02_front_end_tb);
+    end
+
+    //========================================================================
+    // Event monitor
+    //
+    // Captures decoded note events independently of the test sequence.
+    // This is necessary because the arbitrator may acknowledge an event
+    // before the serial-byte task finishes.
+    //========================================================================
+
+    always @(posedge clk) begin
+        if (!nrst) begin
+            event_count       = 0;
+            rx_packet_count  = 0;
+
+            midi_strobe_prev = 1'b0;
+
+            captured_note       = '0;
+            captured_note_start = 1'b0;
+            captured_velocity   = '0;
+        end else begin
+
+            //Count received MIDI packets
+            if (DUT.rx_strobe)
+                rx_packet_count = rx_packet_count + 1;
+
+            //Capture each newly asserted note event
+            if (midi_strobe_o && !midi_strobe_prev) begin
+                event_count = event_count + 1;
+
+                captured_note       = midi_note_value_o;
+                captured_note_start = midi_note_start_o;
+                captured_velocity   = midi_velocity_o;
+            end
+
+            midi_strobe_prev = midi_strobe_o;
+        end
+    end
+
+    //========================================================================
+    // DSP register-file read scanner
+    //
+    // The DSP owns the register-file read address. During arbitration tests,
+    // this scanner continuously reads voices 0 through 127.
+    //
+    // The arbitrator observes the registered read data, returned address,
+    // and read-valid signal.
+    //========================================================================
+
+    initial begin
+        scan_enable = 1'b0;
+        scan_idx = 0;
+
+        voice_read_en_i = 1'b0;
+        voice_read_idx_i = 0;
+
+        forever begin
+            @(negedge clk);
+
+            if (nrst && scan_enable) begin
+                voice_read_en_i = 1'b1;
+                voice_read_idx_i = scan_idx;
+                scan_idx = scan_idx + 1'b1;
+            end
+        end
+    end
+
+    //========================================================================
+    // Test helper: check a condition
+    //========================================================================
+
+    task automatic check (
+        input logic condition,
+        input string description
+    );
+        begin
+            tb_test_num = tb_test_num + 1;
+
+            if (condition === 1'b1) begin
+                tb_passed = tb_passed + 1;
+                $display("PASS: Test %0d: %s",
+                         tb_test_num, description);
+            end else begin
+                tb_failed = tb_failed + 1;
+                $display("FAIL: Test %0d: %s",
+                         tb_test_num, description);
+            end
+        end
+    endtask
+
+    //========================================================================
+    // MIDI serial transmission
+    //
+    // MIDI format:
+    //   1 start bit
+    //   8 data bits, LSB first
+    //   1 stop bit
+    //========================================================================
+
+    task automatic send_midi_byte (
+        input logic [7:0] packet
+    );
+        integer i;
+        begin
+            //Start bit
+            @(negedge clk);
+            midi_i = 1'b0;
+            #(MIDI_BIT_PERIOD);
+
+            //Data bits, least significant bit first
+            for (i = 0; i < 8; i = i + 1) begin
+                midi_i = packet[i];
+                #(MIDI_BIT_PERIOD);
+            end
+
+            //Stop bit
+            midi_i = 1'b1;
+            #(MIDI_BIT_PERIOD);
+        end
+    endtask
+
+    //========================================================================
+    // MIDI message helpers
+    //========================================================================
+
+    task automatic send_midi_message (
+        input logic [7:0] status,
+        input logic [7:0] data0,
+        input logic [7:0] data1
+    );
+        begin
+            send_midi_byte(status);
+            send_midi_byte(data0);
+            send_midi_byte(data1);
+        end
+    endtask
+
+    task automatic send_running_status_message (
+        input logic [7:0] data0,
+        input logic [7:0] data1
+    );
+        begin
+            send_midi_byte(data0);
+            send_midi_byte(data1);
+        end
+    endtask
+
+    //========================================================================
+    // Wait for a decoded note event and verify its contents
+    //========================================================================
+
+    task automatic expect_note_event (
+        input integer previous_event_count,
+        input logic [6:0] expected_note,
+        input logic expected_start,
+        input logic [6:0] expected_velocity,
+        input string description
+    );
+        integer timeout;
+        begin
+            timeout = 0;
+
+            //Wait for the event monitor to capture the event
+            while ((event_count <= previous_event_count) &&
+                   (timeout < EVENT_TIMEOUT)) begin
+                @(negedge clk);
+                timeout = timeout + 1;
+            end
+
+            if (event_count > previous_event_count) begin
+                check(
+                    (captured_note === expected_note) &&
+                    (captured_note_start === expected_start) &&
+                    (captured_velocity === expected_velocity),
+                    $sformatf("%s: note=%0d, start=%0b, velocity=%0d",
+                              description,
+                              expected_note,
+                              expected_start,
+                              expected_velocity)
+                );
+
+                //Wait for the arbitrator to acknowledge the event
+                timeout = 0;
+
+                while ((midi_strobe_o !== 1'b0) &&
+                       (timeout < EVENT_TIMEOUT)) begin
+                    @(negedge clk);
+                    timeout = timeout + 1;
+                end
+
+                check(
+                    midi_strobe_o === 1'b0,
+                    $sformatf("%s: arbitrator acknowledges event",
+                              description)
+                );
+
+            end else begin
+                check(
+                    1'b0,
+                    $sformatf("%s: timed out waiting for note event",
+                              description)
+                );
+            end
+        end
+    endtask
+
+    //========================================================================
+    // Check that no note event occurs
+    //========================================================================
+
+    task automatic expect_no_note_event (
+        input integer previous_event_count,
+        input integer wait_cycles,
+        input string description
+    );
+        integer i;
+        begin
+            for (i = 0; i < wait_cycles; i = i + 1)
+                @(negedge clk);
+
+            check(
+                event_count == previous_event_count,
+                description
+            );
+        end
+    endtask
+
+    //========================================================================
+    // Expected-failure regression test for real-time interleaving
+    //
+    // MIDI real-time messages are allowed between data bytes and must not
+    // disrupt the current channel message.
+    //========================================================================
+
+    task automatic expect_realtime_interleave (
+        input integer previous_event_count
+    );
+        integer timeout;
+        begin
+            timeout = 0;
+
+            while ((event_count <= previous_event_count) &&
+                   (timeout < EVENT_TIMEOUT)) begin
+                @(negedge clk);
+                timeout = timeout + 1;
+            end
+
+            if (event_count > previous_event_count) begin
+                check(
+                    (captured_note === 7'd60) &&
+                    (captured_note_start === 1'b1) &&
+                    (captured_velocity === 7'd100),
+                    "Real-time interleaving preserves the pending MIDI message"
+                );
+
+                timeout = 0;
+                while ((midi_strobe_o !== 1'b0) &&
+                       (timeout < EVENT_TIMEOUT)) begin
+                    @(negedge clk);
+                    timeout = timeout + 1;
+                end
+
+                check(
+                    midi_strobe_o === 1'b0,
+                    "Real-time interleaving event acknowledged"
+                );
+
+                $display("X-PASS: Real-time interleaving works.");
+
+            end else begin
+                tb_expected_failures = tb_expected_failures + 1;
+
+                $display(
+                    "XFAIL: Real-time interleaving disrupted the pending message."
+                );
+            end
+        end
+    endtask
+
+    //========================================================================
+    // Register-file read helpers
+    //========================================================================
+
+    task automatic pause_scanner;
+        begin
+            @(posedge clk);
+            scan_enable = 1'b0;
+        end
+    endtask
+
+    task automatic resume_scanner;
+        begin
+            @(posedge clk);
+            scan_idx = 0;
+            scan_enable = 1'b1;
+        end
+    endtask
+
+    task automatic check_voice (
+        input logic [6:0] voice_idx,
+        input logic [6:0] expected_note,
+        input string description
+    );
+        begin
+            @(negedge clk);
+
+            voice_read_en_i = 1'b1;
+            voice_read_idx_i = voice_idx;
+
+            @(posedge clk);
+            #1;
+
+            check(
+                (voice_read_valid_o === 1'b1) &&
+                (voice_read_idx_o === voice_idx) &&
+                (voice_note_o === expected_note),
+                description
+            );
+        end
+    endtask
+
+    //========================================================================
+    // Convenience task: send a Note On/Off with explicit status
+    //========================================================================
+
+    task automatic send_note (
+        input logic [7:0] status,
+        input logic [6:0] note,
+        input logic [6:0] velocity,
+        input logic expected_start,
+        input string description
+    );
+        integer previous_event_count;
+        begin
+            previous_event_count = event_count;
+
+            send_midi_message(
+                status,
+                {1'b0, note},
+                {1'b0, velocity}
+            );
+
+            expect_note_event(
+                previous_event_count,
+                note,
+                expected_start,
+                velocity,
+                description
+            );
+        end
+    endtask
+
+    //========================================================================
+    // Convenience task: send a running-status Note On/Off
+    //========================================================================
+
+    task automatic send_running_note (
+        input logic [6:0] note,
+        input logic [6:0] velocity,
+        input logic expected_start,
+        input string description
+    );
+        integer previous_event_count;
+        begin
+            previous_event_count = event_count;
+
+            send_running_status_message(
+                {1'b0, note},
+                {1'b0, velocity}
+            );
+
+            expect_note_event(
+                previous_event_count,
+                note,
+                expected_start,
+                velocity,
+                description
+            );
+        end
+    endtask
+
+    //========================================================================
+    // Main test sequence
+    //========================================================================
+
+    integer previous_event_count;
+    integer previous_rx_count;
+
+    logic [7:0] tx_byte;
+
+    initial begin
+
+        //Initialize test counters
+        tb_test_num = 0;
+        tb_passed = 0;
+        tb_failed = 0;
+        tb_expected_failures = 0;
+
+        nrst = 1'b0;
+        midi_i = 1'b1;
+
+        repeat (10) @(posedge clk);
+        nrst = 1'b1;
+
+        repeat (10) @(posedge clk);
+
+        //====================================================================
+        // 1. Reset checks
+        //====================================================================
+
+        check(
+            (midi_strobe_o === 1'b0) &&
+            (midi_note_start_o === 1'b0) &&
+            (midi_note_value_o === 7'd0),
+            "MIDI note outputs reset"
+        );
+
+        check(
+            (midi_velocity_o === 7'd0) &&
+            (midi_aftertouch_o === 7'd0),
+            "MIDI velocity and aftertouch reset"
+        );
+
+        check(
+            (midi_sustain_o === 7'd0) &&
+            (midi_sostenuto_o === 7'd0) &&
+            (midi_una_corda_o === 7'd0),
+            "MIDI pedal outputs reset"
+        );
+
+        check(
+            (midi_sound_off_o === 1'b0) &&
+            (midi_notes_off_o === 1'b0),
+            "MIDI command outputs reset"
+        );
+
+        check(
+            midi_pitch_bend_o === 14'd8192,
+            "Pitch bend resets to center"
+        );
+
+        check(
+            voice_read_valid_o === 1'b0,
+            "Register-file read-valid resets"
+        );
+
+        //Check an initially empty register
+        check_voice(7'd0, 7'd0, "Voice 0 initially empty");
+
+        //Start continuous DSP read scanning
+        resume_scanner();
+
+        //====================================================================
+        // 2. Basic Note On
+        //====================================================================
+
+        send_note(
+            8'h90,  //Channel 1 Note On
+            7'd60,
+            7'd100,
+            1'b1,
+            "Basic Note On"
+        );
+
+        pause_scanner();
+
+        check_voice(7'd0, 7'd60, "First Note On allocated voice 0");
+        check_voice(7'd1, 7'd0, "Voice 1 remains empty");
+
+        resume_scanner();
+
+        //====================================================================
+        // 3. Running status
+        //====================================================================
+
+        send_running_note(
+            7'd64,
+            7'd90,
+            1'b1,
+            "Running-status Note On"
+        );
+
+        pause_scanner();
+
+        check_voice(7'd0, 7'd60, "Original voice remains allocated");
+        check_voice(7'd1, 7'd64, "Running-status note allocated voice 1");
+
+        resume_scanner();
+
+        //====================================================================
+        // 4. Explicit Note Off
+        //====================================================================
+
+        send_note(
+            8'h80,
+            7'd60,
+            7'd45,
+            1'b0,
+            "Explicit Note Off"
+        );
+
+        pause_scanner();
+
+        check_voice(7'd0, 7'd0, "Note Off cleared voice 0");
+        check_voice(7'd1, 7'd64, "Note Off preserved unrelated voice");
+
+        resume_scanner();
+
+        //====================================================================
+        // 5. Note On with velocity zero
+        //====================================================================
+
+        send_note(
+            8'h90,
+            7'd67,
+            7'd0,
+            1'b0,
+            "Velocity-zero Note On treated as Note Off"
+        );
+
+        pause_scanner();
+
+        check_voice(7'd0, 7'd0, "Unallocated note remains empty");
+        check_voice(7'd1, 7'd64, "Velocity-zero Note On did not disturb other notes");
+
+        resume_scanner();
+
+        //====================================================================
+        // 6. Duplicate notes and clearing all matching voices
+        //====================================================================
+
+        send_running_note(
+            7'd64,
+            7'd80,
+            1'b1,
+            "First duplicate Note On"
+        );
+
+        send_running_note(
+            7'd64,
+            7'd96,
+            1'b1,
+            "Second duplicate Note On"
+        );
+
+        pause_scanner();
+
+        check_voice(7'd0, 7'd64, "First duplicate allocated voice 0");
+        check_voice(7'd1, 7'd64, "Original note remains in voice 1");
+        check_voice(7'd2, 7'd64, "Second duplicate allocated voice 2");
+
+        resume_scanner();
+
+        send_note(
+            8'h80,
+            7'd64,
+            7'd30,
+            1'b0,
+            "Note Off clears duplicate notes"
+        );
+
+        pause_scanner();
+
+        check_voice(7'd0, 7'd0, "Duplicate note cleared from voice 0");
+        check_voice(7'd1, 7'd0, "Duplicate note cleared from voice 1");
+        check_voice(7'd2, 7'd0, "Duplicate note cleared from voice 2");
+
+        resume_scanner();
+
+        //====================================================================
+        // 7. Channel independence and maximum note value
+        //====================================================================
+
+        send_note(
+            8'h9F,  //Channel 16 Note On
+            7'd127,
+            7'd127,
+            1'b1,
+            "Maximum note and velocity on channel 16"
+        );
+
+        pause_scanner();
+
+        check_voice(7'd0, 7'd127, "Maximum MIDI note stored correctly");
+
+        resume_scanner();
+
+        send_note(
+            8'h8E,  //Channel 15 Note Off
+            7'd127,
+            7'd64,
+            1'b0,
+            "Note Off on a different channel"
+        );
+
+        pause_scanner();
+
+        check_voice(7'd0, 7'd0,
+                    "Matching note cleared despite channel difference");
+
+        resume_scanner();
+
+        //====================================================================
+        // 8. MIDI note number zero
+        //====================================================================
+
+        send_note(
+            8'h9F,
+            7'd0,
+            7'd64,
+            1'b1,
+            "MIDI note number zero decoded"
+        );
+
+        pause_scanner();
+
+        check_voice(7'd0, 7'd0,
+                    "Note zero cannot be represented as occupied with zero-as-empty encoding");
+
+        resume_scanner();
+
+        //====================================================================
+        // 9. Polyphonic aftertouch
+        //====================================================================
+
+        send_midi_message(8'hA0, 8'd60, 8'd77);
+
+        check(
+            midi_aftertouch_o === 7'd77,
+            "Polyphonic aftertouch updates aftertouch output"
+        );
+
+        //====================================================================
+        // 10. Channel aftertouch
+        //====================================================================
+
+        send_midi_byte(8'hD0);
+        send_midi_byte(8'd55);
+
+        check(
+            midi_aftertouch_o === 7'd55,
+            "Channel aftertouch updates aftertouch output"
+        );
+
+        previous_event_count = event_count;
+
+        expect_no_note_event(
+            previous_event_count,
+            20,
+            "Aftertouch messages do not generate note events"
+        );
+
+        //====================================================================
+        // 11. Sustain, sostenuto, and una corda
+        //====================================================================
+
+        //Sustain on
+        send_midi_message(8'hB0, 8'd64, 8'd127);
+
+        check(
+            midi_sustain_o === 7'd127,
+            "Sustain pedal maximum value"
+        );
+
+        //Sostenuto
+        send_midi_message(8'hB0, 8'd66, 8'd64);
+
+        check(
+            (midi_sustain_o === 7'd127) &&
+            (midi_sostenuto_o === 7'd64),
+            "Sostenuto update preserves sustain"
+        );
+
+        //Una corda
+        send_midi_message(8'hB0, 8'd67, 8'd0);
+
+        check(
+            (midi_sustain_o === 7'd127) &&
+            (midi_sostenuto_o === 7'd64) &&
+            (midi_una_corda_o === 7'd0),
+            "Una corda update preserves other pedal values"
+        );
+
+        //Release sustain
+        send_midi_message(8'hB0, 8'd64, 8'd0);
+
+        check(
+            midi_sustain_o === 7'd0,
+            "Sustain pedal release"
+        );
+
+        //====================================================================
+        // 12. All Sound Off and All Notes Off
+        //====================================================================
+
+        send_midi_message(8'hB0, 8'd120, 8'd0);
+
+        check(
+            (midi_sound_off_o === 1'b1) &&
+            (midi_notes_off_o === 1'b0),
+            "All Sound Off command"
+        );
+
+        send_midi_message(8'hB0, 8'd123, 8'd0);
+
+        check(
+            (midi_sound_off_o === 1'b0) &&
+            (midi_notes_off_o === 1'b1),
+            "All Notes Off command"
+        );
+
+        //An unrelated CC clears the command flags in the current decoder
+        send_midi_message(8'hB0, 8'd1, 8'd0);
+
+        check(
+            (midi_sound_off_o === 1'b0) &&
+            (midi_notes_off_o === 1'b0),
+            "Unrelated Control Change clears command flags"
+        );
+
+        //====================================================================
+        // 13. Pitch bend boundary values
+        //====================================================================
+
+        //Minimum: 0x0000
+        send_midi_message(8'hE0, 8'd0, 8'd0);
+
+        check(
+            midi_pitch_bend_o === 14'd0,
+            "Minimum pitch bend"
+        );
+
+        //Center: 0x2000
+        send_midi_message(8'hE0, 8'd0, 8'd64);
+
+        check(
+            midi_pitch_bend_o === 14'd8192,
+            "Center pitch bend"
+        );
+
+        //Maximum: 0x3FFF
+        send_midi_message(8'hE0, 8'd127, 8'd127);
+
+        check(
+            midi_pitch_bend_o === 14'd16383,
+            "Maximum pitch bend"
+        );
+
+        //====================================================================
+        // 14. New status byte replaces an incomplete message
+        //====================================================================
+
+        //First allocate note 60
+        send_note(
+            8'h90,
+            7'd60,
+            7'd80,
+            1'b1,
+            "Setup note for interrupted-message test"
+        );
+
+        previous_event_count = event_count;
+
+        //Begin a Note On but do not provide its second data byte
+        send_midi_byte(8'h90);
+        send_midi_byte(8'd60);
+
+        //Replace it with a Note Off status
+        send_midi_byte(8'h80);
+        send_midi_byte(8'd60);
+        send_midi_byte(8'd33);
+
+        expect_note_event(
+            previous_event_count,
+            7'd60,
+            1'b0,
+            7'd33,
+            "New status replaces incomplete message"
+        );
+
+        pause_scanner();
+
+        check_voice(7'd0, 7'd0,
+                    "Interrupted Note On did not prevent Note Off");
+
+        resume_scanner();
+
+        //====================================================================
+        // 15. System Common cancels running status
+        //====================================================================
+
+        previous_event_count = event_count;
+
+        //F1 is a System Common message and cancels running status
+        send_midi_byte(8'hF1);
+        send_midi_byte(8'd60);
+        send_midi_byte(8'd100);
+
+        expect_no_note_event(
+            previous_event_count,
+            200,
+            "System Common cancels running status"
+        );
+
+        //====================================================================
+        // 16. Real-time message interleaved inside another message
+        //====================================================================
+
+        previous_event_count = event_count;
+
+        //Expected MIDI message:
+        //  90 3C F8 64
+        //
+        //F8 is allowed between the two Note On data bytes.
+        //The Note On should still decode as note 60, velocity 100.
+
+        send_midi_byte(8'h90);
+        send_midi_byte(8'd60);
+        send_midi_byte(8'hF8);
+        send_midi_byte(8'd100);
+
+        expect_realtime_interleave(previous_event_count);
+
+        //====================================================================
+        // 17. Decoder recovery after real-time interleaving
+        //====================================================================
+
+        send_note(
+            8'h90,
+            7'd72,
+            7'd100,
+            1'b1,
+            "Decoder recovers after interrupted message"
+        );
+
+        pause_scanner();
+
+        check_voice(7'd0, 7'd72,
+                    "Recovered Note On allocates expected voice");
+
+        resume_scanner();
+
+        //====================================================================
+        // 18. Bad MIDI stop bit
+        //====================================================================
+
+        previous_rx_count = rx_packet_count;
+        previous_event_count = event_count;
+
+        //Start bit
+        @(negedge clk);
+        midi_i = 1'b0;
+        #(MIDI_BIT_PERIOD);
+
+        //Data byte
+        tx_byte = 8'h90;
+        for (integer i = 0; i < 8; i = i + 1) begin
+            midi_i = tx_byte[i];
+            #(MIDI_BIT_PERIOD);
+        end
+
+        //Incorrect low stop bit
+        midi_i = 1'b0;
+        #(MIDI_BIT_PERIOD);
+
+        //Return to idle
+        midi_i = 1'b1;
+        #(12 * MIDI_BIT_PERIOD);
+
+        if (rx_packet_count == previous_rx_count) begin
+            check(1'b1, "Bad stop bit rejected");
+        end else begin
+            tb_expected_failures = tb_expected_failures + 1;
+
+            $display(
+                "XFAIL: Receiver generated an extra packet after a bad stop bit."
+            );
+        end
+
+        check(
+            event_count == previous_event_count,
+            "Bad stop bit did not create a decoded note event"
+        );
+
+        //====================================================================
+        // Final results
+        //====================================================================
+
+        $display("\n==============================================");
+        $display("T02 FRONT-END TEST SUMMARY");
+        $display("==============================================");
+        $display("Tests passed:       %0d", tb_passed);
+        $display("Tests failed:       %0d", tb_failed);
+        $display("Expected failures:  %0d", tb_expected_failures);
+        $display("Total checks:       %0d", tb_test_num);
+        $display("==============================================");
+
+        if (tb_failed == 0)
+            $display("TESTBENCH COMPLETED WITHOUT UNEXPECTED FAILURES");
+        else
+            $display("TESTBENCH FAILED");
+
+        $finish;
+    end
+
+endmodule

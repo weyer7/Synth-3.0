@@ -1,7 +1,7 @@
 module t02_per_lut (
     input logic clk, n_rst,
     input logic [15:0] note_i,
-    output logic [15:0] rollover_o,
+    output logic [15:0] rollover_o
 );
 
 logic [15:0] rollover_d;
