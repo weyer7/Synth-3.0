@@ -6,6 +6,7 @@ module t02_front_end (
     //From downstream DSP logic: voice register file read interface
     input logic voice_read_en_i,
     input logic [6:0] voice_read_idx_i,
+    input logic voice_free_i,
 
     //Decoded MIDI signals to downstream synth logic
     output logic midi_strobe_o,
@@ -19,7 +20,7 @@ module t02_front_end (
     output logic [13:0] midi_pitch_bend_o,
 
     //Voice register file read response to downstream DSP logic
-    output logic [6:0] voice_note_o,
+    output logic [6:0] voice_note_o
     // output logic [6:0] voice_read_idx_o,
     // output logic voice_read_valid_o
 );
@@ -38,8 +39,8 @@ module t02_front_end (
     logic reg_write;
 
     // logic [6:0] voice_note_o,
-    logic [6:0] voice_read_idx_o,
-    logic voice_read_valid_o
+    logic [6:0] voice_read_idx_o;
+    logic voice_read_valid_o;
 
     //========================================================================
     // MIDI receiver
@@ -99,6 +100,7 @@ module t02_front_end (
         .reg_note_i(voice_note_o),
         .reg_read_addr_i(voice_read_idx_o),
         .reg_read_valid_i(voice_read_valid_o),
+        .reg_free_i(voice_free_i),
 
         //Register-file write request
         .reg_note_o(reg_note),

@@ -17,7 +17,11 @@ module t02_voice_arbitrator (
     // To register file write port
     output logic [6:0] reg_note_o,
     output logic [6:0] reg_voice_o,
-    output logic reg_write_o
+    output logic reg_write_o,
+
+    // A note has reached 0 volume and should be cleared
+    // This is guarenteed to be the index at reg_read_addr_i
+    input logic reg_free_i
 );
 
     typedef enum logic [2:0] {
@@ -109,6 +113,12 @@ module t02_voice_arbitrator (
                 if (reg_read_addr_i == 7'd127)
                     state_d = ACK;
             end
+        end
+
+        // Clear envelope-finished voices on valid reads when MIDI isn't already writing.
+        if (reg_read_valid_i && reg_free_i && !reg_write_o) begin
+            reg_write_o = 1'b1;
+            reg_note_o  = '0;
         end
     end
 
