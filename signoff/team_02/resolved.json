@@ -108,10 +108,10 @@
     "ENDCAP_CELL": "sky130_fd_sc_hd__decap_3",
     "DESIGN_DIR": "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/openlane/team_02",
     "PDK_ROOT": "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/dependencies/pdks",
-    "DESIGN_NAME": "team_02_Wrapper",
+    "DESIGN_NAME": "t02_front_end",
     "PDK": "sky130A",
     "CLOCK_PERIOD": 25,
-    "CLOCK_PORT": "wb_clk_i",
+    "CLOCK_PORT": "clk",
     "CLOCK_NET": null,
     "VDD_NETS": [
         "vccd1"
@@ -122,8 +122,8 @@
     "DIE_AREA": [
         0,
         0,
-        300,
-        300
+        500,
+        500
     ],
     "EXTRA_EXCLUDED_CELLS": null,
     "MACROS": null,
@@ -179,7 +179,13 @@
         "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/verilog/rtl/team_projects/team_02/team_02_WB.v",
         "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/verilog/rtl/team_projects/team_02/team_02_Wrapper.sv",
         "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/verilog/rtl/team_projects/team_02/src/t02_vol_lut.sv",
-        "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/verilog/rtl/team_projects/team_02/src/t02_per_lut.sv"
+        "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/verilog/rtl/team_projects/team_02/src/t02_per_lut.sv",
+        "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/verilog/rtl/team_projects/team_02/src/t02_voice_arbitrator.sv",
+        "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/verilog/rtl/team_projects/team_02/src/t02_voice_reg_file.sv",
+        "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/verilog/rtl/team_projects/team_02/src/t02_vol_mult.sv",
+        "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/verilog/rtl/team_projects/team_02/src/t02_midi_decoder.sv",
+        "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/verilog/rtl/team_projects/team_02/src/t02_midi_rx.sv",
+        "/home/ajwey/Purdue/STARS/nebula6/nebula-vi/verilog/rtl/team_projects/team_02/src/t02_front_end.sv"
     ],
     "VERILOG_INCLUDE_DIRS": null,
     "VERILOG_POWER_DEFINE": "USE_POWER_PINS",

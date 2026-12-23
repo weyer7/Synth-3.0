@@ -4,11 +4,11 @@ Clock Skew (Hold)
 ============================================================================
 ======================= max_ff_n40C_1v95 Corner ===================================
 
-Clock wb_clk_i
-0.327464 source latency _215_/CLK ^
--0.361934 target latency _215_/CLK ^
+Clock clk
+0.729113 source latency _5120_/CLK ^
+-0.833721 target latency _4709_/CLK ^
 -0.250000 clock uncertainty
--0.034470 CRPR
+-0.063584 CRPR
 --------------
--0.318940 hold skew
+-0.418192 hold skew
 

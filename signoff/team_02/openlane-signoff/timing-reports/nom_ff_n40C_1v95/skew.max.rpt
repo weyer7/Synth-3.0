@@ -4,11 +4,11 @@ Clock Skew (Setup)
 ============================================================================
 ======================= nom_ff_n40C_1v95 Corner ===================================
 
-Clock wb_clk_i
-0.333387 source latency _196_/CLK ^
--0.301636 target latency _196_/CLK ^
+Clock clk
+0.788176 source latency _5123_/CLK ^
+-0.682881 target latency _4647_/CLK ^
 0.250000 clock uncertainty
--0.031751 CRPR
+-0.038285 CRPR
 --------------
-0.250000 setup skew
+0.317010 setup skew
 

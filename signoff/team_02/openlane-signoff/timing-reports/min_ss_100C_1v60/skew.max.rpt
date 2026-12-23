@@ -4,11 +4,11 @@ Clock Skew (Setup)
 ============================================================================
 ======================= min_ss_100C_1v60 Corner ===================================
 
-Clock wb_clk_i
-0.812799 source latency _196_/CLK ^
--0.735390 target latency _196_/CLK ^
+Clock clk
+1.902524 source latency _5123_/CLK ^
+-1.656120 target latency _4381_/CLK ^
 0.250000 clock uncertainty
--0.077409 CRPR
+-0.091027 CRPR
 --------------
-0.250000 setup skew
+0.405377 setup skew
 

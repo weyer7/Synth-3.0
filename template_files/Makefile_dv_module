@@ -4,7 +4,7 @@
 
 BUILD = sim_build
 #for eceprog
-VPP = /bin/vvp
+VVP = /bin/vvp
 
 # Running simulations with iVerilog
 #g flag enables sv support

@@ -3,7 +3,7 @@
  <description>SKY130 DRC runset</description>
  <original-file/>
  <generator>drc: script='/home/ajwey/Purdue/STARS/nebula6/nebula-vi/dependencies/pdks/sky130A/libs.tech/klayout/drc/sky130A_mr.drc'</generator>
- <top-cell>team_02_Wrapper</top-cell>
+ <top-cell>t02_front_end</top-cell>
  <tags>
  </tags>
  <categories>
@@ -1498,7 +1498,7 @@
  </categories>
  <cells>
   <cell>
-   <name>team_02_Wrapper</name>
+   <name>t02_front_end</name>
    <variant/>
    <layout-name/>
    <references>

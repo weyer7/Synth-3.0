@@ -4,11 +4,11 @@ Clock Skew (Setup)
 ============================================================================
 ======================= min_tt_025C_1v80 Corner ===================================
 
-Clock wb_clk_i
-0.468745 source latency _196_/CLK ^
--0.424102 target latency _196_/CLK ^
+Clock clk
+1.101108 source latency _5123_/CLK ^
+-0.957320 target latency _4381_/CLK ^
 0.250000 clock uncertainty
--0.044642 CRPR
+-0.053457 CRPR
 --------------
-0.250000 setup skew
+0.340330 setup skew
 

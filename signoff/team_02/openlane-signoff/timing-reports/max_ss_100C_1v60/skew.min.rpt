@@ -4,11 +4,11 @@ Clock Skew (Hold)
 ============================================================================
 ======================= max_ss_100C_1v60 Corner ===================================
 
-Clock wb_clk_i
-0.801509 source latency _200_/CLK ^
--0.885878 target latency _200_/CLK ^
+Clock clk
+1.866952 source latency _5125_/CLK ^
+-2.117399 target latency _5005_/CLK ^
 -0.250000 clock uncertainty
--0.084369 CRPR
+-0.160062 CRPR
 --------------
--0.418739 hold skew
+-0.660509 hold skew
 
