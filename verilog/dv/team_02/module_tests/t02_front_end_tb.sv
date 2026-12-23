@@ -4,7 +4,7 @@ module t02_front_end_tb ();
     localparam integer CLK_PERIOD       = 25;       // 40 MHz
     localparam integer MIDI_BIT_PERIOD  = 32000;    // 31250 baud
     localparam integer EVENT_TIMEOUT    = 50000;    // Clock cycles
-    localparam integer SCAN_GAP         = 1;        // One read per cycle
+    localparam integer SCAN_INTERVAL    = 7;        // One read pulse every 7 clocks
     // Testbench signals
     logic clk, nrst;
     logic midi_i;
@@ -17,6 +17,9 @@ module t02_front_end_tb ();
     logic midi_note_start_o;
     logic [6:0] midi_note_value_o;
     logic [6:0] midi_velocity_o, midi_aftertouch_o;
+    logic       midi_velocity_start_valid_o;
+    logic       midi_velocity_end_valid_o;
+    logic       midi_aftertouch_valid_o;
     logic [6:0] midi_sustain_o, midi_sostenuto_o, midi_una_corda_o;
     logic midi_sound_off_o;
     logic midi_notes_off_o;
@@ -36,10 +39,23 @@ module t02_front_end_tb ();
     //Event monitor
     integer event_count;
     integer rx_packet_count;
+    integer velocity_start_count;
+    integer velocity_end_count;
+    integer aftertouch_count;
+    integer mapper_alignment_errors;
+    logic [6:0] last_velocity_start_addr;
+    logic [6:0] last_velocity_end_addr;
+    logic [6:0] last_aftertouch_addr;
     logic midi_strobe_prev;
     logic [6:0] captured_note;
     logic captured_note_start;
     logic [6:0] captured_velocity;
+    logic [127:0] velocity_start_seen;
+    logic [127:0] velocity_end_seen;
+    logic [127:0] aftertouch_seen;
+    logic [6:0] velocity_start_value [0:127];
+    logic [6:0] velocity_end_value [0:127];
+    logic [6:0] aftertouch_value [0:127];
     // DUT
     t02_front_end DUT (
         .clk(clk),
@@ -52,7 +68,10 @@ module t02_front_end_tb ();
         .midi_note_start_o(midi_note_start_o),
         .midi_note_value_o(midi_note_value_o),
         .midi_velocity_o(midi_velocity_o),
+        .midi_velocity_start_valid_o(midi_velocity_start_valid_o),
+        .midi_velocity_end_valid_o(midi_velocity_end_valid_o),
         .midi_aftertouch_o(midi_aftertouch_o),
+        .midi_aftertouch_valid_o(midi_aftertouch_valid_o),
         .midi_sustain_o(midi_sustain_o),
         .midi_sostenuto_o(midi_sostenuto_o),
         .midi_una_corda_o(midi_una_corda_o),
@@ -82,25 +101,83 @@ module t02_front_end_tb ();
     always @(posedge clk) begin
         if (!nrst) begin
             event_count       = 0;
-            rx_packet_count  = 0;
-            midi_strobe_prev = 1'b0;
+            rx_packet_count   = 0;
+            midi_strobe_prev  = 1'b0;
             captured_note       = '0;
             captured_note_start = 1'b0;
             captured_velocity   = '0;
         end else begin
-            //Count received MIDI packets
             if (DUT.rx_strobe)
                 rx_packet_count = rx_packet_count + 1;
-            //Capture each newly asserted note event
+
             if (midi_strobe_o && !midi_strobe_prev) begin
                 event_count = event_count + 1;
                 captured_note       = midi_note_value_o;
                 captured_note_start = midi_note_start_o;
                 captured_velocity   = midi_velocity_o;
             end
+
             midi_strobe_prev = midi_strobe_o;
         end
     end
+
+    // Mapper outputs are combinational and aligned with the registered
+    // voice-read response. Sample them away from the active clock edge.
+    always @(negedge clk) begin
+        if (!nrst) begin
+            velocity_start_count = 0;
+            velocity_end_count   = 0;
+            aftertouch_count     = 0;
+            mapper_alignment_errors = 0;
+            last_velocity_start_addr = '0;
+            last_velocity_end_addr = '0;
+            last_aftertouch_addr = '0;
+            velocity_start_seen  = '0;
+            velocity_end_seen    = '0;
+            aftertouch_seen      = '0;
+            for (integer i = 0; i < 128; i = i + 1) begin
+                velocity_start_value[i] = '0;
+                velocity_end_value[i]   = '0;
+                aftertouch_value[i]     = '0;
+            end
+        end else begin
+            if ((midi_velocity_start_valid_o || midi_velocity_end_valid_o ||
+                 midi_aftertouch_valid_o) && !DUT.voice_read_valid_o)
+                mapper_alignment_errors = mapper_alignment_errors + 1;
+
+            if (DUT.voice_read_valid_o && midi_velocity_start_valid_o) begin
+                if (!(DUT.reg_write && (DUT.reg_note != 7'd0) &&
+                      (DUT.reg_voice == DUT.voice_read_idx_o) &&
+                      midi_strobe_o && midi_note_start_o))
+                    mapper_alignment_errors = mapper_alignment_errors + 1;
+                velocity_start_count = velocity_start_count + 1;
+                last_velocity_start_addr = DUT.voice_read_idx_o;
+                velocity_start_seen[DUT.voice_read_idx_o] = 1'b1;
+                velocity_start_value[DUT.voice_read_idx_o] = midi_velocity_o;
+            end
+
+            if (DUT.voice_read_valid_o && midi_velocity_end_valid_o) begin
+                if (!(DUT.scan_active && !DUT.scan_aftertouch &&
+                      (voice_note_o == midi_note_value_o)))
+                    mapper_alignment_errors = mapper_alignment_errors + 1;
+                velocity_end_count = velocity_end_count + 1;
+                last_velocity_end_addr = DUT.voice_read_idx_o;
+                velocity_end_seen[DUT.voice_read_idx_o] = 1'b1;
+                velocity_end_value[DUT.voice_read_idx_o] = midi_velocity_o;
+            end
+
+            if (DUT.voice_read_valid_o && midi_aftertouch_valid_o) begin
+                if (!(DUT.scan_active && DUT.scan_aftertouch &&
+                      (voice_note_o == DUT.aftertouch_note)))
+                    mapper_alignment_errors = mapper_alignment_errors + 1;
+                aftertouch_count = aftertouch_count + 1;
+                last_aftertouch_addr = DUT.voice_read_idx_o;
+                aftertouch_seen[DUT.voice_read_idx_o] = 1'b1;
+                aftertouch_value[DUT.voice_read_idx_o] = midi_aftertouch_o;
+            end
+        end
+    end
+
     // DSP register-file read scanner
     //
     // The DSP owns the register-file read address. During arbitration tests,
@@ -115,12 +192,16 @@ module t02_front_end_tb ();
         voice_read_en_i = 1'b0;
         voice_read_idx_i = 0;
         forever begin
-            repeat (7) @(negedge clk); //read every 7 cycles
+            repeat (SCAN_INTERVAL - 1) @(negedge clk);
             if (nrst && scan_enable) begin
                 voice_read_en_i = 1'b1;
                 voice_read_idx_i = scan_idx;
                 scan_idx = scan_idx + 1'b1;
+            end else begin
+                voice_read_en_i = 1'b0;
             end
+            @(negedge clk);
+            voice_read_en_i = 1'b0;
         end
     end
     // Test helper: check a condition
@@ -179,7 +260,6 @@ module t02_front_end_tb ();
             send_midi_byte(status);
             send_midi_byte(data0);
             send_midi_byte(data1);
-            $display("[MONITOR]: midi message sent")
         end
     endtask
 
@@ -306,14 +386,18 @@ module t02_front_end_tb ();
     task automatic pause_scanner;
         begin
             @(posedge clk);
+            #1;
             scan_enable = 1'b0;
+            voice_read_en_i = 1'b0;
         end
     endtask
 
     task automatic resume_scanner;
         begin
             @(posedge clk);
+            #1;
             scan_idx = 0;
+            voice_read_en_i = 1'b0;
             scan_enable = 1'b1;
         end
     endtask
@@ -455,6 +539,62 @@ module t02_front_end_tb ();
             end
         end
     endtask
+    task automatic expect_velocity_start(
+        input integer previous_count,
+        input logic [6:0] expected_voice,
+        input logic [6:0] expected_velocity,
+        input string description
+    );
+        integer timeout;
+        begin
+            timeout = 0;
+            while ((velocity_start_count <= previous_count) &&
+                   (timeout < EVENT_TIMEOUT)) begin
+                @(negedge clk);
+                timeout = timeout + 1;
+            end
+            check((velocity_start_count == previous_count + 1) &&
+                  (last_velocity_start_addr == expected_voice) &&
+                  velocity_start_seen[expected_voice] &&
+                  velocity_start_value[expected_voice] === expected_velocity,
+                  description);
+        end
+    endtask
+
+    task automatic clear_mapper_seen;
+        begin
+            @(posedge clk);
+            #1;
+            velocity_start_seen = '0;
+            velocity_end_seen = '0;
+            aftertouch_seen = '0;
+        end
+    endtask
+
+    task automatic wait_aftertouch_ack;
+        integer timeout;
+        begin
+            timeout = 0;
+            while ((DUT.aftertouch_strobe !== 1'b0) &&
+                   (timeout < EVENT_TIMEOUT)) begin
+                @(negedge clk);
+                timeout = timeout + 1;
+            end
+            check(DUT.aftertouch_strobe === 1'b0,
+                  "Polyphonic aftertouch scan acknowledged");
+        end
+    endtask
+
+    task automatic clear_voice(input logic [6:0] voice_idx);
+        logic [6:0] note_before;
+        begin
+            free_voice(voice_idx);
+            read_voice(voice_idx, note_before);
+            check(note_before === 7'd0,
+                  $sformatf("Voice %0d is empty after release completion", voice_idx));
+        end
+    endtask
+
     // Convenience task: send a Note On/Off with explicit status
 
     task automatic send_note (
@@ -508,6 +648,9 @@ module t02_front_end_tb ();
     // Main test sequence
     integer previous_event_count;
     integer previous_rx_count;
+    integer previous_start_count;
+    integer previous_end_count;
+    integer previous_aftertouch_count;
     integer occupied_count;
     logic [7:0] tx_byte;
 
@@ -533,8 +676,11 @@ module t02_front_end_tb ();
         );
         check(
             (midi_velocity_o === 7'd0) &&
-            (midi_aftertouch_o === 7'd0),
-            "MIDI velocity and aftertouch reset"
+            (midi_aftertouch_o === 7'd0) &&
+            (midi_velocity_start_valid_o === 1'b0) &&
+            (midi_velocity_end_valid_o === 1'b0) &&
+            (midi_aftertouch_valid_o === 1'b0),
+            "MIDI velocity, aftertouch, and mapper-valid outputs reset"
         );
         check(
             (midi_sustain_o === 7'd0) &&
@@ -561,6 +707,7 @@ module t02_front_end_tb ();
         resume_scanner();
 
         // 2. Basic Note On
+        previous_start_count = velocity_start_count;
         send_note(
             8'h90,  //Channel 1 Note On
             7'd60,
@@ -568,24 +715,31 @@ module t02_front_end_tb ();
             1'b1,
             "Basic Note On"
         );
+        expect_velocity_start(previous_start_count, 7'd0, 7'd100,
+                              "Basic Note On velocity maps to voice 0");
         pause_scanner();
         check_voice(7'd0, 7'd60, "First Note On allocated voice 0");
         check_voice(7'd1, 7'd0, "Voice 1 remains empty");
         resume_scanner();
 
         // 3. Running status
+        previous_start_count = velocity_start_count;
         send_running_note(
             7'd64,
             7'd90,
             1'b1,
             "Running-status Note On"
         );
+        expect_velocity_start(previous_start_count, 7'd1, 7'd90,
+                              "Running-status velocity maps to voice 1");
         pause_scanner();
         check_voice(7'd0, 7'd60, "Original voice remains allocated");
         check_voice(7'd1, 7'd64, "Running-status note allocated voice 1");
         resume_scanner();
 
         // 4. Explicit Note Off
+        clear_mapper_seen();
+        previous_end_count = velocity_end_count;
         send_note(
             8'h80,
             7'd60,
@@ -593,12 +747,20 @@ module t02_front_end_tb ();
             1'b0,
             "Explicit Note Off"
         );
+        check((velocity_end_count == previous_end_count + 1) &&
+              (last_velocity_end_addr == 7'd0) &&
+              velocity_end_seen[7'd0] &&
+              velocity_end_value[7'd0] === 7'd45,
+              "Note Off is mapped to the matching voice with release velocity");
         pause_scanner();
-        check_voice(7'd0, 7'd0, "Note Off cleared voice 0");
-        check_voice(7'd1, 7'd64, "Note Off preserved unrelated voice");
+        check_voice(7'd0, 7'd60,
+                    "Note Off retains allocation while the release envelope runs");
+        check_voice(7'd1, 7'd64, "Note Off preserves unrelated voice");
+        clear_voice(7'd0);
         resume_scanner();
 
         // 5. Note On with velocity zero
+        previous_end_count = velocity_end_count;
         send_note(
             8'h90,
             7'd67,
@@ -606,40 +768,71 @@ module t02_front_end_tb ();
             1'b0,
             "Velocity-zero Note On treated as Note Off"
         );
+        check(velocity_end_count == previous_end_count,
+              "Velocity-zero Note On does not release an unrelated note");
         pause_scanner();
-        check_voice(7'd0, 7'd0, "Unallocated note remains empty");
+        check_voice(7'd0, 7'd0, "Released voice remains empty");
         check_voice(7'd1, 7'd64, "Velocity-zero Note On did not disturb other notes");
         resume_scanner();
 
-        // 6. Duplicate notes and clearing all matching voices
+        // 6. Duplicate notes and releasing all matching voices
+        previous_start_count = velocity_start_count;
         send_running_note(
             7'd64,
             7'd80,
             1'b1,
             "First duplicate Note On"
         );
+        expect_velocity_start(previous_start_count, 7'd0, 7'd80,
+                              "First duplicate velocity maps to voice 0");
+        previous_start_count = velocity_start_count;
         send_running_note(
             7'd64,
             7'd96,
             1'b1,
             "Second duplicate Note On"
         );
+        expect_velocity_start(previous_start_count, 7'd2, 7'd96,
+                              "Second duplicate velocity maps to voice 2");
         pause_scanner();
         check_voice(7'd0, 7'd64, "First duplicate allocated voice 0");
         check_voice(7'd1, 7'd64, "Original note remains in voice 1");
         check_voice(7'd2, 7'd64, "Second duplicate allocated voice 2");
         resume_scanner();
+
+        clear_mapper_seen();
+        previous_aftertouch_count = aftertouch_count;
+        send_midi_message(8'hA0, 8'd64, 8'd77);
+        wait_aftertouch_ack();
+        check((aftertouch_count == previous_aftertouch_count + 3) &&
+              aftertouch_seen[0] && aftertouch_seen[1] && aftertouch_seen[2] &&
+              aftertouch_value[0] === 7'd77 &&
+              aftertouch_value[1] === 7'd77 &&
+              aftertouch_value[2] === 7'd77,
+              "Polyphonic aftertouch reaches every voice playing the same note");
+
+        clear_mapper_seen();
+        previous_end_count = velocity_end_count;
         send_note(
             8'h80,
             7'd64,
             7'd30,
             1'b0,
-            "Note Off clears duplicate notes"
+            "Note Off matches all duplicate notes"
         );
+        check((velocity_end_count == previous_end_count + 3) &&
+              velocity_end_seen[0] && velocity_end_seen[1] && velocity_end_seen[2] &&
+              velocity_end_value[0] === 7'd30 &&
+              velocity_end_value[1] === 7'd30 &&
+              velocity_end_value[2] === 7'd30,
+              "Note Off is delivered once to every matching voice");
         pause_scanner();
-        check_voice(7'd0, 7'd0, "Duplicate note cleared from voice 0");
-        check_voice(7'd1, 7'd0, "Duplicate note cleared from voice 1");
-        check_voice(7'd2, 7'd0, "Duplicate note cleared from voice 2");
+        check_voice(7'd0, 7'd64, "Released duplicate remains allocated in voice 0");
+        check_voice(7'd1, 7'd64, "Released duplicate remains allocated in voice 1");
+        check_voice(7'd2, 7'd64, "Released duplicate remains allocated in voice 2");
+        clear_voice(7'd0);
+        clear_voice(7'd1);
+        clear_voice(7'd2);
         resume_scanner();
 
         // 7. Channel independence and maximum note value
@@ -653,6 +846,7 @@ module t02_front_end_tb ();
         pause_scanner();
         check_voice(7'd0, 7'd127, "Maximum MIDI note stored correctly");
         resume_scanner();
+        previous_end_count = velocity_end_count;
         send_note(
             8'h8E,  //Channel 15 Note Off
             7'd127,
@@ -660,12 +854,17 @@ module t02_front_end_tb ();
             1'b0,
             "Note Off on a different channel"
         );
+        check((velocity_end_count == previous_end_count + 1) &&
+              velocity_end_seen[0] && velocity_end_value[0] === 7'd64,
+              "Note Off matches note number independent of MIDI channel");
         pause_scanner();
-        check_voice(7'd0, 7'd0,
-                    "Matching note cleared despite channel difference");
+        check_voice(7'd0, 7'd127,
+                    "Note Off retains maximum note while release runs");
+        clear_voice(7'd0);
         resume_scanner();
 
         // 8. MIDI note number zero
+        previous_start_count = velocity_start_count;
         send_note(
             8'h9F,
             7'd0,
@@ -673,31 +872,52 @@ module t02_front_end_tb ();
             1'b1,
             "MIDI note number zero decoded"
         );
+        check(velocity_start_count == previous_start_count,
+              "MIDI note zero does not generate a voice-allocation event");
         pause_scanner();
         check_voice(7'd0, 7'd0,
                     "Note zero cannot be represented as occupied with zero-as-empty encoding");
         resume_scanner();
 
         // 9. Polyphonic aftertouch
-        send_midi_message(8'hA0, 8'd60, 8'd77);
-        check(
-            midi_aftertouch_o === 7'd77,
-            "Polyphonic aftertouch updates aftertouch output"
-        );
+        previous_start_count = velocity_start_count;
+        send_note(8'h90, 7'd60, 7'd100, 1'b1,
+                  "Allocate note for polyphonic aftertouch");
+        expect_velocity_start(previous_start_count, 7'd0, 7'd100,
+                              "Initial velocity is mapped to the allocated voice");
 
-        // 10. Channel aftertouch
+        clear_mapper_seen();
+        previous_aftertouch_count = aftertouch_count;
+        send_midi_message(8'hA0, 8'd60, 8'd77);
+        wait_aftertouch_ack();
+        check((aftertouch_count == previous_aftertouch_count + 1) &&
+              (last_aftertouch_addr == 7'd0) &&
+              aftertouch_seen[0] && aftertouch_value[0] === 7'd77,
+              "Polyphonic aftertouch is mapped to the matching voice");
+        check(midi_aftertouch_valid_o === 1'b0,
+              "Aftertouch valid deasserts outside the matching voice read");
+
+        previous_aftertouch_count = aftertouch_count;
+        send_midi_message(8'hA0, 8'd61, 8'd88);
+        wait_aftertouch_ack();
+        check(aftertouch_count == previous_aftertouch_count,
+              "Polyphonic aftertouch does not affect a nonmatching voice");
+
+        // Channel aftertouch is a channel-wide message and is not routed
+        // through the per-note voice mapper in this interface.
         send_midi_byte(8'hD0);
         send_midi_byte(8'd55);
-        check(
-            midi_aftertouch_o === 7'd55,
-            "Channel aftertouch updates aftertouch output"
-        );
+        check(midi_aftertouch_valid_o === 1'b0,
+              "Channel aftertouch does not assert polyphonic aftertouch valid");
         previous_event_count = event_count;
         expect_no_note_event(
             previous_event_count,
             20,
             "Aftertouch messages do not generate note events"
         );
+        pause_scanner();
+        clear_voice(7'd0);
+        resume_scanner();
 
         // 11. Sustain, sostenuto, and una corda
         //Sustain on
@@ -779,6 +999,8 @@ module t02_front_end_tb ();
             "Setup note for interrupted-message test"
         );
         previous_event_count = event_count;
+        clear_mapper_seen();
+        previous_end_count = velocity_end_count;
         //Begin a Note On but do not provide its second data byte
         send_midi_byte(8'h90);
         send_midi_byte(8'd60);
@@ -793,9 +1015,13 @@ module t02_front_end_tb ();
             7'd33,
             "New status replaces incomplete message"
         );
+        check((velocity_end_count == previous_end_count + 1) &&
+              velocity_end_seen[0] && velocity_end_value[0] === 7'd33,
+              "Interrupted-message Note Off reaches the matching voice");
         pause_scanner();
-        check_voice(7'd0, 7'd0,
-                    "Interrupted Note On did not prevent Note Off");
+        check_voice(7'd0, 7'd60,
+                    "Interrupted-message Note Off leaves voice allocated for release");
+        clear_voice(7'd0);
         resume_scanner();
 
         // 15. System Common cancels running status
@@ -812,6 +1038,7 @@ module t02_front_end_tb ();
 
         // 16. Real-time message interleaved inside another message
         previous_event_count = event_count;
+        previous_start_count = velocity_start_count;
         //Expected MIDI message:
         //  90 3C F8 64
         //
@@ -822,8 +1049,11 @@ module t02_front_end_tb ();
         send_midi_byte(8'hF8);
         send_midi_byte(8'd100);
         expect_realtime_interleave(previous_event_count);
+        expect_velocity_start(previous_start_count, 7'd0, 7'd100,
+                              "Interleaved real-time message still maps velocity");
 
         // 17. Decoder recovery after real-time interleaving
+        previous_start_count = velocity_start_count;
         send_note(
             8'h90,
             7'd72,
@@ -831,9 +1061,15 @@ module t02_front_end_tb ();
             1'b1,
             "Decoder recovers after interrupted message"
         );
+        expect_velocity_start(previous_start_count, 7'd1, 7'd100,
+                              "Next Note On maps to the next free voice");
         pause_scanner();
-        check_voice(7'd0, 7'd72,
-                    "Recovered Note On allocates expected voice");
+        check_voice(7'd0, 7'd60,
+                    "Real-time-interleaved note remains in voice 0");
+        check_voice(7'd1, 7'd72,
+                    "Recovered Note On allocates voice 1");
+        clear_voice(7'd0);
+        clear_voice(7'd1);
         resume_scanner();
 
         // 18. Bad MIDI stop bit
@@ -904,11 +1140,14 @@ module t02_front_end_tb ();
         // not overwrite any occupied register.
         snapshot_voices();
         previous_event_count = event_count;
+        previous_start_count = velocity_start_count;
         resume_scanner();
         send_capacity_note(1'b0, 7'd90, 7'd110);
         check((event_count == previous_event_count + 1) &&
               (midi_strobe_o === 1'b0) && (stress_ack_errors == 0),
               "Note On at full capacity is acknowledged and dropped");
+        check(velocity_start_count == previous_start_count,
+              "Full-capacity Note On does not generate a velocity-start event");
         pause_scanner();
         compare_snapshot(-1, "Full-capacity overflow leaves all 128 voices unchanged");
         count_voices(occupied_count);
@@ -920,13 +1159,22 @@ module t02_front_end_tb ();
         compare_snapshot(37, "voice_free clears only the currently addressed voice");
         count_voices(occupied_count);
         check(occupied_count == 127, "voice_free reduces occupancy from 128 to 127");
+        previous_start_count = velocity_start_count;
         resume_scanner();
         send_capacity_note(1'b0, 7'd99, 7'd120);
+        expect_velocity_start(previous_start_count, 7'd37, 7'd120,
+                              "Reused voice receives its new velocity");
         pause_scanner();
         count_voices(occupied_count);
         check(occupied_count == 128, "A new Note On reuses the freed voice");
         check_voice(7'd37, 7'd99, "Freed voice address is reused for the new note");
         check(stress_ack_errors == 0, "All capacity-stress MIDI events were acknowledged");
+        check(mapper_alignment_errors == 0,
+              "Mapper valid signals align with the registered current-voice response");
+        check((midi_velocity_start_valid_o === 1'b0) &&
+              (midi_velocity_end_valid_o === 1'b0) &&
+              (midi_aftertouch_valid_o === 1'b0),
+              "Mapper valid outputs are inactive outside matching read responses");
         // Final results
         $display("\n==============================================");
         $display("T02 FRONT-END TEST SUMMARY");

@@ -10,3 +10,5 @@
 -v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_midi_decoder.sv
 -v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_midi_rx.sv
 -v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_front_end.sv
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_env_gen.sv
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_voice_mapper.sv
