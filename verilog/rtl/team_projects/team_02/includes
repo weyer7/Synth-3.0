@@ -7,3 +7,5 @@
 -v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_voice_arbitrator.sv
 -v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_voice_reg_file.sv
 -v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_vol_mult.sv
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_midi_decoder.sv
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_midi_rx.sv
