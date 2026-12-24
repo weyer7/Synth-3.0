@@ -4,7 +4,7 @@ module t02_tick_gen (
     output logic env_tick, //is this sample a volume change sample
     output logic samp_tick //40KHz sample sync pulse
 );
-    localparam ENVELOPE_ROLLOVER_VAL = 16'd4000;
+    parameter ENVELOPE_ROLLOVER_VAL = 16'd400; //400 samples = 10ms
     logic [15:0] count_d, count_q;
     logic [15:0] samp_count_d, samp_count_q;
     logic env_tick_d;
@@ -26,7 +26,7 @@ module t02_tick_gen (
         samp_count_d = samp_count_q;
         env_tick_d = env_tick;
         samp_tick = 0;
-        if (count_q < 16'd39999) begin
+        if (count_q < 16'd999) begin
             count_d = count_q + 1;
         end else begin
             samp_tick = 1;
@@ -36,7 +36,7 @@ module t02_tick_gen (
                 env_tick_d = 0;
             end else begin
                 env_tick_d = 1;
-                samp_count_d = 1;
+                samp_count_d = '0;
             end
         end
     end

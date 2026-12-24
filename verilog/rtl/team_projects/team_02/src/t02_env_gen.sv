@@ -69,10 +69,11 @@ module t02_env_gen (
 
         // New note: initialize volume from velocity.
         // Attack and Decay are not implemented, so begin in Sustain.
-        else if (vel_start_valid_i && !vel_end_valid_i && !notes_off) begin
+        else if (vel_start_valid_i && !vel_end_valid_i) begin
             vol_o   = {velocity_i, 2'b00};
             gate_o  = 1'b1;
             state_o = ENV_SUSTAIN;
+            sostenuto_o = 1'b0; //stored bit is stale for a new note
         end
 
         else begin
