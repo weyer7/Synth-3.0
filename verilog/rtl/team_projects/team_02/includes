@@ -12,3 +12,4 @@
 -v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_front_end.sv
 -v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_env_gen.sv
 -v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_voice_mapper.sv
+-v $(USER_PROJECT_VERILOG)/rtl/team_projects/team_02/src/t02_tick_gen.sv

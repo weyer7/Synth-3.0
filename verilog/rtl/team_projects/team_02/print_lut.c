@@ -28,7 +28,7 @@
 #include <math.h>
 
 int main(void) {
-    const double f_clk = 40000000.0;
+    const double f_clk = 2500000.0;
     const unsigned long max_23 = (1UL << 23) - 1; /* 8388607 */
 
     for (int n = 0; n < 128; n++) {
@@ -43,8 +43,8 @@ int main(void) {
             rollover = max_23;
         }
 
-        printf("        7'd%d: rollover_o = 23'd%lu; // %.4f Hz\n",
-               n, rollover, freq_hz);
+        printf("        7'd%d: rollover_d = 19'd%lu; // %.4f Hz\n",
+               n, (rollover << 0u), freq_hz);
     }
     return 0;
 }
